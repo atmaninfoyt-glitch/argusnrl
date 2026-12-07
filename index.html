@@ -1312,6 +1312,46 @@
     .bootcamp-form-head { border-bottom: 2px solid var(--black); padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
+    .outreach-progress-card {
+      margin-top: 16px;
+      border: 2px solid var(--black);
+      background: #0d0919;
+      color: var(--white);
+      padding: clamp(16px, 2.2vw, 22px);
+      box-shadow: 6px 6px 0px var(--lime);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .outreach-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #2e244a;
+      padding-bottom: 10px;
+    }
+    .outreach-metric {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 3.8vw, 46px);
+      font-weight: 900;
+      line-height: 0.88;
+      color: var(--lime);
+      letter-spacing: 0.02em;
+    }
+    .outreach-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .outreach-chip {
+      background: #1a132e;
+      border: 1px solid #493878;
+      color: #e6dff7;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
     /* ========================================================
        09 // COMMUNITY & SUPPORT
        ======================================================== */
@@ -1527,9 +1567,10 @@
       .hero-img-box { aspect-ratio: 16/9; }
 
       /* Lighter crisp shadows on narrow phones */
-      .scoreboard-wrap, .bootcamp-form-box, .contact-form-box, .robot-stage-shell, .news-card, .comm-card, .minister-banner {
+      .scoreboard-wrap, .bootcamp-form-box, .contact-form-box, .robot-stage-shell, .news-card, .comm-card, .minister-banner, .outreach-progress-card {
         box-shadow: 4px 4px 0px var(--black);
       }
+      .outreach-progress-card { box-shadow: 4px 4px 0px var(--lime); }
       .robot-stage-shell { box-shadow: 4px 4px 0px var(--lime); }
       .contact-form-box { box-shadow: 4px 4px 0px var(--lime); }
 
@@ -1690,7 +1731,7 @@
 
         <a href="#sessions" class="hero-bootcamp-pill" data-grid-avoid>
           <span class="free-chip">FREE VIRTUAL BOOTCAMP</span>
-          <span>4–9 DEC • 8–9 PM DAILY (UP TO 2H) • ₹0 ➔</span>
+          <span>16–21 DEC • 8–9 PM DAILY (UP TO 2H) • ₹0 ➔</span>
         </a>
       </div>
 
@@ -2228,17 +2269,17 @@
     </div>
   </section>
 
-  <!-- 08 // FREE VIRTUAL ROBOTICS BOOTCAMP -->
+  <!-- 08 // FREE VIRTUAL ROBOTICS BOOTCAMP & SCHOOL OUTREACH -->
   <section class="sec sec-vio reveal" id="sessions">
     <div class="sec-hdr">
-      <span class="sec-tag">08 // Free Virtual Bootcamp</span>
-      <h2 class="d h2">Learn robotics.<br><span style="color:var(--lime);">100% Free. Zero Cost.</span></h2>
+      <span class="sec-tag">08 // Free Virtual Bootcamp &amp; Outreach</span>
+      <h2 class="d h2">Learn robotics.<br><span style="color:var(--lime);">100% Free. 600+ Reached.</span></h2>
     </div>
 
     <div class="bootcamp-top-banner">
       <span>★ FREE LIVE VIRTUAL BOOTCAMP</span>
       <span>•</span>
-      <span>4–9 DEC 2026</span>
+      <span>16–21 DEC 2026</span>
       <span>•</span>
       <span>8:00–9:00 PM DAILY (UP TO 2 HRS)</span>
       <span>•</span>
@@ -2246,30 +2287,52 @@
     </div>
 
     <p style="font-size: clamp(15.5px, 1.7vw, 18.5px); line-height: 1.5; max-width: 780px; font-weight: 500; margin-bottom: 28px;">
-      ARGUS is running a <b>completely free, fully virtual robotics bootcamp</b> from <b>4 December to 9 December 2026</b> (8:00–9:00 PM daily, extendable up to 2 hours) — covering how a competition robot is designed, wired, built, and programmed at <b>no cost</b>.
+      ARGUS is running a <b>completely free, fully virtual robotics bootcamp</b> from <b>16 December to 21 December 2026</b> (8:00–9:00 PM daily, extendable up to 2 hours) — covering how a competition robot is designed, wired, built, and programmed at <b>no cost</b>, alongside our ongoing multi-school robotics outreach program.
     </p>
 
     <div class="bootcamp-layout">
-      <div class="sessions-card-grid">
-        <div class="session-fact-card free-highlight">
-          <div class="session-fact-label">COURSE FEE</div>
-          <div class="session-fact-val">FREE — ₹0</div>
-          <div class="session-fact-sub">Zero fee. 100% free for all students.</div>
+      <div>
+        <div class="sessions-card-grid">
+          <div class="session-fact-card free-highlight">
+            <div class="session-fact-label">COURSE FEE</div>
+            <div class="session-fact-val">FREE — ₹0</div>
+            <div class="session-fact-sub">Zero fee. 100% free for all students.</div>
+          </div>
+          <div class="session-fact-card">
+            <div class="session-fact-label">DATES</div>
+            <div class="session-fact-val">16 – 21 Dec 2026</div>
+            <div class="session-fact-sub">6 days of live practical robotics.</div>
+          </div>
+          <div class="session-fact-card">
+            <div class="session-fact-label">TIMINGS</div>
+            <div class="session-fact-val">8:00 – 9:00 PM</div>
+            <div class="session-fact-sub">Daily live call (up to 2 hours with Q&amp;A).</div>
+          </div>
+          <div class="session-fact-card">
+            <div class="session-fact-label">FORMAT</div>
+            <div class="session-fact-val">100% Virtual</div>
+            <div class="session-fact-sub">Attend live from anywhere online.</div>
+          </div>
         </div>
-        <div class="session-fact-card">
-          <div class="session-fact-label">DATES</div>
-          <div class="session-fact-val">4 – 9 Dec 2026</div>
-          <div class="session-fact-sub">6 days of live practical robotics.</div>
-        </div>
-        <div class="session-fact-card">
-          <div class="session-fact-label">TIMINGS</div>
-          <div class="session-fact-val">8:00 – 9:00 PM</div>
-          <div class="session-fact-sub">Daily live call (up to 2 hours with Q&amp;A).</div>
-        </div>
-        <div class="session-fact-card">
-          <div class="session-fact-label">FORMAT</div>
-          <div class="session-fact-val">100% Virtual</div>
-          <div class="session-fact-sub">Attend live from anywhere online.</div>
+
+        <!-- Multi-School Robotics Outreach Progress Block -->
+        <div class="outreach-progress-card">
+          <div class="outreach-head">
+            <div>
+              <span class="m" style="color:var(--lime);font-weight:700;">ROBOTICS OUTREACH // IN PROGRESS</span>
+              <div class="outreach-metric" style="margin-top:4px;">600+ STUDENTS REACHED</div>
+            </div>
+            <span class="badge-champion" style="font-size:10px;padding:4px 9px;">MULTIPLE SCHOOLS</span>
+          </div>
+          <p style="font-size:13.5px;color:#e0daf0;line-height:1.5;">
+            We are actively running hands-on robotics outreach across multiple schools — introducing students to real robotics elements from mechanical structure and drivetrain design to sensors, electronics, and live robot control.
+          </p>
+          <div class="outreach-chips">
+            <span class="outreach-chip">Robotics Fundamentals</span>
+            <span class="outreach-chip">Chassis &amp; Mechanics</span>
+            <span class="outreach-chip">Sensors &amp; ESP32</span>
+            <span class="outreach-chip">Multi-School Sessions</span>
+          </div>
         </div>
       </div>
 
@@ -2331,7 +2394,7 @@
           </div>
 
           <button type="submit" class="btn btn-lime" style="width:100%;">
-            Register for Free Bootcamp (4–9 Dec) ➔
+            Register for Free Bootcamp (16–21 Dec) ➔
           </button>
 
           <div class="form-status-msg" id="bootcampStatusMsg"></div>
@@ -2352,9 +2415,9 @@
         <div>
           <span class="m" style="color:var(--violet-dark);font-weight:700;">STEM OUTREACH</span>
           <div class="comm-title">School Workshops</div>
-          <p class="comm-desc">ARGUS runs robotics sessions for school children (first session held in Sector 21, Delhi, November 2026, more planned).</p>
+          <p class="comm-desc">ARGUS runs hands-on robotics sessions across multiple schools — starting in Sector 21, Delhi (Nov 2026) and now reaching 600+ students learning the core elements of robotics.</p>
         </div>
-        <div><span class="badge-champion">First Session: Sector 21, Delhi (Nov 2026)</span></div>
+        <div><span class="badge-champion">600+ Students Across Multiple Schools</span></div>
       </div>
 
       <div class="comm-card dark">
@@ -2858,9 +2921,9 @@
       localStorage.setItem('argus_bootcamp_regs', JSON.stringify(prev));
     } catch (_) {}
     const msgEl = document.getElementById('bootcampStatusMsg');
-    msgEl.innerHTML = `✅ Seat Confirmed for <b>${name}</b> (${school})!<br>Free Virtual Bootcamp: 4–9 Dec 2026, 8:00–9:00 PM IST (up to 2 hrs). Details will be sent to <b>${email}</b> &amp; <b>${phone}</b>.`;
+    msgEl.innerHTML = `✅ Seat Confirmed for <b>${name}</b> (${school})!<br>Free Virtual Bootcamp: 16–21 Dec 2026, 8:00–9:00 PM IST (up to 2 hrs). Details will be sent to <b>${email}</b> &amp; <b>${phone}</b>.`;
     msgEl.classList.add('success');
-    showToast(`Registered ${name} for the FREE 4–9 Dec Bootcamp!`);
+    showToast(`Registered ${name} for the FREE 16–21 Dec Bootcamp!`);
     e.target.reset();
   }
   function handleFormSubmit(e) {
