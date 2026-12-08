@@ -676,28 +676,106 @@
     }
 
     /* ========================================================
-       STATS STRIP & MARQUEE
+       00B // 3D WARP TELEMETRY RING & KPI BAR (#warpStats)
        ======================================================== */
-    .stats-strip {
-      background: var(--black);
+    .warp-telemetry-band {
+      background: #06040b;
       color: var(--white);
       border-top: 2px solid var(--black);
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      position: relative;
+      overflow: hidden;
     }
 
-    .stat-cell {
-      padding: clamp(18px, 2.2vw, 28px) clamp(12px, 1.8vw, 20px);
-      border-right: 1px solid #2b2b2b;
+    .warp-top-bar {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      min-height: 124px;
+      gap: 8px;
+      padding: 10px var(--pad-x);
+      border-bottom: 1px solid #24193d;
+      background: rgba(11, 7, 22, 0.92);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #c8bfe2;
     }
 
-    .stat-cell:last-child { border-right: none; }
-    .stat-num { font-family: var(--font-display); font-size: clamp(38px, 4.4vw, 64px); font-weight: 900; line-height: 0.85; color: var(--lime); }
-    .stat-label { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; color: #ccc; margin-top: 8px; line-height: 1.35; }
+    .warp-nav-btns { display: inline-flex; gap: 6px; align-items: center; }
+
+    .warp-nav-btn {
+      background: #161029;
+      color: var(--lime);
+      border: 1px solid #4d397d;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .warp-nav-btn:hover,
+    .warp-nav-btn:focus-visible { background: var(--lime); color: var(--black); outline: none; }
+
+    .warp-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(320px, 44vw, 445px);
+      overflow: hidden;
+      background: #06040b;
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
+      outline: none;
+    }
+
+    .warp-stage:active { cursor: grabbing; }
+    .warp-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+    .warp-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid #24193d;
+      background: #0a0714;
+    }
+
+    .warp-kpi-cell {
+      padding: 12px 14px;
+      border-right: 1px solid #24193d;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .warp-kpi-cell:last-child { border-right: none; }
+    .warp-kpi-val { font-family: var(--font-display); font-size: clamp(24px, 2.5vw, 34px); font-weight: 900; line-height: 0.9; color: var(--lime); }
+    .warp-kpi-lbl { font-family: var(--font-mono); font-size: 10px; color: #cbc2e0; text-transform: uppercase; text-align: right; }
+
+    /* ========================================================
+       ASTEROID BELT PLANET CONTACT BACKDROP (#contact)
+       ======================================================== */
+    #contact { position: relative; overflow: hidden; }
+    .contact-planet-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .contact-planet-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(7, 6, 11, 0.72) 0%, rgba(7, 6, 11, 0.35) 55%, rgba(7, 6, 11, 0.55) 100%);
+    }
+    #contact .sec-hdr, #contact .contact-grid { position: relative; z-index: 2; }
+    #contact [data-shatter] {
+      width: fit-content;
+      text-shadow: 0 2px 16px rgba(6, 4, 11, 0.95);
+    }
 
     .marquee-wrap {
       background: var(--black);
@@ -1677,9 +1755,6 @@
 
     @media (max-width: 1180px) {
       .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .stats-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .stat-cell { border-bottom: 1px solid #2b2b2b; }
-      .stat-cell:nth-child(3n) { border-right: none; }
       .process-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .process-step:nth-child(3n) { border-right: none; }
       .process-step { border-bottom: 2px solid var(--white); }
@@ -1751,11 +1826,11 @@
       .team-name { font-size: 18px; }
       .team-badge-sub { display: none; }
 
-      /* Stats & Process Grids */
-      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stat-cell { min-height: 92px; padding: 12px; }
-      .stat-cell:nth-child(3n) { border-right: 1px solid #2b2b2b; }
-      .stat-cell:nth-child(2n) { border-right: none; }
+      /* Warp Telemetry Ring & Process Grids */
+      .warp-stage { height: clamp(270px, 72vw, 350px); }
+      .warp-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .warp-kpi-cell { border-bottom: 1px solid #24193d; padding: 10px 12px; }
+      .warp-kpi-cell:nth-child(2n) { border-right: none; }
       .sessions-card-grid, .form-row-2 { grid-template-columns: 1fr; }
       .process-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .process-step:nth-child(3n) { border-right: 2px solid var(--white); }
@@ -1941,15 +2016,28 @@
     </div>
   </header>
 
-  <!-- STATS STRIP -->
-  <div class="stats-strip" aria-label="Championship Statistics">
-    <div class="stat-cell"><div class="stat-num">106</div><div class="stat-label">Finals score<br><span style="color:var(--lime);font-weight:700;">Event high score</span></div></div>
-    <div class="stat-cell"><div class="stat-num">2-0</div><div class="stat-label">Finals result<br>Clean sweep</div></div>
-    <div class="stat-cell"><div class="stat-num">27</div><div class="stat-label">Qualifier rank<br>Before comeback</div></div>
-    <div class="stat-cell"><div class="stat-num">10</div><div class="stat-label">Team members<br>One unit</div></div>
-    <div class="stat-cell"><div class="stat-num">5</div><div class="stat-label">Claw tuning<br>Iterations</div></div>
-    <div class="stat-cell"><div class="stat-num">105°</div><div class="stat-label">Measured max<br>Claw grip</div></div>
-  </div>
+  <!-- INTERACTIVE 3D WARP TELEMETRY RING (21st.dev WarpCarousel) -->
+  <section class="warp-telemetry-band" aria-label="ARGUS Key Telemetry Metrics">
+    <div class="warp-top-bar">
+      <span>/// CHAMPIONSHIP METRICS • DRAG OR USE <b style="color:var(--lime);">← →</b> KEYS TO SPIN</span>
+      <div class="warp-nav-btns">
+        <button type="button" class="warp-nav-btn" id="warpPrevBtn" aria-label="Previous stat card">◀ PREV</button>
+        <button type="button" class="warp-nav-btn" id="warpNextBtn" aria-label="Next stat card">NEXT ▶</button>
+      </div>
+    </div>
+
+    <div class="warp-stage" id="warpCarouselStage" role="region" aria-roledescription="carousel" aria-label="ARGUS championship and outreach stats" tabindex="0">
+      <canvas id="warpCarouselCanvas" aria-hidden="true"></canvas>
+      <div id="warpSrLive" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);"></div>
+    </div>
+
+    <div class="warp-kpi-strip">
+      <div class="warp-kpi-cell"><span class="warp-kpi-val">106</span><span class="warp-kpi-lbl">Regional High Score<br>(2-0 Clean Sweep)</span></div>
+      <div class="warp-kpi-cell"><span class="warp-kpi-val">490+</span><span class="warp-kpi-lbl">Students Reached<br>(Multi-School)</span></div>
+      <div class="warp-kpi-cell"><span class="warp-kpi-val">105°</span><span class="warp-kpi-lbl">Measured Claw Grip<br>(5 Iterations)</span></div>
+      <div class="warp-kpi-cell"><span class="warp-kpi-val">20–25 DEC</span><span class="warp-kpi-lbl">Free Online Bootcamp<br>(5 Days • ₹0 Cost)</span></div>
+    </div>
+  </section>
 
   <!-- FEATURE MARQUEE -->
   <div class="marquee-wrap" aria-hidden="true">
@@ -2661,11 +2749,14 @@
     </div>
   </section>
 
-  <!-- 11 // CONTACT (NO KEY CONTACTS SECTION AS REQUESTED) -->
+  <!-- 11 // CONTACT + INTERACTIVE 3D ASTEROID BELT PLANET BACKDROP (21st.dev AsteroidBeltPlanet) -->
   <section class="sec sec-dark reveal" id="contact">
+    <canvas id="contactPlanetCanvas" class="contact-planet-canvas" aria-hidden="true"></canvas>
+    <div class="contact-planet-scrim" aria-hidden="true"></div>
+
     <div class="sec-hdr">
-      <span class="sec-tag">11 // Contact Us</span>
-      <h2 class="d h2">Build something<br><span style="color:var(--lime);">that matters.</span></h2>
+      <span class="sec-tag">11 // Contact Us • Drag Belt or Throw Asteroid</span>
+      <h2 class="d h2" data-shatter>Build something<br><span style="color:var(--lime);">that matters.</span></h2>
     </div>
 
     <div class="contact-grid">
@@ -3102,6 +3193,1033 @@
     showToast('Message recorded! Team ARGUS will reply soon.');
     e.target.reset();
   }
+
+  // 7. 3D Curved Telemetry Ring (WarpCarousel adapted for ARGUS x NRL 2026)
+  (function initWarpTelemetryBand() {
+    const wrap = document.getElementById('warpCarouselStage');
+    const canvas = document.getElementById('warpCarouselCanvas');
+    if (!wrap || !canvas) return;
+    const srLive = document.getElementById('warpSrLive');
+    const prevBtn = document.getElementById('warpPrevBtn');
+    const nextBtn = document.getElementById('warpNextBtn');
+
+    const ARGUS_WARP_CARDS = [
+      {
+        title: "Finals score\nDelhi Regional",
+        value: "106",
+        unit: "pts",
+        footer: "2-0 finals sweep",
+        detail: "slider",
+        labels: ["Rank 27", "Champions"],
+        numeral: ["#C6FF33", "#f0ff99"],
+        accent: "#C6FF33",
+        glow: "#7D39EB",
+        mesh: ["#0c0622","#0f082c","#130a38","#140a3d","#0e072e","#0a051d","#0a0520","#120a3a","#1b1058","#241478","#180d50","#0b0628","#12093c","#201266","#381e9e","#4f28cc","#32198a","#140b42","#180e4c","#2d1984","#552ce0","#7D39EB","#4c26c8","#1c1054","#140c40","#2a1a7a","#4b2cd4","#6d3cf0","#8e62f8","#26166c","#0d0826","#18124e","#2d248a","#4840b8","#645dd8","#1e1860","#09061a","#100c36","#1d1862","#2e2a8c","#403cb0","#18144a"]
+      },
+      {
+        title: "Students reached\nDelhi schools",
+        value: "490",
+        unit: "+",
+        footer: "Physical outreach",
+        detail: "cross",
+        labels: ["ARGUS", "S17", "S18"],
+        numeral: ["#c59bff", "#ffffff"],
+        accent: "#d9a8ff",
+        glow: "#62bce8",
+        mesh: ["#2a1442","#24123a","#281648","#20123d","#261036","#381856","#462676","#341c64","#5e36c4","#6e3ae0","#4b1b92","#561e9e","#321c56","#1d113a","#5b38c6","#a862f2","#b85cff","#8e42e4","#22102c","#0f0716","#211450","#2d1c6a","#522aa6","#7234d4","#2e1248","#22063e","#2a0056","#3c0a62","#6222a2","#7a32d6","#301644","#2b0852","#521094","#a652eb","#bc74ff","#8248d8","#361d4a","#3a165c","#4f1288","#7630ba","#7844aa","#5a30a0"]
+      },
+      {
+        title: "Claw max grip\nTuned 5 times",
+        value: "105",
+        unit: "°",
+        footer: "90° to 105° measured",
+        detail: "ring",
+        numeral: ["#f4eeb6", "#C6FF33"],
+        accent: "#C6FF33",
+        glow: "#b8ff3b",
+        mesh: ["#242b08","#2d380a","#38460d","#415210","#2c360a","#1e2406","#36420c","#526612","#6d8816","#8cb01c","#586e12","#263008","#3e4e0e","#637c14","#8aad1c","#b2dc24","#6f8d16","#2a3608","#293408","#485c10","#719018","#98c020","#7c9c1a","#2f3b09","#1e2606","#36440c","#556b12","#78981a","#9ec824","#3f500e","#141a04","#283408","#42560e","#668216","#8cb21e","#32400b","#101404","#1b2406","#2e3c0a","#465a10","#5e7814","#202a07"]
+      },
+      {
+        title: "Free bootcamp\nDec 20–25",
+        value: "0",
+        unit: "₹",
+        footer: "5 days • 8–9 PM IST",
+        detail: "wave",
+        numeral: ["#fffdf8", "#ff7d6b"],
+        accent: "#ff6a3d",
+        glow: "#7D39EB",
+        mesh: ["#360016","#300114","#320118","#3a021a","#360215","#360014","#62002a","#6e0028","#3a0118","#10000c","#1a010a","#2c0112","#b82c72","#d43d70","#a82c2c","#0e0705","#090004","#260210","#d86ea8","#d44d6e","#86281c","#140a04","#050002","#26010d","#cc4688","#8e0f3a","#040002","#10000a","#300216","#6c0a26","#b41258","#48001e","#2d0018","#4c0024","#50041e","#ae123a","#98084a","#720236","#86043e","#720032","#50021e","#960e32"]
+      }
+    ];
+
+    const FONT_STACK = '"Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+    const CW = 256, CH = 320, CR = 10, FOCAL = 734.103;
+    const G = {
+      qA: 0.46401, XLA: 165.774, zA: 35.354, psiA: 1.44638, a1: 1.31454, a2: 1.10948,
+      qB: 0.74999, XB: 204.525, ZB: 355.405, bB: 0.69311, bE: 0.04614, vC: 203.134,
+      aC: 229.260, kB: 0.01087, bP: 0.99129, qPR: 1.01828, bPL: 1.00920, qPL: 1.07139
+    };
+    const mod = (a, n) => ((a % n) + n) % n;
+
+    function poseAt(q0) {
+      let q = q0;
+      if (Math.abs(q) < 1) q -= G.kB * Math.sin(Math.PI * q) ** 2;
+      const s = q < 0 ? -1 : 1;
+      const a = Math.abs(q);
+      const half = CW / 2;
+      if (a <= G.qA) {
+        const t = a / G.qA;
+        const xl = -half + (G.XLA + half) * Math.pow(t, G.a1);
+        const zl = G.zA * t ** 4;
+        const psi = G.psiA * Math.pow(t, G.a2);
+        return [s * (xl + half * Math.cos(psi)), zl + half * Math.sin(psi), s * psi];
+      }
+      const dXL = ((G.XLA + half) * G.a1) / G.qA;
+      const dZL = (G.zA * 4) / G.qA;
+      const dps = (G.psiA * G.a2) / G.qA;
+      let Hx, Hz;
+      if (a <= G.qB) {
+        const L = G.qB - G.qA;
+        const t = (a - G.qA) / L;
+        const hx = G.XLA + CW * Math.cos(G.psiA);
+        const hz = G.zA + CW * Math.sin(G.psiA);
+        const dhx = dXL - CW * Math.sin(G.psiA) * dps;
+        const dhz = dZL + CW * Math.cos(G.psiA) * dps;
+        const h00 = 2 * t ** 3 - 3 * t ** 2 + 1;
+        const h10 = t ** 3 - 2 * t ** 2 + t;
+        const h01 = -2 * t ** 3 + 3 * t ** 2;
+        const h11 = t ** 3 - t ** 2;
+        Hx = h00 * hx + h10 * L * dhx * G.bB + h01 * G.XB + h11 * L * G.vC * G.bE;
+        Hz = h00 * hz + h10 * L * dhz * G.bB + h01 * G.ZB;
+      } else {
+        const d = a - G.qB;
+        Hx = G.XB + G.vC * d + G.aC * d * d;
+        Hz = G.ZB;
+      }
+      const qP = s < 0 ? G.qPL : G.qPR;
+      const bP = s < 0 ? G.bPL : G.bP;
+      const LP = qP - G.qA;
+      const tp = Math.min(1, (a - G.qA) / LP);
+      const psi = (2 * tp ** 3 - 3 * tp ** 2 + 1) * G.psiA + (tp ** 3 - 2 * tp ** 2 + tp) * LP * dps * bP + (-2 * tp ** 3 + 3 * tp ** 2) * Math.PI;
+      return [s * (Hx - half * Math.cos(psi)), Hz - half * Math.sin(psi), s * psi];
+    }
+
+    const TK = [0, 3, 6, 8, 10, 11, 12, 13, 14, 16, 18, 21, 25, 30, 36, 45, 55, 70, 88, 110];
+    const TB = [0, 0.02175, 0.12069, 0.22549, 0.35493, 0.43254, 0.51436, 0.5952, 0.6751, 0.83199, 0.9709, 1.12669, 1.27958, 1.40975, 1.53561, 1.68385, 1.79183, 1.89191, 1.95233, 2];
+    const DRIFT = 0.06511, REST_PHASE = 81.828, STEP_FRAMES = 110;
+    const SLOPES = (() => {
+      const n = TK.length;
+      const h = TK.slice(1).map((x, i) => x - TK[i]);
+      const dl = h.map((hi, i) => (TB[i + 1] - TB[i]) / hi);
+      const d = new Array(n).fill(0);
+      for (let k = 1; k < n - 1; k++) {
+        if (dl[k - 1] * dl[k] <= 0) d[k] = 0;
+        else {
+          const w1 = 2 * h[k] + h[k - 1];
+          const w2 = h[k] + 2 * h[k - 1];
+          d[k] = (w1 + w2) / (w1 / dl[k - 1] + w2 / dl[k]);
+        }
+      }
+      const v = (dl[0] + dl[n - 2]) / 2;
+      d[0] = v;
+      d[n - 1] = v;
+      return d;
+    })();
+
+    function spin(frames) {
+      if (frames <= 0) return 0;
+      if (frames >= STEP_FRAMES) return 1;
+      let i = 0;
+      while (i < TK.length - 2 && frames > TK[i + 1]) i++;
+      const h = TK[i + 1] - TK[i];
+      const t = (frames - TK[i]) / h;
+      const h00 = 2 * t ** 3 - 3 * t ** 2 + 1;
+      const h10 = t ** 3 - 2 * t ** 2 + t;
+      const h01 = -2 * t ** 3 + 3 * t ** 2;
+      const h11 = t ** 3 - t ** 2;
+      return (h00 * TB[i] + h10 * h * SLOPES[i] + h01 * TB[i + 1] + h11 * h * SLOPES[i + 1]) / 2;
+    }
+
+    function spinN(frames, n) {
+      if (n <= STEP_FRAMES + 0.5) return spin((frames * STEP_FRAMES) / Math.max(1, n));
+      const knee = 80;
+      if (frames <= knee) return spin(frames);
+      return spin(knee + ((frames - knee) * (STEP_FRAMES - knee)) / (n - knee));
+    }
+    const LEAD = (STEP_FRAMES - REST_PHASE) / 30;
+
+    function parseColor(c, fallback = [0, 0, 0]) {
+      const s = (c || "").trim();
+      let m = /^#([0-9a-f]{3,8})$/i.exec(s);
+      if (m) {
+        let h = m[1];
+        if (h.length <= 4) h = h.split("").map((x) => x + x).join("");
+        const n = parseInt(h.slice(0, 6), 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
+      m = /^rgba?\(([^)]+)\)$/i.exec(s);
+      if (m) {
+        const p = m[1].split(/[ ,/]+/).filter(Boolean).map((x) => parseFloat(x));
+        return [p[0] || 0, p[1] || 0, p[2] || 0];
+      }
+      return fallback;
+    }
+    const rgba = (c, a) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+
+    function bspline(t, out) {
+      const it = 1 - t;
+      out[0] = (it * it * it) / 6;
+      out[1] = (3 * t * t * t - 6 * t * t + 4) / 6;
+      out[2] = (-3 * t * t * t + 3 * t * t + 3 * t + 1) / 6;
+      out[3] = (t * t * t) / 6;
+    }
+
+    function meshGrid(mesh) {
+      const fallback = ["#1d1d3a", "#3b2f8f", "#2a6fd6", "#0d0d24"];
+      const src = mesh && mesh.length ? mesh : fallback;
+      const cols = src.map((c) => parseColor(c));
+      const out = [];
+      for (let j = 0; j < 7; j++) {
+        for (let i = 0; i < 6; i++) {
+          if (cols.length === 42) out.push(cols[j * 6 + i]);
+          else out.push(cols[Math.min(cols.length - 1, Math.round(((j * 6 + i) / 41) * (cols.length - 1)))]);
+        }
+      }
+      return out;
+    }
+
+    function paintMesh(ctx, w, h, mesh) {
+      const grid = meshGrid(mesh);
+      const img = ctx.createImageData(w, h);
+      const d = img.data;
+      const wx = new Float32Array(w * 4);
+      const ix = new Int32Array(w * 4);
+      const tmp = [0, 0, 0, 0];
+      for (let x = 0; x < w; x++) {
+        const u = ((x + 0.5) / w) * 5;
+        const i = Math.floor(u);
+        bspline(u - i, tmp);
+        for (let k = 0; k < 4; k++) {
+          wx[x * 4 + k] = tmp[k];
+          ix[x * 4 + k] = Math.min(5, Math.max(0, i - 1 + k));
+        }
+      }
+      const row = new Float32Array(6 * 3);
+      let seed = 1234567;
+      for (let y = 0; y < h; y++) {
+        const v = ((y + 0.5) / h) * 6;
+        const j = Math.floor(v);
+        bspline(v - j, tmp);
+        row.fill(0);
+        for (let k = 0; k < 4; k++) {
+          const jj = Math.min(6, Math.max(0, j - 1 + k));
+          const wy = tmp[k];
+          for (let i = 0; i < 6; i++) {
+            const c = grid[jj * 6 + i];
+            row[i * 3] += c[0] * wy;
+            row[i * 3 + 1] += c[1] * wy;
+            row[i * 3 + 2] += c[2] * wy;
+          }
+        }
+        for (let x = 0; x < w; x++) {
+          let r = 0, g = 0, b = 0;
+          for (let k = 0; k < 4; k++) {
+            const wgt = wx[x * 4 + k];
+            const i3 = ix[x * 4 + k] * 3;
+            r += row[i3] * wgt;
+            g += row[i3 + 1] * wgt;
+            b += row[i3 + 2] * wgt;
+          }
+          seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+          const n = (seed / 0x7fffffff - 0.5) * 1.6;
+          const o = (y * w + x) * 4;
+          d[o] = r + n; d[o + 1] = g + n; d[o + 2] = b + n; d[o + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+
+    const fontStr = (weight, px, family) => `${weight} ${px}px ${family}`;
+    function sizeForCap(ctx, weight, family, cap, sample = "0") {
+      ctx.font = fontStr(weight, 100, family);
+      const m = ctx.measureText(sample);
+      const asc = m.actualBoundingBoxAscent || 71;
+      return (cap / asc) * 100;
+    }
+
+    function paintCard(cv, card, family) {
+      const w = cv.width, h = cv.height;
+      const ctx = cv.getContext("2d");
+      if (!ctx) return;
+      const k = w / CW;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      paintMesh(ctx, w, h, card.mesh);
+      ctx.setTransform(k, 0, 0, k, 0, 0);
+      ctx.textBaseline = "alphabetic";
+      const white = [255, 255, 255];
+      const accent = parseColor(card.accent || "#ffffff");
+
+      const small = sizeForCap(ctx, 500, family, 8.2, "H");
+      ctx.font = fontStr(500, small, family);
+      ctx.fillStyle = rgba(white, 0.92);
+      const lines = (card.title || "").split("\n");
+      lines.slice(0, 2).forEach((ln, i) => ctx.fillText(ln, 17, 37 + i * 14));
+      if (card.footer) {
+        ctx.fillStyle = rgba(white, 0.88);
+        ctx.fillText(card.footer, 17, 295);
+      }
+
+      const big = sizeForCap(ctx, 400, family, 50);
+      const unitPx = big * 0.31;
+      ctx.font = fontStr(400, big, family);
+      const value = card.value || "";
+      const vw = ctx.measureText(value).width;
+      ctx.font = fontStr(400, unitPx, family);
+      const uw = card.unit ? ctx.measureText(card.unit).width + 4 : 0;
+      const detail = card.detail || "none";
+      const centre = detail === "wave" ? 112 : detail === "cross" ? 106 : 127;
+      const x0 = centre - (vw + uw) / 2 + (detail === "cross" ? uw / 2 : 0);
+      const n0 = parseColor((card.numeral && card.numeral[0]) || "#ffffff");
+      const n1 = parseColor((card.numeral && card.numeral[1]) || "#ffffff");
+      const grad = ctx.createLinearGradient(x0, 0, x0 + vw, 0);
+      grad.addColorStop(0, rgba(n0, 1));
+      grad.addColorStop(1, rgba(n1, 1));
+
+      if (detail === "ring") {
+        const cx0 = 126, cy0 = 156;
+        for (let i = 0; i < 132; i++) {
+          const a = (i / 132) * Math.PI * 2 - Math.PI / 2;
+          const seedLen = 0.5 + 0.5 * Math.sin(i * 12.9898) * Math.sin(i * 4.1414 + 1.3);
+          const top = 0.5 + 0.5 * Math.cos(a + Math.PI / 2);
+          const len = 4 + 4.5 * Math.abs(seedLen) + 2 * top;
+          const fade = 0.22 + 0.5 * top * top;
+          ctx.strokeStyle = rgba(accent, fade);
+          ctx.lineWidth = 1.0 + 0.7 * top;
+          const r1 = 68;
+          ctx.beginPath();
+          ctx.moveTo(cx0 + Math.cos(a) * r1, cy0 + Math.sin(a) * r1);
+          ctx.lineTo(cx0 + Math.cos(a) * (r1 + len), cy0 + Math.sin(a) * (r1 + len));
+          ctx.stroke();
+        }
+      } else if (detail === "slider") {
+        const pct = 0.88;
+        const xa = 24, xb = 232, y = 197.5;
+        const kx = xa + 4 + (xb - xa - 8) * pct * 0.88;
+        const lg = ctx.createLinearGradient(xa, 0, xb, 0);
+        lg.addColorStop(0, rgba(accent, 0.2));
+        lg.addColorStop(Math.max(0.01, (kx - xa) / (xb - xa)), rgba(accent, 0.92));
+        lg.addColorStop(1, rgba(accent, 0.35));
+        ctx.fillStyle = lg;
+        ctx.fillRect(xa, y - 0.6, xb - xa, 1.3);
+        ctx.save();
+        ctx.shadowColor = rgba(accent, 0.95);
+        ctx.shadowBlur = 9 * k;
+        ctx.fillStyle = rgba(white, 1);
+        ctx.beginPath();
+        ctx.arc(kx, y, 4.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        const lab = card.labels || [];
+        const lpx = sizeForCap(ctx, 500, family, 5.4, "H");
+        ctx.font = fontStr(500, lpx, family);
+        ctx.fillStyle = rgba(white, 0.68);
+        if (lab[0]) ctx.fillText(lab[0], 14, 208);
+        if (lab[1]) {
+          ctx.textAlign = "right";
+          ctx.fillText(lab[1], 238, 208);
+          ctx.textAlign = "left";
+        }
+      } else if (detail === "wave") {
+        ctx.fillStyle = "rgba(20, 0, 8, 0.32)";
+        ctx.beginPath();
+        ctx.arc(27, 157, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = rgba(white, 0.75);
+        ctx.lineWidth = 0.9;
+        const plus = (px, py, r) => {
+          ctx.beginPath();
+          ctx.moveTo(px - r, py); ctx.lineTo(px + r, py);
+          ctx.moveTo(px, py - r); ctx.lineTo(px, py + r);
+          ctx.stroke();
+        };
+        plus(27, 157, 3);
+        plus(199, 157, 3);
+        for (let i = 0; i < 56; i++) {
+          const x = 43 + i * 3;
+          const r1 = Math.abs(Math.sin(i * 1.7 + 0.4) * Math.cos(i * 0.53));
+          const hh = 1.5 + 6.5 * r1;
+          const mark = i === 23;
+          ctx.fillStyle = mark ? rgba(accent, 0.95) : rgba(white, 0.3);
+          ctx.fillRect(x, 204 - (mark ? 8 : hh), mark ? 1.4 : 0.9, mark ? 16 : hh * 2);
+        }
+      } else if (detail === "cross") {
+        ctx.fillStyle = rgba(white, 0.28);
+        ctx.fillRect(105.5, 66, 0.8, 182);
+        ctx.fillRect(12, 156.5, 186, 0.8);
+        const lab = card.labels || [];
+        ctx.font = fontStr(400, big * 0.62, family);
+        ctx.fillStyle = rgba(white, 0.08);
+        ctx.textAlign = "center";
+        ctx.fillText("1150+", 106, 122);
+        ctx.textAlign = "left";
+        const badge = (x, y, t) => {
+          ctx.fillStyle = "rgba(10, 0, 30, 0.42)";
+          ctx.beginPath();
+          ctx.arc(x, y, 7.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = rgba(white, 0.8);
+          ctx.font = fontStr(600, 4.3, family);
+          ctx.textAlign = "center";
+          ctx.fillText(t, x, y + 1.5);
+          ctx.textAlign = "left";
+        };
+        if (lab[1]) badge(28, 137, lab[1]);
+        if (lab[2]) badge(181, 170, lab[2]);
+        if (lab[0]) {
+          ctx.font = fontStr(500, 5.2, family);
+          const tw = ctx.measureText(lab[0]).width;
+          const px = 212 - tw - 10;
+          ctx.fillStyle = rgba(white, 0.14);
+          if (ctx.roundRect) {
+            ctx.beginPath();
+            ctx.roundRect(px, 25, tw + 10, 11, 3);
+            ctx.fill();
+          } else {
+            ctx.fillRect(px, 25, tw + 10, 11);
+          }
+          ctx.fillStyle = rgba(white, 0.72);
+          ctx.fillText(lab[0], px + 5, 32.5);
+        }
+      }
+
+      ctx.save();
+      ctx.shadowColor = rgba(n1, 0.35);
+      ctx.shadowBlur = 10 * k;
+      ctx.font = fontStr(500, big, family);
+      ctx.fillStyle = grad;
+      ctx.fillText(value, x0, 186);
+      if (card.unit) {
+        ctx.font = fontStr(500, unitPx, family);
+        ctx.fillStyle = rgba(n1, 1);
+        ctx.fillText(card.unit, x0 + vw + 4, 186 - 50 + unitPx * 0.72);
+      }
+      ctx.restore();
+    }
+
+    function glowShape(pose) {
+      const [px, pz, ps] = pose;
+      const c = Math.cos(ps), sn = Math.sin(ps);
+      if (c <= 0.02) return [0, 1, 0];
+      const A = px, B = FOCAL + pz, tNear = B - 0.5 * CW * Math.abs(sn);
+      let m = 0, mx = 0, mxx = 0;
+      for (let u = -360; u <= 360; u += 3) {
+        const h = Math.exp(-((Math.abs(u - 9) / 138) ** 4));
+        if (h < 0.003) continue;
+        const k = u / 1.8 / FOCAL;
+        const den = sn * k - c;
+        if (Math.abs(den) < 1e-4) continue;
+        const s = (A - B * k) / den;
+        const t = B + s * sn;
+        if (t < 4) continue;
+        if ((u / 1.8 / FOCAL) * t * sn - t * c >= 0) continue;
+        const dsdk = (B * c - A * sn) / (den * den);
+        const soft = Math.min(Math.abs(dsdk / FOCAL) * 2.2, 40) + 0.5;
+        const cov = Math.max(0, Math.min(1, (CW * 0.5 - Math.abs(s)) / soft + 0.5));
+        if (cov <= 0) continue;
+        const near = Math.min(1, FOCAL / t);
+        const rel = Math.exp(-((Math.max(t - tNear, 0) / 36) ** 1.5));
+        const w = cov * near * near * rel * c * h;
+        m += w; mx += w * u; mxx += w * u * u;
+      }
+      if (m < 0.5) return [0, 1, 0];
+      const mu = mx / m;
+      const sd = Math.sqrt(Math.max(1, mxx / m - mu * mu));
+      const r = Math.max(6, sd / 0.581);
+      return [mu, r, (m * 3) / (1.813 * r)];
+    }
+
+    const VERT = `#version 300 es
+in vec2 aPos;
+void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }`;
+
+    const FRAG = `#version 300 es
+precision highp float;
+precision highp sampler2DArray;
+uniform sampler2DArray uTex;
+uniform vec2 uRes;
+uniform float uUnit;
+uniform vec4 uPose[8];
+uniform vec3 uGlowCol[8];
+uniform vec3 uGlowShape[8];
+uniform vec3 uBg;
+uniform float uWarp;
+uniform float uMix;
+out vec4 outColor;
+
+const float F = ${FOCAL.toFixed(2)};
+const float CW = ${CW.toFixed(1)};
+const float CH = ${CH.toFixed(1)};
+const float CR = ${CR.toFixed(1)};
+
+float lensH(float a){
+  if (a <= 232.0) return a;
+  float k[9] = float[9](232.0, 238.0, 245.0, 253.0, 262.0, 275.0, 295.0, 325.0, 360.0);
+  float d[9] = float[9](1.1759, 1.0671, 1.0156, 1.0965, 0.6487, 0.2700, -0.1991, -0.4782, -0.0318);
+  float s = 232.0;
+  for (int i = 0; i < 8; i++){
+    if (a <= k[i]) break;
+    float x = min(a, k[i+1]);
+    float t = (x - k[i]) / (k[i+1] - k[i]);
+    s += (x - k[i]) * mix(1.0, mix(d[i], d[i+1], t * 0.5), uWarp);
+  }
+  if (a > 360.0) s += (a - 360.0) * mix(1.0, d[8], uWarp);
+  return s;
+}
+float lensS(float a){
+  float t = clamp((a - 262.0) / 93.0, 0.0, 2.0);
+  return 1.0 + uWarp * (0.42 * pow(t, 1.5) + 0.045 * smoothstep(320.0, 360.0, a));
+}
+float sdRound(vec2 p, vec2 b, float r){
+  vec2 q = abs(p) - b + r;
+  return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+}
+vec4 shadeCard(vec4 pose, vec2 ps, float fx, float fy, out float depth){
+  depth = 1e9;
+  if (pose.w < 0.0) return vec4(0.0);
+  float k = ps.x / F;
+  float c = cos(pose.z), sn = sin(pose.z);
+  float den = sn * k - c;
+  if (abs(den) < 1e-5) return vec4(0.0);
+  float A = pose.x, B = F + pose.y;
+  float s = (A - B * k) / den;
+  float t = B + s * sn;
+  if (t < 4.0) return vec4(0.0);
+  float y = t * ps.y / F;
+  float dsdk = (B * c - A * sn) / (den * den);
+  float fs = min(abs(dsdk / F) * fx, 48.0);
+  float fyc = min(t / F * fy, 48.0);
+  vec2 p = vec2(s, y);
+  float d = sdRound(p, vec2(CW, CH) * 0.5, CR);
+  vec2 q = abs(p) - vec2(CW, CH) * 0.5 + CR;
+  vec2 n = q.x > q.y ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+  if (q.x > 0.0 && q.y > 0.0) n = normalize(q);
+  float fp = length(vec2(fs * n.x, fyc * n.y)) + 1e-4;
+  if (d > fp) return vec4(0.0);
+  float cov = clamp(0.5 - d / fp, 0.0, 1.0);
+  if (cov <= 0.0) return vec4(0.0);
+  vec2 uv = vec2(s / CW + 0.5, 0.5 - y / CH);
+  vec4 tex = textureGrad(uTex, vec3(uv, pose.w), vec2(fs / CW, 0.0), vec2(0.0, fyc / CH));
+  depth = t;
+  return vec4(tex.rgb, 1.0) * cov;
+}
+vec4 scene(vec2 ps, float fx, float fy, int base){
+  vec4 col[4];
+  float dep[4];
+  for (int i = 0; i < 4; i++) col[i] = shadeCard(uPose[base + i], ps, fx, fy, dep[i]);
+  for (int i = 0; i < 3; i++)
+    for (int j = 0; j < 3; j++)
+      if (j < 3 - i && dep[j] > dep[j+1]) {
+        float td = dep[j]; dep[j] = dep[j+1]; dep[j+1] = td;
+        vec4 tc = col[j]; col[j] = col[j+1]; col[j+1] = tc;
+      }
+  vec4 acc = vec4(0.0);
+  for (int i = 0; i < 4; i++) acc += (1.0 - acc.a) * col[i];
+  return acc;
+}
+vec4 glowAt(vec2 pu, float halfH, int base){
+  vec4 sum = vec4(0.0);
+  float gH = min(halfH, 288.0);
+  float dy = min(abs((gH - 11.0) - pu.y), abs(pu.y + (gH - 12.0)));
+  if (dy > 40.0) return sum;
+  for (int i = 0; i < 4; i++){
+    vec3 sh = uGlowShape[base + i];
+    if (sh.z <= 0.0) continue;
+    float E = exp(-pow(abs(pu.x - sh.x) / sh.y, 4.0));
+    if (E < 0.002) continue;
+    float v = exp(-pow(dy / (18.5 * (0.45 + 0.55 * sqrt(E))), 3.0));
+    float w = sh.z * E * v;
+    sum += vec4(uGlowCol[base + i] * w, w);
+  }
+  return sum;
+}
+vec3 stage(vec2 pu, float halfH, int base){
+  vec4 g = glowAt(pu, halfH, base);
+  if (g.a <= 0.0) return uBg;
+  float I = clamp(g.a, 0.0, 1.0);
+  vec3 drop = uBg - g.rgb / g.a;
+  return uBg - drop * pow(vec3(I), vec3(0.8, 1.6, 1.0));
+}
+vec3 render(vec2 pu, float halfH, int base){
+  float au = min(abs(pu.x), 360.0);
+  float px = 1.0 / uUnit;
+  vec3 bg = stage(pu, halfH, base);
+  if (au < 236.0 || uWarp <= 0.0) {
+    vec4 c = scene(pu, px, px, base);
+    return c.rgb + (1.0 - c.a) * bg;
+  }
+  float e = 0.064 * uWarp * smoothstep(275.0, 360.0, au);
+  float S0 = lensS(au);
+  float sg = pu.x < 0.0 ? -1.0 : 1.0;
+  float blur = 1.0 + 30.0 * pow(smoothstep(240.0, 340.0, au), 1.5) * uWarp;
+  float fyb = 1.0 + 15.0 * smoothstep(280.0, 352.0, au) * uWarp;
+  float gain = 1.0 + 0.17 * smoothstep(285.0, 350.0, au) * uWarp;
+  vec3 acc;
+  for (int ch = 0; ch < 3; ch++){
+    float off = uWarp * (ch == 0 ? -20.92 : (ch == 1 ? 0.0 : 11.91));
+    float h = lensH(au) + off * smoothstep(289.8, 344.9, au);
+    float h0 = lensH(au - 0.5) + off * smoothstep(289.8, 344.9, au - 0.5);
+    float h1 = lensH(au + 0.5) + off * smoothstep(289.8, 344.9, au + 0.5);
+    float fx = px * max(abs(h1 - h0), 0.02) * blur;
+    float S = S0 * (ch == 0 ? 1.0 + e : (ch == 1 ? 1.0 : 1.0 - e));
+    vec4 c = scene(vec2(sg * h, pu.y / S), fx, px / S * fyb, base);
+    c.rgb = min(c.rgb * gain, vec3(c.a));
+    acc[ch] = (c.rgb + (1.0 - c.a) * bg)[ch];
+  }
+  return acc;
+}
+void main(){
+  vec2 fc = gl_FragCoord.xy;
+  vec2 pu = (fc - 0.5 * uRes) / uUnit;
+  float halfH = 0.5 * uRes.y / uUnit;
+  vec3 col = render(pu, halfH, 0);
+  if (uMix > 0.0) col = mix(col, render(pu, halfH, 4), uMix);
+  outColor = vec4(col, 1.0);
+}`;
+
+    function createGL(cv) {
+      const gl = cv.getContext("webgl2", { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
+      if (!gl) return null;
+      const sh = (type, src) => {
+        const s = gl.createShader(type);
+        if (!s) return null;
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
+        return s;
+      };
+      const vs = sh(gl.VERTEX_SHADER, VERT);
+      const fs = sh(gl.FRAGMENT_SHADER, FRAG);
+      if (!vs || !fs) return null;
+      const prog = gl.createProgram();
+      if (!prog) return null;
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.bindAttribLocation(prog, 0, "aPos");
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      const tex = gl.createTexture();
+      const loc = {};
+      for (const n of ["uTex", "uRes", "uUnit", "uPose", "uGlowCol", "uGlowShape", "uBg", "uWarp", "uMix"]) {
+        loc[n] = gl.getUniformLocation(prog, n);
+      }
+      const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+      return { gl, prog, tex, loc, aniso, layers: 0, texW: 0 };
+    }
+
+    function uploadCards(st, canvases) {
+      const { gl, tex, aniso } = st;
+      const w = canvases[0].width, h = canvases[0].height;
+      gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
+      gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, w, h, canvases.length, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      canvases.forEach((cv, i) => {
+        gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+      });
+      gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+      gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D_ARRAY, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+      st.layers = canvases.length;
+      st.texW = w;
+    }
+
+    function drawFallback(ctx, w, h, unit, poses, canvases, bgCss, glows) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = bgCss;
+      ctx.fillRect(0, 0, w, h);
+      const gH = Math.min(h / 2 / unit, 288);
+      for (const p of poses) {
+        if (p.layer < 0) continue;
+        const [mu, r, amp] = glowShape(p.pose);
+        const a = Math.min(1, amp) * 0.9;
+        if (a < 0.01) continue;
+        const rx = r * 1.35 * unit;
+        const col = glows[p.layer] || [125, 57, 235];
+        const rgb = `${col[0]}, ${col[1]}, ${col[2]}`;
+        for (const yy of [h / 2 - (gH - 11) * unit, h / 2 + (gH - 12) * unit]) {
+          ctx.save();
+          ctx.translate(w / 2 + mu * unit, yy);
+          ctx.scale(1, (20 * unit) / rx);
+          const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+          rg.addColorStop(0, `rgba(${rgb}, ${a})`);
+          rg.addColorStop(0.55, `rgba(${rgb}, ${a * 0.55})`);
+          rg.addColorStop(1, `rgba(${rgb}, 0)`);
+          ctx.fillStyle = rg;
+          ctx.fillRect(-rx, -rx, rx * 2, rx * 2);
+          ctx.restore();
+        }
+      }
+      const proj = (X, Zb, Y) => {
+        const D = FOCAL + Zb;
+        return [w / 2 + ((X * FOCAL) / D) * unit, h / 2 - ((Y * FOCAL) / D) * unit];
+      };
+      const items = poses.filter((p) => p.layer >= 0).map((p) => ({ ...p, depth: p.pose[1] })).sort((a, b) => b.depth - a.depth);
+      const strips = 32, eps = 1.5 / Math.max(unit, 0.25), half = CW / 2;
+      const edgeY = (sv) => {
+        const dx = Math.abs(sv) - (half - CR);
+        if (dx <= 0) return CH / 2;
+        return CH / 2 - CR + Math.sqrt(Math.max(0, CR * CR - Math.min(dx, CR) ** 2));
+      };
+      for (const it of items) {
+        const [cx, zb, psi] = it.pose;
+        const cv = canvases[it.layer];
+        if (!cv) continue;
+        const tpu = cv.width / CW, cs = Math.cos(psi), sn = Math.sin(psi);
+        const at = (sv, y) => proj(cx + sv * cs, zb + sv * sn, y);
+        for (let i = 0; i < strips; i++) {
+          const s0 = -half + (CW * i) / strips - (i > 0 ? eps : 0);
+          const s1 = -half + (CW * (i + 1)) / strips + (i < strips - 1 ? eps : 0);
+          if (FOCAL + zb + s0 * sn < 10 || FOCAL + zb + s1 * sn < 10) continue;
+          const n = Math.abs(s0) > half - CR - 1 || Math.abs(s1) > half - CR - 1 ? 6 : 1;
+          ctx.save();
+          ctx.beginPath();
+          for (let k = 0; k <= n; k++) {
+            const sv = Math.max(-half, Math.min(half, s0 + ((s1 - s0) * k) / n));
+            const pt = at(sv, edgeY(sv));
+            if (k === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+          }
+          for (let k = n; k >= 0; k--) {
+            const sv = Math.max(-half, Math.min(half, s0 + ((s1 - s0) * k) / n));
+            const pt = at(sv, -edgeY(sv));
+            ctx.lineTo(pt[0], pt[1]);
+          }
+          ctx.closePath();
+          ctx.clip();
+          const sm = (s0 + s1) / 2;
+          const tl = at(s0, CH / 2), tr = at(s1, CH / 2), mt = at(sm, CH / 2), mb = at(sm, -CH / 2);
+          const sx0 = (s0 + half) * tpu, sw = (s1 - s0) * tpu, ov = 1.025;
+          const a = (tr[0] - tl[0]) / sw, b = (tr[1] - tl[1]) / sw;
+          const c = ((mb[0] - mt[0]) / cv.height) * ov, d = ((mb[1] - mt[1]) / cv.height) * ov;
+          const smx = (sm + half) * tpu;
+          const ox = (mt[0] + mb[0]) / 2 - a * smx - c * (cv.height / 2);
+          const oy = (mt[1] + mb[1]) / 2 - b * smx - d * (cv.height / 2);
+          ctx.setTransform(a, b, c, d, ox, oy);
+          const x0 = Math.max(0, sx0 - 1), x1 = Math.min(cv.width, sx0 + sw + 1);
+          ctx.drawImage(cv, x0, 0, x1 - x0, cv.height, x0, 0, x1 - x0, cv.height);
+          ctx.restore();
+        }
+      }
+    }
+
+    const list = ARGUS_WARP_CARDS;
+    const N = list.length;
+    const stepVal = 1;
+    const gap = 3.6;
+    const bg = parseColor("#06040b", [6, 4, 11]);
+    const glowCols = list.map((c) => parseColor(c.glow || "#7D39EB"));
+    let reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", (ev) => {
+        reduced = ev.matches;
+      });
+    }
+
+    let current = 0;
+    const L = {
+      P: 0, from: 0, to: 0, t0: 0, n: STEP_FRAMES, v: 0, mode: "rest",
+      nextAuto: Infinity, fadeFrom: 0, fadeT0: 0, dragX: 0, dragP: 0, downX: 0,
+      moved: false, lastT: 0, visible: true, hiddenAt: 0
+    };
+
+    const announceCard = (idx) => {
+      const card = list[mod(idx, N)];
+      if (srLive && card) {
+        srLive.textContent = `${card.title.replace("\n", " ")}: ${card.value}${card.unit || ""}. ${card.footer || ""}`;
+      }
+    };
+    announceCard(0);
+
+    let gls = createGL(canvas);
+    let ctx2d = gls ? null : canvas.getContext("2d");
+    let cardCanvases = [];
+    let texW = 0, raf = 0, W = 2, H = 2, unit = 1;
+
+    const paintAll = (w) => {
+      cardCanvases = list.map((card) => {
+        const cv = document.createElement("canvas");
+        cv.width = w;
+        cv.height = Math.round((w * CH) / CW);
+        paintCard(cv, card, FONT_STACK);
+        return cv;
+      });
+      texW = w;
+      if (gls) uploadCards(gls, cardCanvases);
+    };
+
+    const resize = () => {
+      const r = wrap.getBoundingClientRect();
+      if (r.width < 10 || r.height < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(2, Math.round(r.width * dpr));
+      H = Math.max(2, Math.round(r.height * dpr));
+      if (canvas.width !== W) canvas.width = W;
+      if (canvas.height !== H) canvas.height = H;
+      unit = Math.min(W / 720, H / 440);
+      const want = Math.min(1024, Math.max(256, Math.round(CW * unit * 1.25)));
+      if (want !== texW) paintAll(want);
+    };
+
+    const poseSet = (P) => {
+      const ids = Array.from({ length: N }, (_, c) => ({ c, q: mod(c - P + N / 2, N) - N / 2 }))
+        .sort((a, b) => Math.abs(a.q) - Math.abs(b.q))
+        .slice(0, 4);
+      return ids.map(({ c, q }) => (Math.abs(q) > 2.05 ? { pose: [0, 0, 0], layer: -1 } : { pose: poseAt(q), layer: c }));
+    };
+
+    const progressAt = (now) => {
+      if (L.mode === "spin") {
+        const f = (now - L.t0) * 30;
+        L.P = L.from + (L.to - L.from) * spinN(f, L.n);
+        if (f >= L.n) L.mode = "rest";
+      } else if (L.mode === "spring") {
+        const dt = Math.min(0.034, Math.max(0, now - L.lastT));
+        L.lastT = now;
+        for (let i = 0; i < 4; i++) {
+          const acc = -60 * (L.P - L.to) - 13 * L.v;
+          L.v += (acc * dt) / 4;
+          L.P += (L.v * dt) / 4;
+        }
+        if (Math.abs(L.P - L.to) < 4e-4 && Math.abs(L.v) < 3e-3) {
+          L.P = L.to; L.v = 0; L.mode = "rest";
+        }
+      } else if (L.mode === "fade") {
+        const m = Math.min(1, (now - L.fadeT0) / 0.45);
+        if (m >= 1) L.mode = "rest";
+        return { P: L.P, Pb: L.fadeFrom, mix: 1 - m * m * (3 - 2 * m) };
+      }
+      return { P: L.P, Pb: 0, mix: 0 };
+    };
+
+    const poseArr = new Float32Array(32);
+    const glowArr = new Float32Array(24);
+    const shapeArr = new Float32Array(24);
+    const fill = (set, off) => {
+      set.forEach((s, i) => {
+        const j = off + i;
+        poseArr[j * 4] = s.pose[0];
+        poseArr[j * 4 + 1] = s.pose[1];
+        poseArr[j * 4 + 2] = s.pose[2];
+        poseArr[j * 4 + 3] = s.layer;
+        const gc = s.layer >= 0 ? glowCols[s.layer] : [255, 255, 255];
+        glowArr[j * 3] = gc[0] / 255;
+        glowArr[j * 3 + 1] = gc[1] / 255;
+        glowArr[j * 3 + 2] = gc[2] / 255;
+        const gs = s.layer >= 0 ? glowShape(s.pose) : [0, 1, 0];
+        shapeArr[j * 3] = gs[0];
+        shapeArr[j * 3 + 1] = gs[1];
+        shapeArr[j * 3 + 2] = gs[2];
+      });
+    };
+
+    const draw = (now) => {
+      if (!cardCanvases.length) return;
+      const { P, Pb, mix } = progressAt(now);
+      const setA = poseSet(P);
+      if (gls) {
+        const { gl, prog, loc } = gls;
+        gl.viewport(0, 0, W, H);
+        gl.useProgram(prog);
+        fill(setA, 0);
+        if (mix > 0) fill(poseSet(Pb), 4);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D_ARRAY, gls.tex);
+        gl.uniform1i(loc.uTex, 0);
+        gl.uniform2f(loc.uRes, W, H);
+        gl.uniform1f(loc.uUnit, unit);
+        gl.uniform4fv(loc.uPose, poseArr);
+        gl.uniform3fv(loc.uGlowCol, glowArr);
+        gl.uniform3fv(loc.uGlowShape, shapeArr);
+        gl.uniform3f(loc.uBg, bg[0] / 255, bg[1] / 255, bg[2] / 255);
+        gl.uniform1f(loc.uWarp, 1.0);
+        gl.uniform1f(loc.uMix, mix);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      } else if (ctx2d) {
+        const css = `rgb(${bg[0]}, ${bg[1]}, ${bg[2]})`;
+        drawFallback(ctx2d, W, H, unit, setA, cardCanvases, css, glowCols);
+        if (mix > 0) {
+          ctx2d.globalAlpha = mix;
+          drawFallback(ctx2d, W, H, unit, poseSet(Pb), cardCanvases, css, glowCols);
+          ctx2d.globalAlpha = 1;
+        }
+      }
+    };
+
+    const kick = () => {
+      if (!raf && L.visible) raf = requestAnimationFrame(loop);
+    };
+
+    const request = (next, fromAuto = false) => {
+      const delta = next - current;
+      if (delta === 0) return;
+      current = next;
+      announceCard(current);
+      const now = performance.now() / 1000;
+      if (reduced) {
+        L.fadeFrom = L.P;
+        L.P = Math.round(L.P) + delta;
+        L.mode = "fade";
+        L.fadeT0 = now;
+      } else if (L.mode !== "spring") {
+        const base = Math.round(L.P - DRIFT) + delta;
+        L.from = L.P;
+        L.to = base + DRIFT;
+        L.t0 = now;
+        L.n = fromAuto ? gap * 30 : STEP_FRAMES;
+        L.mode = "spin";
+      }
+      if (!fromAuto) L.nextAuto = now + gap;
+      kick();
+    };
+
+    const loop = () => {
+      raf = 0;
+      if (!L.visible) return;
+      const now = performance.now() / 1000;
+      if (!reduced && L.mode !== "drag" && L.mode !== "spring" && now >= L.nextAuto) {
+        L.nextAuto = Math.max(L.nextAuto + gap, now + gap * 0.5);
+        request(current + stepVal, true);
+      }
+      draw(now);
+      if (L.mode !== "rest" || !reduced) raf = requestAnimationFrame(loop);
+    };
+
+    const t0 = performance.now() / 1000;
+    if (!reduced) {
+      L.from = current - stepVal + DRIFT;
+      L.to = current + DRIFT;
+      L.t0 = t0 - REST_PHASE / 30;
+      L.n = STEP_FRAMES;
+      L.mode = "spin";
+      L.P = L.from + (L.to - L.from) * spin(REST_PHASE);
+      L.nextAuto = t0 + LEAD;
+    } else {
+      L.nextAuto = t0 + gap;
+    }
+
+    resize();
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => {
+        resize();
+        draw(performance.now() / 1000);
+      }).observe(wrap);
+    }
+    window.visualViewport?.addEventListener("resize", () => {
+      resize();
+      draw(performance.now() / 1000);
+    });
+
+    const setVisible = (vis) => {
+      const now = performance.now() / 1000;
+      if (vis === L.visible) return;
+      if (!vis) L.hiddenAt = now;
+      else {
+        const dt = now - L.hiddenAt;
+        L.t0 += dt; L.fadeT0 += dt; L.nextAuto += dt; L.lastT = now;
+      }
+      L.visible = vis;
+      if (vis) kick();
+    };
+    let inView = true;
+    if (window.IntersectionObserver) {
+      new IntersectionObserver((ents) => {
+        inView = ents.some((e) => e.isIntersecting);
+        setVisible(inView && document.visibilityState === "visible");
+      }).observe(wrap);
+    }
+    document.addEventListener("visibilitychange", () => setVisible(inView && document.visibilityState === "visible"));
+    canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); });
+    canvas.addEventListener("webglcontextrestored", () => {
+      gls = createGL(canvas);
+      texW = 0;
+      resize();
+      kick();
+    });
+    document.fonts?.addEventListener?.("loadingdone", () => {
+      texW = 0;
+      resize();
+      draw(performance.now() / 1000);
+    });
+
+    wrap.addEventListener("pointerdown", (e) => {
+      if (e.button > 0) return;
+      wrap.setPointerCapture?.(e.pointerId);
+      L.mode = "drag";
+      L.dragX = e.clientX;
+      L.downX = e.clientX;
+      L.dragP = L.P;
+      L.v = 0;
+      L.moved = false;
+      L.lastT = performance.now() / 1000;
+      kick();
+    });
+    wrap.addEventListener("pointermove", (e) => {
+      if (L.mode !== "drag") return;
+      const r = wrap.getBoundingClientRect();
+      const unitCss = Math.min(r.width / 720, r.height / 440);
+      const now = performance.now() / 1000;
+      const P = L.dragP - (e.clientX - L.dragX) / (Math.max(unitCss, 0.1) * 300);
+      const dt = Math.max(1 / 240, now - L.lastT);
+      L.v = 0.6 * L.v + 0.4 * ((P - L.P) / dt);
+      L.P = P;
+      L.lastT = now;
+      if (Math.abs(e.clientX - L.downX) > 5) L.moved = true;
+      draw(now);
+    });
+    const endDrag = (e) => {
+      if (L.mode !== "drag") return;
+      const now = performance.now() / 1000;
+      L.nextAuto = now + gap;
+      if (!L.moved) {
+        L.mode = "rest";
+        const r = wrap.getBoundingClientRect();
+        const u = (e.clientX - r.left - r.width / 2) / Math.max(Math.min(r.width / 720, r.height / 440), 0.1);
+        if (u > 150) request(current + 1);
+        else if (u < -150) request(current - 1);
+        return;
+      }
+      if (now - L.lastT > 0.08) L.v = 0;
+      const target = Math.round(L.P + L.v * 0.16);
+      const from = Math.round(L.dragP - DRIFT);
+      L.to = target;
+      L.mode = "spring";
+      L.lastT = now;
+      const next = current + (target - from);
+      if (next !== current) {
+        current = next;
+        announceCard(current);
+      }
+      kick();
+    };
+    wrap.addEventListener("pointerup", endDrag);
+    wrap.addEventListener("pointercancel", endDrag);
+    wrap.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      request(current + (e.key === "ArrowRight" ? 1 : -1));
+    });
+    if (prevBtn) prevBtn.addEventListener("click", () => request(current - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => request(current + 1));
+
+    draw(t0);
+    kick();
+  })();
 </script>
 
 <!-- THREE.JS 3D ROBOT CAD (WITH EDGES OUTLINE) + VIRTUAL PLAYABLE ARENA -->
@@ -4700,6 +5818,1330 @@
     requestAnimationFrame(tick);
   }
   initArenaSimulator();
+
+  // ── CONTACT SECTION ORBITAL PLANET (AsteroidBeltPlanet adapted for ARGUS) ──
+  function initContactAsteroidPlanet() {
+    const root = document.getElementById('contact');
+    const canvas = document.getElementById('contactPlanetCanvas');
+    if (!root || !canvas) return;
+
+    const getCenter = () => (window.innerWidth < 941 ? [0.50, 0.24] : [0.27, 0.56]);
+    const params = {
+      ink: '#dfd0ff',
+      background: '#07060b',
+      center: getCenter(),
+      size: 0.92,
+      craters: 1,
+      relief: 1,
+      maria: 0.6,
+      spin: 1,
+      lightAngle: 140,
+      lightFront: 0.24,
+      beltInner: 1.22,
+      beltOuter: 2.45,
+      thickness: 0.13,
+      tilt: 22,
+      roll: 28,
+      rocks: 3400,
+      rockSize: 1,
+      dust: 0.65,
+      haze: 1,
+      beltShadow: 0.85,
+      speed: 1,
+      stipple: 'dither',
+      stippleSize: 1,
+      levels: 4,
+      stars: 0.85,
+      grain: 1,
+      exposure: 1.05,
+      seed: 7
+    };
+
+    const hexToRgb = (hex) => {
+      let h = String(hex).trim().replace(/^#/, '');
+      if (/^[0-9a-f]{3}$/i.test(h)) h = h.replace(/./g, (c) => c + c);
+      if (!/^[0-9a-f]{6}$/i.test(h)) return [0, 0, 0];
+      const n = parseInt(h, 16);
+      return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+    };
+    const approach = (cur, tgt, dt, rate) => cur + (tgt - cur) * (1 - Math.exp(-Math.max(dt, 0) * rate));
+    const pointerToParallax = (x, y, rect) => {
+      const clamp = (v) => Math.max(-1, Math.min(1, v));
+      return [
+        clamp(((x - rect.left) / Math.max(rect.width, 1)) * 2 - 1),
+        clamp(1 - ((y - rect.top) / Math.max(rect.height, 1)) * 2)
+      ];
+    };
+    const idleDrift = (t) => [
+      0.35 * Math.sin(t * 0.11) + 0.12 * Math.sin(t * 0.27 + 1.7),
+      0.25 * Math.sin(t * 0.15 + 0.6)
+    ];
+    const rng = (seed) => {
+      let a = Math.floor(seed * 9973 + 0x9e3779b9) >>> 0;
+      return () => {
+        a = (a + 0x6d2b79f5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    };
+    const ORBIT_K = 0.24;
+    const angularVelocity = (r, speed = 1) => speed * ORBIT_K * Math.pow(Math.max(r, 0.5), -1.5);
+    const beltDensity = (r, inner, outer) => {
+      const t = (r - inner) / Math.max(outer - inner, 1e-3);
+      if (t < 0 || t > 1) return 0;
+      const ss = (a, b, x) => {
+        const u = Math.max(0, Math.min(1, (x - a) / (b - a)));
+        return u * u * (3 - 2 * u);
+      };
+      let e = ss(0, 0.12, t) * (1 - ss(0.72, 1, t));
+      e *= 1 - 0.45 * Math.exp(-(((t - 0.38) / 0.035) ** 2));
+      e *= 1 - 0.3 * Math.exp(-(((t - 0.63) / 0.02) ** 2));
+      return e;
+    };
+    const rockSizeFn = (u, min = 0.006, max = 0.13, slope = 1.55) => {
+      const k = 1 - Math.pow(max / min, -slope);
+      return min * Math.pow(1 - u * k, -1 / slope);
+    };
+    const cameraDistance = (w, h, size, outer, fovDeg) => {
+      const tan = Math.tan((fovDeg * Math.PI) / 360);
+      return (outer * Math.max(h, 1)) / (tan * Math.max(size, 0.05) * Math.min(Math.max(w, 1), Math.max(h, 1)));
+    };
+    const frameCenter = (center, w, h, size) => {
+      const aspect = Math.max(w, 1) / Math.max(h, 1);
+      const pull = Math.max(0, Math.min(1, (aspect - 0.75) / 0.6));
+      let x = 0.5 + (center[0] - 0.5) * pull;
+      const half = (size * Math.min(w, h) * 0.5) / Math.max(w, 1);
+      if (half < 0.5) x = Math.max(half, Math.min(1 - half, x));
+      else x = 0.5;
+      return [x, center[1]];
+    };
+    const dragStep = (dx, dy, fling, tiltOffset) => [
+      Math.max(-60, Math.min(60, Number.isFinite(dx) ? fling + dx * 0.35 : fling)),
+      Math.max(-16, Math.min(16, Number.isFinite(dy) ? tiltOffset + dy * 0.09 : tiltOffset))
+    ];
+
+    function icosphere(detail) {
+      const t = (1 + Math.sqrt(5)) / 2;
+      const verts = [
+        [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
+        [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
+        [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]
+      ].map(([x, y, z]) => {
+        const l = Math.hypot(x, y, z);
+        return [x / l, y / l, z / l];
+      });
+      let faces = [
+        [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+        [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+        [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+        [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]
+      ];
+      for (let d = 0; d < detail; d++) {
+        const cache = new Map();
+        const mid = (a, b) => {
+          const key = a < b ? a + '_' + b : b + '_' + a;
+          const hit = cache.get(key);
+          if (hit !== undefined) return hit;
+          const x = (verts[a][0] + verts[b][0]) / 2;
+          const y = (verts[a][1] + verts[b][1]) / 2;
+          const z = (verts[a][2] + verts[b][2]) / 2;
+          const l = Math.hypot(x, y, z);
+          verts.push([x / l, y / l, z / l]);
+          cache.set(key, verts.length - 1);
+          return verts.length - 1;
+        };
+        const next = [];
+        for (const [a, b, c] of faces) {
+          const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a);
+          next.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]);
+        }
+        faces = next;
+      }
+      return { verts, faces };
+    }
+
+    function valueNoise3(seed) {
+      const h = (x, y, z) => {
+        let n = (x * 374761393 + y * 668265263 + z * 1274126177 + seed * 69069) | 0;
+        n = Math.imul(n ^ (n >>> 13), 1274126177);
+        return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+      };
+      const s = (u) => u * u * (3 - 2 * u);
+      return (x, y, z) => {
+        const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z);
+        const u = s(x - X), v = s(y - Y), w = s(z - Z);
+        const l = (a, b, k) => a + (b - a) * k;
+        return l(
+          l(l(h(X, Y, Z), h(X + 1, Y, Z), u), l(h(X, Y + 1, Z), h(X + 1, Y + 1, Z), u), v),
+          l(l(h(X, Y, Z + 1), h(X + 1, Y, Z + 1), u), l(h(X, Y + 1, Z + 1), h(X + 1, Y + 1, Z + 1), u), v),
+          w
+        );
+      };
+    }
+
+    function rockGeometry(detail, shapeSeed) {
+      const { verts, faces } = icosphere(detail);
+      const noise = valueNoise3(shapeSeed * 131 + 17);
+      const rand = rng(shapeSeed * 7.31 + 3);
+      const planes = [];
+      const chips = 4 + Math.floor(rand() * 4);
+      for (let i = 0; i < chips; i++) {
+        const z = rand() * 2 - 1;
+        const a = rand() * Math.PI * 2;
+        const r = Math.sqrt(1 - z * z);
+        planes.push([r * Math.cos(a), r * Math.sin(a), z, 0.62 + rand() * 0.28]);
+      }
+      const pos = new Float32Array(verts.length * 3);
+      verts.forEach(([x, y, z], i) => {
+        const f = (k, o) => noise(x * k + o, y * k + o * 1.7, z * k - o);
+        let d = 1 + 0.42 * (f(1.1, 3) - 0.5) + 0.2 * (f(2.6, 9) - 0.5) + 0.08 * (f(6, 21) - 0.5);
+        let px = x * d, py = y * d, pz = z * d;
+        for (const [nx, ny, nz, off] of planes) {
+          const s = px * nx + py * ny + pz * nz;
+          if (s > off) {
+            const k = (s - off) * 0.92;
+            px -= nx * k; py -= ny * k; pz -= nz * k;
+          }
+        }
+        pos[i * 3] = px; pos[i * 3 + 1] = py; pos[i * 3 + 2] = pz;
+      });
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      g.setIndex(faces.flat());
+      g.computeVertexNormals();
+      return g;
+    }
+
+    const COMMON = `
+uniform vec3 uLight;
+uniform float uIn;
+uniform float uOut;
+float hash13(vec3 p3) {
+  p3 = fract(p3 * 0.1031);
+  p3 += dot(p3, p3.zyx + 31.32);
+  return fract((p3.x + p3.y) * p3.z);
+}
+float noise3(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  vec3 u = f * f * (3.0 - 2.0 * f);
+  float a = mix(mix(hash13(i), hash13(i + vec3(1, 0, 0)), u.x), mix(hash13(i + vec3(0, 1, 0)), hash13(i + vec3(1, 1, 0)), u.x), u.y);
+  float b = mix(mix(hash13(i + vec3(0, 0, 1)), hash13(i + vec3(1, 0, 1)), u.x), mix(hash13(i + vec3(0, 1, 1)), hash13(i + vec3(1, 1, 1)), u.x), u.y);
+  return mix(a, b, u.z);
+}
+float beltDensity(float r) {
+  float t = (r - uIn) / (uOut - uIn);
+  if (t < 0.0 || t > 1.0) return 0.0;
+  float e = smoothstep(0.0, 0.12, t) * (1.0 - smoothstep(0.72, 1.0, t));
+  e *= 1.0 - 0.45 * exp(-pow((t - 0.38) / 0.035, 2.0));
+  e *= 1.0 - 0.3 * exp(-pow((t - 0.63) / 0.02, 2.0));
+  return e;
+}
+float planetShadow(vec3 p) {
+  float b = dot(p, uLight);
+  if (b > 0.0) return 1.0;
+  float d = sqrt(max(dot(p, p) - b * b, 0.0));
+  return smoothstep(0.96, 1.04, d);
+}
+`;
+
+    const ROCK_VERT = `
+attribute vec4 aOrbit;
+attribute vec4 aSpin;
+attribute vec4 aShape;
+uniform float uTime;
+uniform float uOmega;
+varying vec3 vWorld;
+varying vec3 vNormal;
+varying vec3 vLocal;
+varying float vTone;
+varying float vSize;
+mat3 axisAngle(vec3 a, float t) {
+  float c = cos(t), s = sin(t), k = 1.0 - c;
+  return mat3(
+    c + a.x * a.x * k, a.y * a.x * k + a.z * s, a.z * a.x * k - a.y * s,
+    a.x * a.y * k - a.z * s, c + a.y * a.y * k, a.z * a.y * k + a.x * s,
+    a.x * a.z * k + a.y * s, a.y * a.z * k - a.x * s, c + a.z * a.z * k);
+}
+void main() {
+  float r = aOrbit.x;
+  float ang = aOrbit.y + uTime * uOmega * pow(r, -1.5);
+  vec3 c = vec3(cos(ang) * r, aOrbit.z, -sin(ang) * r);
+  mat3 R = axisAngle(normalize(aSpin.xyz), aSpin.w * uTime + aOrbit.y * 7.0);
+  vec3 lp = R * (position * aShape.xyz) * aOrbit.w;
+  vec3 ln = normalize(R * (normal / aShape.xyz));
+  vec4 world = modelMatrix * vec4(c + lp, 1.0);
+  vWorld = world.xyz;
+  vNormal = normalize(mat3(modelMatrix) * ln);
+  vLocal = position * aShape.xyz * 2.2 + aOrbit.y * 13.0;
+  vTone = aShape.w;
+  vSize = aOrbit.w;
+  gl_Position = projectionMatrix * viewMatrix * world;
+}
+`;
+
+    const ROCK_FRAG = `
+varying vec3 vWorld;
+varying vec3 vNormal;
+varying vec3 vLocal;
+varying float vTone;
+varying float vSize;
+void main() {
+  vec3 n = normalize(vNormal);
+  float h = (noise3(vLocal * 3.0) * 0.6 + noise3(vLocal * 8.0) * 0.4) * vSize * 0.14;
+  vec3 dpx = dFdx(vWorld), dpy = dFdy(vWorld);
+  vec3 r1 = cross(dpy, n), r2 = cross(n, dpx);
+  float det = dot(dpx, r1);
+  vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+  n = normalize(abs(det) * n - grad);
+  float ndl = dot(n, uLight);
+  float sun = planetShadow(vWorld);
+  float lit = max(ndl, 0.0) * sun;
+  vec3 toPlanet = normalize(-vWorld);
+  float shine = max(dot(n, toPlanet), 0.0) * max(dot(-toPlanet, uLight), 0.0) * 0.06;
+  float lum = vTone * (1.7 * lit + 0.02 + shine);
+  gl_FragColor = vec4(vec3(lum), 1.0);
+}
+`;
+
+    const PLANET_VERT = `
+varying vec3 vObj;
+varying vec3 vWorld;
+void main() {
+  vObj = position;
+  vec4 w = modelMatrix * vec4(position, 1.0);
+  vWorld = w.xyz;
+  gl_Position = projectionMatrix * viewMatrix * w;
+}
+`;
+
+    const PLANET_FRAG = `
+uniform sampler2D uSurf;
+uniform vec3 uBeltN;
+uniform float uRelief;
+uniform float uBeltShadow;
+uniform mat3 uRot;
+varying vec3 vObj;
+varying vec3 vWorld;
+const float PI = 3.14159265;
+vec4 surf(vec3 d) {
+  vec2 uv = vec2(atan(d.z, d.x) / (2.0 * PI) + 0.5, asin(clamp(d.y, -1.0, 1.0)) / PI + 0.5);
+  return texture2D(uSurf, uv);
+}
+void main() {
+  vec3 d = normalize(vObj);
+  vec3 a = abs(d.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+  vec3 t1 = normalize(cross(a, d));
+  vec3 t2 = cross(d, t1);
+  float e = 0.0024;
+  vec4 s0 = surf(d);
+  float h1 = surf(normalize(d + t1 * e)).r;
+  float h2 = surf(normalize(d + t2 * e)).r;
+  vec3 g = ((h1 - s0.r) * t1 + (h2 - s0.r) * t2) / e;
+  mat3 M = uRot;
+  vec3 n = normalize(M * normalize(d - uRelief * g));
+  vec3 ng = normalize(M * d);
+  vec3 V = normalize(cameraPosition - vWorld);
+  float cosi = max(dot(n, uLight), 0.0);
+  float cosg = dot(ng, uLight);
+  cosi *= smoothstep(-0.06, 0.16, cosg);
+  float coso = max(dot(ng, V), 0.0);
+  float ls = 2.0 * cosi / (cosi + coso + 0.05);
+  float lit = mix(cosi, 0.5 * ls, 0.3);
+  float shade = 1.0;
+  float den = dot(uLight, uBeltN);
+  if (abs(den) > 1e-3) {
+    float t = -dot(vWorld, uBeltN) / den;
+    if (t > 0.0) {
+      vec3 q = vWorld + uLight * t;
+      float rr = length(q);
+      float grit = 0.55 + 0.45 * noise3(q * 9.0);
+      shade = 1.0 - uBeltShadow * beltDensity(rr) * grit;
+    }
+  }
+  float albedo = s0.g;
+  float lum = albedo * (1.45 * lit * shade + 0.012);
+  gl_FragColor = vec4(vec3(lum), 1.0);
+}
+`;
+
+    const BAKE_FRAG = `
+uniform vec2 uSize;
+uniform float uSeed;
+uniform float uCraters;
+uniform float uMaria;
+const float PI = 3.14159265;
+vec4 hash43(vec3 p) {
+  vec4 p4 = fract(vec4(p.xyzx) * vec4(0.1031, 0.1030, 0.0973, 0.1099));
+  p4 += dot(p4, p4.wzxy + 33.33);
+  return fract((p4.xxyz + p4.yzzw) * p4.zywx);
+}
+float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
+float smax(float a, float b, float k) { return -smin(-a, -b, k); }
+float craterLayer(vec3 p, float scale, float dens, float seed) {
+  vec3 g = p * scale + seed;
+  vec3 i = floor(g), f = g - i;
+  float h = 0.0;
+  for (int z = -1; z <= 1; z++)
+  for (int y = -1; y <= 1; y++)
+  for (int x = -1; x <= 1; x++) {
+    vec3 o = vec3(float(x), float(y), float(z));
+    vec4 rnd = hash43(i + o + seed * 1.37);
+    if (rnd.w > dens) continue;
+    float rad = 0.16 + 0.3 * fract(rnd.w * 91.7 + rnd.x * 3.1);
+    vec3 c = o + 0.15 + rnd.xyz * 0.7;
+    float q = length(f - c) / rad;
+    if (q > 1.9) continue;
+    float cav = q * q - 1.0;
+    float rimX = min(q - 1.75, 0.0);
+    float age = fract(rnd.x * 17.3 + rnd.y * 5.1);
+    float rim = (0.18 + 0.3 * age) * rimX * rimX;
+    float s = smax(cav, -0.3 - 0.2 * age, 0.3);
+    s = smin(s, rim, 0.32);
+    h += s * rad * (0.35 + 0.65 * age);
+  }
+  return h / scale;
+}
+float fbm(vec3 p) {
+  float s = 0.0, a = 0.5;
+  for (int i = 0; i < 5; i++) { s += a * noise3(p); p = p * 2.03 + 11.7; a *= 0.5; }
+  return s;
+}
+void main() {
+  vec2 uv = gl_FragCoord.xy / uSize;
+  float lon = (uv.x - 0.5) * 2.0 * PI;
+  float lat = (uv.y - 0.5) * PI;
+  vec3 d = vec3(cos(lat) * cos(lon), sin(lat), cos(lat) * sin(lon));
+  vec3 p = d + uSeed * 0.731;
+  float mare = smoothstep(0.47, 0.6, fbm(p * 1.4 + 3.0)) * uMaria;
+  float ridge = 1.0 - abs(fbm(p * 2.2 + 7.0) * 2.0 - 1.0);
+  float terrain = (fbm(p * 4.0) - 0.5) * 0.07 + ridge * ridge * 0.035 + (fbm(p * 16.0) - 0.5) * 0.012;
+  float k = uCraters;
+  float cr = craterLayer(d, 2.6, 0.22 * k, uSeed) * 1.3
+           + craterLayer(d, 6.0, 0.36 * k, uSeed + 7.0)
+           + craterLayer(d, 13.0, 0.45 * k, uSeed + 13.0)
+           + craterLayer(d, 29.0, 0.5 * k, uSeed + 29.0) * 0.9;
+  float h = terrain * (1.0 - 0.7 * mare) + cr * (1.0 - 0.45 * mare) * 0.5;
+  float albedo = 0.86 - 0.32 * mare + 0.1 * (fbm(p * 9.0) - 0.5) + 0.6 * clamp(-cr, 0.0, 0.05);
+  gl_FragColor = vec4(h, clamp(albedo, 0.2, 1.0), 0.0, 1.0);
+}
+`;
+
+    const DUST_VERT = `
+attribute vec4 aOrbit;
+attribute float aTone;
+uniform float uTime;
+uniform float uOmega;
+uniform float uPx;
+varying float vLum;
+void main() {
+  float r = aOrbit.x;
+  float ang = aOrbit.y + uTime * uOmega * pow(r, -1.5);
+  vec4 world = modelMatrix * vec4(cos(ang) * r, aOrbit.z, -sin(ang) * r, 1.0);
+  vec4 mv = viewMatrix * world;
+  float px = aOrbit.w * uPx / -mv.z;
+  vLum = aTone * planetShadow(world.xyz) * min(px * px, 1.0);
+  gl_PointSize = max(px, 1.0);
+  gl_Position = projectionMatrix * mv;
+}
+`;
+
+    const DUST_FRAG = `
+varying float vLum;
+void main() {
+  vec2 c = gl_PointCoord - 0.5;
+  float a = smoothstep(0.5, 0.2, length(c));
+  gl_FragColor = vec4(vec3(vLum * a), 1.0);
+}
+`;
+
+    const HAZE_VERT = `
+varying vec3 vLocal;
+varying vec3 vWorld;
+void main() {
+  vLocal = position;
+  vec4 w = modelMatrix * vec4(position, 1.0);
+  vWorld = w.xyz;
+  gl_Position = projectionMatrix * viewMatrix * w;
+}
+`;
+
+    const HAZE_FRAG = `
+uniform float uTime;
+uniform float uOmega;
+uniform float uHaze;
+uniform float uLayer;
+varying vec3 vLocal;
+varying vec3 vWorld;
+void main() {
+  float r = length(vLocal.xz);
+  float ang = atan(-vLocal.z, vLocal.x) - uTime * uOmega * 0.3;
+  vec3 q = vec3(cos(ang) * r, sin(ang) * r, uLayer) * 2.2;
+  float n = noise3(q) * 0.6 + noise3(q * 2.7 + 5.0) * 0.4;
+  float d = beltDensity(r) * smoothstep(0.22, 0.85, n);
+  float lum = d * uHaze * 0.13 * (0.12 + 0.88 * planetShadow(vWorld));
+  gl_FragColor = vec4(vec3(lum), 1.0);
+}
+`;
+
+    const DEBRIS_VERT = `
+attribute vec4 aShape;
+attribute vec2 aPh;
+varying vec3 vWorld;
+varying vec3 vNormal;
+varying vec3 vLocal;
+varying float vTone;
+varying float vSize;
+void main() {
+  mat4 M = modelMatrix * instanceMatrix;
+  vec4 world = M * vec4(position, 1.0);
+  vWorld = world.xyz;
+  vNormal = normalize(transpose(inverse(mat3(M))) * normal);
+  vLocal = position * aShape.xyz * 2.2 + aPh.x * 13.0;
+  vTone = aShape.w;
+  vSize = aPh.y;
+  gl_Position = projectionMatrix * viewMatrix * world;
+}
+`;
+
+    const SHARD_VERT = `
+attribute float aSize;
+attribute float aTone;
+uniform float uPx;
+varying float vLum;
+void main() {
+  vec4 mv = viewMatrix * vec4(position, 1.0);
+  float px = aSize * uPx / -mv.z;
+  vLum = aTone * planetShadow(position) * min(px * px, 1.0) * 1.3;
+  gl_PointSize = max(px, 1.0);
+  gl_Position = projectionMatrix * mv;
+}
+`;
+
+    const STAR_VERT = `
+attribute vec2 aStar;
+uniform float uDpr;
+varying float vLum;
+void main() {
+  vLum = aStar.y;
+  gl_PointSize = aStar.x * uDpr;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+`;
+
+    const STAR_FRAG = `
+varying float vLum;
+void main() {
+  float a = smoothstep(0.5, 0.1, length(gl_PointCoord - 0.5));
+  gl_FragColor = vec4(vec3(vLum * a), 1.0);
+}
+`;
+
+    const POST_VERT = `void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+    const POST_FRAG = `
+uniform sampler2D uScene;
+uniform vec2 uRes;
+uniform float uCell;
+uniform float uMode;
+uniform float uLevels;
+uniform float uExposure;
+uniform float uGrain;
+uniform vec3 uInk;
+uniform vec3 uBg;
+float hash12(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+float tone(vec2 uv) {
+  float x = texture2D(uScene, uv).r;
+  float l = 1.0 - exp(-x * uExposure * 2.6);
+  return pow(clamp(l, 0.0, 1.0), 1.2);
+}
+void main() {
+  vec2 fc = gl_FragCoord.xy;
+  vec2 cell = floor(fc / uCell);
+  float L = tone((cell + 0.5) * uCell / uRes);
+  L += uGrain * 0.012 * step(0.985, hash12(cell + 3.1));
+  float thr = mix(ign(cell), hash12(cell), 0.45);
+  float n = uLevels - 1.0;
+  float v = clamp(floor(L * n + thr) / n, 0.0, 1.0);
+  gl_FragColor = vec4(mix(uBg, uInk, v), 1.0);
+}
+`;
+
+    const INTERACTIVE = 'a,button,input,textarea,select,label,summary,form,.contact-form-box,[role=button],[contenteditable]';
+
+    function glyphPoints(el, origin, budget) {
+      const box = el.getBoundingClientRect();
+      const W = Math.ceil(box.width) + 4;
+      const H = Math.ceil(box.height) + 4;
+      const out = [];
+      if (W < 3 || H < 3) return out;
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      if (!g) return out;
+      g.fillStyle = '#fff';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const text = n.textContent || '';
+        const host = n.parentElement;
+        if (!host) continue;
+        const cs = getComputedStyle(host);
+        g.font = cs.font || cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        for (let i = 0; i < text.length; i++) {
+          if (!text[i].trim()) continue;
+          range.setStart(n, i);
+          range.setEnd(n, i + 1);
+          const b = range.getBoundingClientRect();
+          if (!b.width) continue;
+          g.fillText(text[i], b.left - box.left + b.width / 2 + 2, b.top - box.top + b.height / 2 + 2);
+        }
+      }
+      const d = g.getImageData(0, 0, W, H).data;
+      let ink = 0;
+      for (let i = 3; i < d.length; i += 4) if (d[i] > 110) ink++;
+      const stepPx = Math.max(1.5, Math.sqrt(ink / budget));
+      for (let y = 0; y < H; y += stepPx) {
+        for (let x = 0; x < W; x += stepPx) {
+          const jx = x + Math.random() * stepPx * 0.8;
+          const jy = y + Math.random() * stepPx * 0.8;
+          if (d[(Math.min(H - 1, Math.floor(jy)) * W + Math.min(W - 1, Math.floor(jx))) * 4 + 3] > 110) {
+            out.push(box.left - origin.left + jx - 2, box.top - origin.top + jy - 2);
+          }
+        }
+      }
+      return out;
+    }
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+    } catch (_) {
+      canvas.style.background = 'radial-gradient(circle at 27% 56%, rgba(125,57,235,0.22), transparent 44%), #07060b';
+      return;
+    }
+    renderer.setPixelRatio(1);
+    renderer.autoClear = true;
+
+    const FOV = 28, BAKE_W = 1024, BAKE_H = 512;
+    const rand = rng(params.seed);
+    const gauss = () => Math.sqrt(-2 * Math.log(Math.max(rand(), 1e-6))) * Math.cos(2 * Math.PI * rand());
+
+    const shared = {
+      uLight: { value: new THREE.Vector3(-0.6, 0.55, 0.6).normalize() },
+      uIn: { value: params.beltInner },
+      uOut: { value: params.beltOuter },
+      uTime: { value: 0 },
+      uOmega: { value: ORBIT_K }
+    };
+    const makeMat = (vs, fs, extra = {}, opts = {}) => new THREE.ShaderMaterial({
+      uniforms: { ...shared, ...extra },
+      vertexShader: COMMON + vs,
+      fragmentShader: COMMON + fs,
+      ...opts
+    });
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 400);
+    const orthoCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+    const bakeTarget = new THREE.WebGLRenderTarget(BAKE_W, BAKE_H, {
+      type: THREE.HalfFloatType,
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      wrapS: THREE.RepeatWrapping,
+      wrapT: THREE.ClampToEdgeWrapping,
+      generateMipmaps: false,
+      depthBuffer: false
+    });
+    const quadGeo = new THREE.BufferGeometry();
+    quadGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
+    {
+      const bakeMat = new THREE.ShaderMaterial({
+        uniforms: {
+          uSize: { value: new THREE.Vector2(BAKE_W, BAKE_H) },
+          uSeed: { value: (params.seed % 97) * 1.618 },
+          uCraters: { value: params.craters },
+          uMaria: { value: params.maria },
+          uIn: { value: 0 },
+          uOut: { value: 1 },
+          uLight: { value: new THREE.Vector3() }
+        },
+        vertexShader: POST_VERT,
+        fragmentShader: COMMON + BAKE_FRAG
+      });
+      const bakeScene = new THREE.Scene();
+      const tri = new THREE.Mesh(quadGeo, bakeMat);
+      tri.frustumCulled = false;
+      bakeScene.add(tri);
+      renderer.setRenderTarget(bakeTarget);
+      renderer.render(bakeScene, orthoCam);
+      renderer.setRenderTarget(null);
+      bakeMat.dispose();
+    }
+
+    const planetMat = makeMat(PLANET_VERT, PLANET_FRAG, {
+      uSurf: { value: bakeTarget.texture },
+      uBeltN: { value: new THREE.Vector3(0, 1, 0) },
+      uRelief: { value: params.relief },
+      uBeltShadow: { value: params.beltShadow },
+      uRot: { value: new THREE.Matrix3() }
+    });
+    const planetGeo = new THREE.SphereGeometry(1, 160, 112);
+    const axis = new THREE.Group();
+    axis.rotation.set(-0.25, 0, 0.38);
+    const planet = new THREE.Mesh(planetGeo, planetMat);
+    axis.add(planet);
+    scene.add(axis);
+
+    const belt = new THREE.Group();
+    scene.add(belt);
+
+    const rocks = [];
+    const clumps = Array.from({ length: 24 }, () => {
+      let r = 0;
+      for (let k = 0; k < 40; k++) {
+        r = params.beltInner + rand() * (params.beltOuter - params.beltInner);
+        if (rand() < beltDensity(r, params.beltInner, params.beltOuter)) break;
+      }
+      return { r, ph: rand() * Math.PI * 2 };
+    });
+    for (let i = 0; i < params.rocks; i++) {
+      let r = 0, ph = rand() * Math.PI * 2;
+      if (rand() < 0.3) {
+        const c = clumps[Math.floor(rand() * clumps.length)];
+        r = c.r + gauss() * 0.08;
+        ph = c.ph + gauss() * 0.22;
+      } else {
+        for (let k = 0; k < 40; k++) {
+          r = params.beltInner + rand() * (params.beltOuter - params.beltInner);
+          if (rand() < beltDensity(r, params.beltInner, params.beltOuter)) break;
+        }
+      }
+      const t = (r - params.beltInner) / (params.beltOuter - params.beltInner);
+      const s = rockSizeFn(rand()) * params.rockSize;
+      const y = gauss() * params.thickness * (0.55 + 0.8 * t) * (s > 0.05 ? 0.5 : 1);
+      rocks.push({ r, ph, y, s });
+    }
+
+    const SHAPES = 6;
+    const classes = [
+      { detail: 1, test: (s) => s < 0.016 },
+      { detail: 2, test: (s) => s >= 0.016 && s < 0.045 },
+      { detail: 3, test: (s) => s >= 0.045 }
+    ];
+    const rockMat = makeMat(ROCK_VERT, ROCK_FRAG);
+    const pickables = [];
+    const baseGeos = [];
+    for (const cls of classes) {
+      const members = rocks.filter((k) => cls.test(k.s));
+      for (let shape = 0; shape < SHAPES; shape++) {
+        const list = members.filter((_, i) => i % SHAPES === shape);
+        if (!list.length) continue;
+        const base = rockGeometry(cls.detail, params.seed * 10 + shape);
+        if (cls.detail === 1) baseGeos.push(base);
+        const g = new THREE.InstancedBufferGeometry();
+        g.index = base.index;
+        g.setAttribute('position', base.getAttribute('position'));
+        g.setAttribute('normal', base.getAttribute('normal'));
+        const orbit = new Float32Array(list.length * 4);
+        const spin = new Float32Array(list.length * 4);
+        const form = new Float32Array(list.length * 4);
+        list.forEach((k, i) => {
+          orbit.set([k.r, k.ph, k.y, k.s], i * 4);
+          const z = rand() * 2 - 1, a = rand() * Math.PI * 2, q = Math.sqrt(1 - z * z);
+          const rate = (0.15 + rand() * 0.9) * (k.s > 0.05 ? 0.35 : 1) * (rand() < 0.5 ? -1 : 1);
+          spin.set([q * Math.cos(a), q * Math.sin(a), z, rate], i * 4);
+          form.set([1 + rand() * 0.6, 0.55 + rand() * 0.45, 0.75 + rand() * 0.35, 0.5 + rand() * 0.5], i * 4);
+        });
+        const orbitAttr = new THREE.InstancedBufferAttribute(orbit, 4);
+        if (cls.detail > 1) {
+          list.forEach((k, i) => {
+            pickables.push({
+              attr: orbitAttr, i, r: k.r, ph: k.ph, y: k.y, s: k.s,
+              form: Array.from(form.subarray(i * 4, i * 4 + 4)),
+              spin: Array.from(spin.subarray(i * 4, i * 4 + 4)),
+              base
+            });
+          });
+        }
+        g.setAttribute('aOrbit', orbitAttr);
+        g.setAttribute('aSpin', new THREE.InstancedBufferAttribute(spin, 4));
+        g.setAttribute('aShape', new THREE.InstancedBufferAttribute(form, 4));
+        g.instanceCount = list.length;
+        const mesh = new THREE.Mesh(g, rockMat);
+        mesh.frustumCulled = false;
+        belt.add(mesh);
+      }
+    }
+
+    const pxU = { value: 500 };
+    const dustCount = Math.round(32000 * params.dust);
+    if (dustCount > 0) {
+      const orbit = new Float32Array(dustCount * 4);
+      const toneArr = new Float32Array(dustCount);
+      for (let i = 0; i < dustCount; i++) {
+        let r = 0;
+        for (let k = 0; k < 40; k++) {
+          r = params.beltInner * 0.97 + rand() * (params.beltOuter * 1.06 - params.beltInner * 0.97);
+          if (rand() < Math.max(beltDensity(r, params.beltInner, params.beltOuter), 0.04)) break;
+        }
+        const t = (r - params.beltInner) / (params.beltOuter - params.beltInner);
+        orbit.set([r, rand() * Math.PI * 2, gauss() * params.thickness * (0.7 + 0.9 * t), 0.003 + rand() * rand() * 0.012], i * 4);
+        toneArr[i] = 0.35 + rand() * 0.65;
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(dustCount * 3), 3));
+      g.setAttribute('aOrbit', new THREE.BufferAttribute(orbit, 4));
+      g.setAttribute('aTone', new THREE.BufferAttribute(toneArr, 1));
+      const pts = new THREE.Points(g, makeMat(DUST_VERT, DUST_FRAG, { uPx: pxU }, {
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+      }));
+      pts.frustumCulled = false;
+      belt.add(pts);
+    }
+
+    const hazeGeo = new THREE.RingGeometry(params.beltInner * 0.95, params.beltOuter * 1.04, 192, 12);
+    hazeGeo.rotateX(-Math.PI / 2);
+    const hazeMats = [];
+    [-0.55, 0, 0.55].forEach((k, i) => {
+      const m = makeMat(HAZE_VERT, HAZE_FRAG, { uHaze: { value: 1 }, uLayer: { value: i * 3.7 } }, {
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
+      });
+      hazeMats.push(m);
+      const mesh = new THREE.Mesh(hazeGeo, m);
+      mesh.position.y = k * params.thickness;
+      belt.add(mesh);
+    });
+
+    const starCount = Math.round(600 * params.stars);
+    let starMat = null;
+    if (starCount > 0) {
+      const pos = new Float32Array(starCount * 3);
+      const st = new Float32Array(starCount * 2);
+      for (let i = 0; i < starCount; i++) {
+        const z = rand() * 2 - 1, a = rand() * Math.PI * 2, q = Math.sqrt(1 - z * z);
+        pos.set([q * Math.cos(a) * 150, z * 150, q * Math.sin(a) * 150], i * 3);
+        const b = Math.pow(rand(), 3);
+        st.set([1 + b * 1.6, 0.12 + 0.75 * b], i * 2);
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      g.setAttribute('aStar', new THREE.BufferAttribute(st, 2));
+      starMat = makeMat(STAR_VERT, STAR_FRAG, { uDpr: { value: 1 } }, {
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+      });
+      const pts = new THREE.Points(g, starMat);
+      pts.frustumCulled = false;
+      scene.add(pts);
+    }
+
+    const sceneTarget = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
+    const postMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uScene: { value: sceneTarget.texture },
+        uRes: { value: new THREE.Vector2(1, 1) },
+        uCell: { value: 2 },
+        uMode: { value: 0 },
+        uLevels: { value: params.levels },
+        uExposure: { value: params.exposure },
+        uGrain: { value: params.grain },
+        uInk: { value: new THREE.Vector3() },
+        uBg: { value: new THREE.Vector3() }
+      },
+      vertexShader: POST_VERT,
+      fragmentShader: POST_FRAG,
+      depthTest: false,
+      depthWrite: false
+    });
+    const postScene = new THREE.Scene();
+    const postTri = new THREE.Mesh(quadGeo, postMat);
+    postTri.frustumCulled = false;
+    postScene.add(postTri);
+
+    const beltN = new THREE.Vector3();
+    const debrisMat = makeMat(DEBRIS_VERT, ROCK_FRAG);
+    const tmpM = new THREE.Matrix4(), tmpV = new THREE.Vector3(), tmpW = new THREE.Vector3();
+    const tmpQ = new THREE.Quaternion(), fwd = new THREE.Vector3();
+    const tanHalf = Math.tan((FOV * Math.PI) / 360);
+    const omega = (r) => ORBIT_K * Math.pow(r, -1.5);
+
+    const planeHit = (x, y, w, h, through, out) => {
+      camera.getWorldDirection(fwd);
+      out.set((x / w) * 2 - 1, 1 - (y / h) * 2, 0.5).unproject(camera).sub(camera.position).normalize();
+      const den = out.dot(fwd);
+      const t = Math.abs(den) < 1e-6 ? 0 : tmpV.copy(through).sub(camera.position).dot(fwd) / den;
+      return out.multiplyScalar(t).add(camera.position);
+    };
+    const toScreen = (p, w, h) => {
+      camera.getWorldDirection(fwd);
+      const depth = tmpV.copy(p).sub(camera.position).dot(fwd);
+      tmpV.copy(p).project(camera);
+      return { x: ((tmpV.x + 1) / 2) * w, y: ((1 - tmpV.y) / 2) * h, ppu: h / (2 * Math.max(depth, 1e-3) * tanHalf), front: depth > 0 };
+    };
+    const hiddenByPlanet = (p, s) => {
+      const d = tmpV.copy(p).sub(camera.position);
+      const len = d.length();
+      d.divideScalar(len);
+      const b = camera.position.dot(d);
+      const disc = b * b - (camera.position.lengthSq() - 1);
+      if (disc < 0) return false;
+      return -b - Math.sqrt(disc) < len - s;
+    };
+
+    let free = null;
+    const regrow = [];
+    const retire = () => {
+      if (!free) return;
+      scene.remove(free.mesh);
+      free.mesh.dispose();
+      free.geo.dispose();
+      regrow.push({ pick: free.pick, t: 0 });
+      free = null;
+    };
+
+    const grab = (x, y, w, h) => {
+      if (free) {
+        const c = toScreen(free.pos, w, h);
+        if (Math.hypot(c.x - x, c.y - y) < Math.max(free.pick.s * 1.6 * c.ppu, 22)) {
+          free.held = true;
+          free.offset.copy(free.pos).sub(planeHit(x, y, w, h, free.pos, new THREE.Vector3()));
+          free.goal.copy(free.pos);
+          free.vel.set(0, 0, 0);
+          return true;
+        }
+        retire();
+      }
+      const t = shared.uTime.value;
+      let best = null, bestScore = Infinity;
+      const at = new THREE.Vector3();
+      for (const k of pickables) {
+        if (k.attr.getW(k.i) < k.s * 0.99) continue;
+        const a = k.ph + t * omega(k.r);
+        at.set(Math.cos(a) * k.r, k.y, -Math.sin(a) * k.r).applyMatrix4(belt.matrixWorld);
+        const c = toScreen(at, w, h);
+        if (!c.front) continue;
+        const rpx = k.s * 1.3 * c.ppu;
+        const d = Math.hypot(c.x - x, c.y - y);
+        if (d > Math.max(rpx * 1.4, 14)) continue;
+        if (hiddenByPlanet(at, k.s)) continue;
+        const score = d / Math.max(rpx, 4) - k.s * 4;
+        if (score < bestScore) { bestScore = score; best = k; }
+      }
+      if (!best) return false;
+      const k = best;
+      const a = k.ph + t * omega(k.r);
+      const pos = new THREE.Vector3(Math.cos(a) * k.r, k.y, -Math.sin(a) * k.r).applyMatrix4(belt.matrixWorld);
+      const ax = new THREE.Vector3(k.spin[0], k.spin[1], k.spin[2]).normalize();
+      const quat = new THREE.Quaternion().setFromAxisAngle(ax, -(k.spin[3] * t + k.ph * 7)).premultiply(belt.quaternion);
+      const geo = new THREE.BufferGeometry();
+      geo.setIndex(k.base.index);
+      geo.setAttribute('position', k.base.getAttribute('position'));
+      geo.setAttribute('normal', k.base.getAttribute('normal'));
+      geo.setAttribute('aShape', new THREE.InstancedBufferAttribute(new Float32Array(k.form), 4));
+      geo.setAttribute('aPh', new THREE.InstancedBufferAttribute(new Float32Array([k.ph, k.s]), 2));
+      const mesh = new THREE.InstancedMesh(geo, debrisMat, 1);
+      mesh.frustumCulled = false;
+      const scale = new THREE.Vector3(k.form[0], k.form[1], k.form[2]).multiplyScalar(k.s);
+      mesh.setMatrixAt(0, tmpM.compose(pos, quat, scale));
+      scene.add(mesh);
+      k.attr.setW(k.i, 0);
+      k.attr.needsUpdate = true;
+      const offset = pos.clone().sub(planeHit(x, y, w, h, pos, new THREE.Vector3()));
+      free = {
+        pick: k, mesh, geo, pos, vel: new THREE.Vector3(), quat, scale,
+        axis: ax.applyQuaternion(belt.quaternion), rate: k.spin[3] * 2.5,
+        held: true, age: 0, goal: pos.clone(), offset
+      };
+      return true;
+    };
+
+    const dragRock = (x, y, w, h, dt) => {
+      if (!free || !free.held) return;
+      const before = free.goal.clone();
+      planeHit(x, y, w, h, free.pos, free.goal).add(free.offset);
+      if (dt > 1e-4) free.vel.lerp(before.sub(free.goal).multiplyScalar(-1 / dt), 0.45);
+    };
+
+    const releaseRock = () => {
+      if (!free || !free.held) return;
+      free.held = false; free.age = 0;
+      if (free.vel.length() > 30) free.vel.setLength(30);
+    };
+
+    const CAP = 8000;
+    const sPos = new Float32Array(CAP * 3), sVel = new Float32Array(CAP * 3);
+    const sSize = new Float32Array(CAP), sTone = new Float32Array(CAP), sAge = new Float32Array(CAP);
+    const sOrbit = new Float32Array(CAP * 3);
+    let sHead = 0, sUsed = 0;
+    const shardGeo = new THREE.BufferGeometry();
+    const sPosAttr = new THREE.BufferAttribute(sPos, 3).setUsage(THREE.DynamicDrawUsage);
+    const sSizeAttr = new THREE.BufferAttribute(sSize, 1).setUsage(THREE.DynamicDrawUsage);
+    const sToneAttr = new THREE.BufferAttribute(sTone, 1).setUsage(THREE.DynamicDrawUsage);
+    shardGeo.setAttribute('position', sPosAttr);
+    shardGeo.setAttribute('aSize', sSizeAttr);
+    shardGeo.setAttribute('aTone', sToneAttr);
+    shardGeo.setDrawRange(0, 0);
+    const shardPts = new THREE.Points(shardGeo, makeMat(SHARD_VERT, DUST_FRAG, { uPx: pxU }, {
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+    }));
+    shardPts.frustumCulled = false;
+    scene.add(shardPts);
+
+    const CHUNKS = 120;
+    const chunkBase = baseGeos[0] ?? rockGeometry(1, params.seed * 10);
+    const chunkGeo = new THREE.BufferGeometry();
+    chunkGeo.setIndex(chunkBase.index);
+    chunkGeo.setAttribute('position', chunkBase.getAttribute('position'));
+    chunkGeo.setAttribute('normal', chunkBase.getAttribute('normal'));
+    const cForm = new Float32Array(CHUNKS * 4), cPh = new Float32Array(CHUNKS * 2);
+    for (let i = 0; i < CHUNKS; i++) {
+      cForm.set([1 + rand() * 0.6, 0.55 + rand() * 0.45, 0.75 + rand() * 0.35, 0.6 + rand() * 0.4], i * 4);
+      cPh.set([rand() * 9, 0.02], i * 2);
+    }
+    chunkGeo.setAttribute('aShape', new THREE.InstancedBufferAttribute(cForm, 4));
+    const cPhAttr = new THREE.InstancedBufferAttribute(cPh, 2);
+    chunkGeo.setAttribute('aPh', cPhAttr);
+    const chunks = new THREE.InstancedMesh(chunkGeo, debrisMat, CHUNKS);
+    chunks.frustumCulled = false; chunks.count = 0;
+    scene.add(chunks);
+    const cState = Array.from({ length: CHUNKS }, () => ({ slot: -1, q: new THREE.Quaternion(), axis: new THREE.Vector3(0, 1, 0), rate: 0, s: 0.02 }));
+    let cHead = 0;
+
+    const goalVec = new THREE.Vector3();
+    const orbitPoint = (r, ph, y, t, out) => {
+      const a = ph + t * omega(r);
+      return out.set(Math.cos(a) * r, y, -Math.sin(a) * r).applyMatrix4(belt.matrixWorld);
+    };
+
+    const inv = new THREE.Matrix4();
+    const burstWorld = (pts, origin, push) => {
+      const t = shared.uTime.value;
+      inv.copy(belt.matrixWorld).invert();
+      const n = pts.length / 3;
+      const chunkEvery = Math.max(18, Math.floor(n / 45));
+      for (let j = 0; j < n; j++) {
+        const i = sHead;
+        sHead = (sHead + 1) % CAP;
+        sUsed = Math.min(CAP, sUsed + 1);
+        const x = pts[j * 3], y = pts[j * 3 + 1], z = pts[j * 3 + 2];
+        sPos[i * 3] = x; sPos[i * 3 + 1] = y; sPos[i * 3 + 2] = z;
+        tmpV.set(x - origin.x, y - origin.y, z - origin.z);
+        const dist = tmpV.length();
+        tmpV.normalize();
+        const sp = (0.35 + rand() * 1.1) * Math.exp(-dist * 0.45) + 0.12;
+        sVel[i * 3] = tmpV.x * sp + push.x * 0.22 + (rand() - 0.5) * 0.2;
+        sVel[i * 3 + 1] = tmpV.y * sp + push.y * 0.22 + (rand() - 0.5) * 0.2;
+        sVel[i * 3 + 2] = tmpV.z * sp + push.z * 0.22 + (rand() - 0.5) * 0.2;
+        sSize[i] = 0.004 + rand() * rand() * 0.016;
+        sTone[i] = 0.55 + rand() * 0.45;
+        sAge[i] = 0;
+        tmpW.set(x, y, z).applyMatrix4(inv);
+        let r = params.beltInner;
+        for (let k = 0; k < 30; k++) {
+          r = params.beltInner + rand() * (params.beltOuter - params.beltInner);
+          if (rand() < beltDensity(r, params.beltInner, params.beltOuter)) break;
+        }
+        sOrbit[i * 3] = r;
+        sOrbit[i * 3 + 1] = Math.atan2(-tmpW.z, tmpW.x) - t * omega(r) + gauss() * 0.12;
+        sOrbit[i * 3 + 2] = gauss() * params.thickness * 0.8;
+        if (j % chunkEvery === chunkEvery - 1) {
+          for (const other of cState) if (other.slot === i) other.slot = -1;
+          const c = cState[cHead];
+          c.slot = i; c.s = 0.008 + rand() * 0.02;
+          c.axis.set(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize();
+          c.rate = (rand() - 0.5) * 6;
+          c.q.setFromAxisAngle(c.axis, rand() * 6);
+          cPh[cHead * 2 + 1] = c.s;
+          sSize[i] = 0;
+          cHead = (cHead + 1) % CHUNKS;
+          chunks.count = Math.min(CHUNKS, chunks.count + 1);
+        }
+      }
+      cPhAttr.needsUpdate = true; sSizeAttr.needsUpdate = true; sToneAttr.needsUpdate = true;
+      shardGeo.setDrawRange(0, sUsed);
+    };
+
+    const burstScreen = (pts, hitX, hitY, w, h) => {
+      const origin = planeHit(hitX, hitY, w, h, new THREE.Vector3(), new THREE.Vector3());
+      const world = [];
+      const o = new THREE.Vector3();
+      for (let i = 0; i < pts.length; i += 2) {
+        planeHit(pts[i], pts[i + 1], w, h, origin, o);
+        world.push(o.x, o.y, o.z);
+      }
+      burstWorld(world, origin, free ? free.vel.clone() : new THREE.Vector3());
+    };
+
+    const stepPhysics = (dt, w, h) => {
+      const t = shared.uTime.value;
+      if (free) {
+        free.age += dt;
+        free.quat.premultiply(tmpQ.setFromAxisAngle(free.axis, free.rate * dt));
+        if (free.held) free.pos.lerp(free.goal, 1 - Math.exp(-dt * 22));
+        else {
+          const r2 = Math.max(free.pos.lengthSq(), 0.3);
+          free.vel.addScaledVector(free.pos, (-1.2 / (r2 * Math.sqrt(r2))) * dt);
+          free.pos.addScaledVector(free.vel, dt);
+          const c = toScreen(free.pos, w, h);
+          const out = !c.front || c.x < -200 || c.y < -200 || c.x > w + 200 || c.y > h + 200;
+          if (free.pos.length() < 1 + free.pick.s * 0.6) {
+            const pts = [];
+            for (let i = 0; i < 220; i++) {
+              tmpW.set(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize().multiplyScalar(free.pick.s * 1.4 * rand());
+              pts.push(free.pos.x + tmpW.x, free.pos.y + tmpW.y, free.pos.z + tmpW.z);
+            }
+            const bounce = free.vel.clone().reflect(free.pos.clone().normalize()).multiplyScalar(0.3);
+            burstWorld(pts, free.pos.clone().multiplyScalar(0.98), bounce);
+            retire();
+          } else if (out || free.age > 16) retire();
+        }
+      }
+      for (let i = regrow.length - 1; i >= 0; i--) {
+        const g = regrow[i]; g.t += dt;
+        const u = Math.max(0, Math.min(1, (g.t - 0.6) / 1.4));
+        g.pick.attr.setW(g.pick.i, g.pick.s * u * u * (3 - 2 * u));
+        g.pick.attr.needsUpdate = true;
+        if (u >= 1) regrow.splice(i, 1);
+      }
+      if (!sUsed) return;
+      for (let i = 0; i < sUsed; i++) {
+        const o = i * 3;
+        orbitPoint(sOrbit[o], sOrbit[o + 1], sOrbit[o + 2], t, goalVec);
+        const age = (sAge[i] += dt);
+        if (age > 30) {
+          sPos[o] = goalVec.x; sPos[o + 1] = goalVec.y; sPos[o + 2] = goalVec.z;
+          continue;
+        }
+        const u = Math.max(0, Math.min(1, (age - 0.4) / 4));
+        const k = u * u * 0.55, damp = 0.5 + 1.0 * u;
+        sVel[o] += ((goalVec.x - sPos[o]) * k - sVel[o] * damp) * dt;
+        sVel[o + 1] += ((goalVec.y - sPos[o + 1]) * k - sVel[o + 1] * damp) * dt;
+        sVel[o + 2] += ((goalVec.z - sPos[o + 2]) * k - sVel[o + 2] * damp) * dt;
+        sPos[o] += sVel[o] * dt; sPos[o + 1] += sVel[o + 1] * dt; sPos[o + 2] += sVel[o + 2] * dt;
+      }
+      sPosAttr.needsUpdate = true;
+      for (let c = 0; c < chunks.count; c++) {
+        const st = cState[c];
+        if (st.slot < 0) { chunks.setMatrixAt(c, tmpM.makeScale(0, 0, 0)); continue; }
+        st.q.premultiply(tmpQ.setFromAxisAngle(st.axis, st.rate * dt * Math.max(0.15, 1 - sAge[st.slot] / 10)));
+        tmpV.set(sPos[st.slot * 3], sPos[st.slot * 3 + 1], sPos[st.slot * 3 + 2]);
+        tmpW.set(cForm[c * 4], cForm[c * 4 + 1], cForm[c * 4 + 2]).multiplyScalar(st.s);
+        chunks.setMatrixAt(c, tmpM.compose(tmpV, st.q, tmpW));
+      }
+      chunks.instanceMatrix.needsUpdate = true;
+    };
+
+    const rockCircle = (w, h) => {
+      if (!free) return null;
+      const c = toScreen(free.pos, w, h);
+      if (!c.front) return null;
+      return { x: c.x, y: c.y, r: free.pick.s * 1.25 * c.ppu };
+    };
+
+    let quality = 1, width = 2, height = 2, dpr = 1, cssW = 2, cssH = 2;
+    const resize = () => {
+      if (canvas.clientWidth < 10 || canvas.clientHeight < 10) return;
+      params.center = getCenter();
+      cssW = Math.max(1, canvas.clientWidth);
+      cssH = Math.max(1, canvas.clientHeight);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(2, Math.floor(cssW * dpr));
+      height = Math.max(2, Math.floor(cssH * dpr));
+      renderer.setSize(width, height, false);
+    };
+    resize();
+
+    const drawScene = (timeVal, par, tiltOffset) => {
+      if (width < 4 || height < 4) return;
+      const sceneScale = (Math.min(dpr, 1.5) / dpr) * quality;
+      const sw = Math.max(2, Math.round(width * sceneScale));
+      const sh = Math.max(2, Math.round(height * sceneScale));
+      if (sceneTarget.width !== sw || sceneTarget.height !== sh) sceneTarget.setSize(sw, sh);
+
+      const la = (params.lightAngle * Math.PI) / 180;
+      shared.uLight.value.set(Math.cos(la) * 0.9, Math.sin(la) * 0.9, params.lightFront).normalize();
+      shared.uTime.value = timeVal;
+
+      const tilt = Math.max(2, Math.min(80, params.tilt + tiltOffset));
+      belt.rotation.set((tilt * Math.PI) / 180, 0, (params.roll * Math.PI) / 180, 'ZXY');
+      belt.updateMatrixWorld();
+      beltN.set(0, 1, 0).applyQuaternion(belt.quaternion);
+      planetMat.uniforms.uBeltN.value.copy(beltN);
+      planet.rotation.y = timeVal * 0.018 * params.spin;
+      planet.updateMatrixWorld(true);
+      planetMat.uniforms.uRot.value.setFromMatrix4(planet.matrixWorld);
+      for (const m of hazeMats) m.uniforms.uHaze.value = params.haze;
+      if (starMat) starMat.uniforms.uDpr.value = dpr * sceneScale;
+      pxU.value = sh / (2 * Math.tan((FOV * Math.PI) / 360));
+      if (free) {
+        free.mesh.setMatrixAt(0, tmpM.compose(free.pos, free.quat, free.scale));
+        free.mesh.instanceMatrix.needsUpdate = true;
+      }
+
+      const dist = cameraDistance(width, height, params.size, params.beltOuter, FOV);
+      const yaw = par[0] * 0.13, pitch = par[1] * 0.08;
+      camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist);
+      camera.lookAt(0, 0, 0);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      const [cx, cy] = frameCenter(params.center, width, height, params.size);
+      camera.projectionMatrix.elements[8] = -(cx - 0.5) * 2;
+      camera.projectionMatrix.elements[9] = -(0.5 - cy) * 2;
+      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+
+      renderer.setRenderTarget(sceneTarget);
+      renderer.setClearColor(0x000000, 1);
+      renderer.clear();
+      renderer.render(scene, camera);
+      renderer.setRenderTarget(null);
+
+      const u = postMat.uniforms;
+      u.uRes.value.set(width, height);
+      u.uCell.value = Math.max(1, Math.round(params.stippleSize * dpr));
+      const [ir, ig, ib] = hexToRgb(params.ink);
+      const [br, bg, bb] = hexToRgb(params.background);
+      u.uInk.value.set(ir, ig, ib);
+      u.uBg.value.set(br, bg, bb);
+      renderer.render(postScene, orthoCam);
+    };
+
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let time = 18, clock = 0, par = [0, 0], target = null, lastPointer = -Infinity;
+    let fling = 0, tiltOffset = 0, dragState = null;
+    const broken = new Map();
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => {
+        resize();
+        if (still) drawScene(time, par, tiltOffset);
+      }).observe(canvas);
+    }
+    window.visualViewport?.addEventListener('resize', () => {
+      resize();
+      if (still) drawScene(time, par, tiltOffset);
+    });
+
+    root.addEventListener('pointermove', (e) => {
+      if (dragState && e.pointerId === dragState.id) {
+        if (dragState.rock) {
+          const r = root.getBoundingClientRect();
+          const now = performance.now();
+          dragRock(e.clientX - r.left, e.clientY - r.top, cssW, cssH, (now - dragState.t) / 1000);
+          dragState.t = now;
+        } else {
+          const st = dragStep(e.clientX - dragState.x, e.clientY - dragState.y, fling, tiltOffset);
+          fling = st[0]; tiltOffset = st[1];
+        }
+        dragState.x = e.clientX; dragState.y = e.clientY;
+      }
+      const el = e.target;
+      if (el && el.closest && el.closest(INTERACTIVE)) return;
+      target = pointerToParallax(e.clientX, e.clientY, root.getBoundingClientRect());
+      lastPointer = clock;
+    });
+    root.addEventListener('pointerleave', () => { if (!dragState) target = null; });
+    root.addEventListener('pointerdown', (e) => {
+      if (still || e.button > 0) return;
+      const el = e.target;
+      if (el && el.closest && el.closest(INTERACTIVE)) return;
+      const r = root.getBoundingClientRect();
+      const rock = grab(e.clientX - r.left, e.clientY - r.top, cssW, cssH);
+      dragState = { id: e.pointerId, x: e.clientX, y: e.clientY, rock, t: performance.now() };
+      root.setPointerCapture?.(e.pointerId);
+    });
+    const endPointer = (e) => {
+      if (!dragState || e.pointerId !== dragState.id) return;
+      if (dragState.rock) releaseRock();
+      dragState = null;
+      root.releasePointerCapture?.(e.pointerId);
+    };
+    root.addEventListener('pointerup', endPointer);
+    root.addEventListener('pointercancel', endPointer);
+
+    let onScreen = false, raf = 0, last = performance.now(), slowFrames = 0, sampled = 0;
+    const running = () => onScreen && !document.hidden && !still;
+    const wake = () => {
+      if (running() && !raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    };
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (still && onScreen) drawScene(time, par, tiltOffset);
+        wake();
+      }).observe(root);
+    } else {
+      onScreen = true;
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      else wake();
+    });
+
+    function frame(now) {
+      raf = 0;
+      if (!running()) return;
+      const raw = now - last;
+      const dt = Math.min(raw / 1000, 0.05);
+      last = now;
+      clock += dt;
+      time += dt * (params.speed + fling);
+      fling = approach(fling, 0, dt, dragState ? 0.6 : 0.8);
+      if (!dragState) tiltOffset = approach(tiltOffset, 0, dt, 0.9);
+      stepPhysics(dt, cssW, cssH);
+
+      const hit = rockCircle(cssW, cssH);
+      if (hit) {
+        const r = root.getBoundingClientRect();
+        root.querySelectorAll('[data-shatter]').forEach((el) => {
+          if (broken.has(el)) return;
+          const b = el.getBoundingClientRect();
+          const nx = Math.max(b.left - r.left, Math.min(hit.x, b.right - r.left));
+          const ny = Math.max(b.top - r.top, Math.min(hit.y, b.bottom - r.top));
+          if (Math.hypot(nx - hit.x, ny - hit.y) > hit.r) return;
+          burstScreen(glyphPoints(el, r, 3500), hit.x, hit.y, cssW, cssH);
+          el.style.visibility = 'hidden';
+          broken.set(el, clock);
+        });
+      }
+      broken.forEach((at, el) => {
+        if (clock - at < 7.5) return;
+        broken.delete(el);
+        el.style.visibility = '';
+        el.animate?.([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 1400, easing: 'ease-out' });
+      });
+
+      const idle = clock - lastPointer > 4;
+      const goal = target && !idle ? target : idleDrift(clock);
+      par = [approach(par[0], goal[0], dt, 1.8), approach(par[1], goal[1], dt, 1.8)];
+
+      if (sampled < 240 && raw < 250) {
+        sampled++;
+        if (raw > 26) slowFrames++;
+        if (sampled % 60 === 0) {
+          if (slowFrames > 30 && quality > 0.55) quality *= 0.8;
+          slowFrames = 0;
+        }
+      }
+
+      drawScene(time, par, tiltOffset);
+      raf = requestAnimationFrame(frame);
+    }
+
+    drawScene(time, par, tiltOffset);
+    wake();
+  }
+  initContactAsteroidPlanet();
 </script>
 
 </body>
