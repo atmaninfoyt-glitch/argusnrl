@@ -483,6 +483,223 @@
     }
 
     /* ========================================================
+       00A // CLICK-TO-ENTER ARGUS CINEMATIC GATE
+       ======================================================== */
+    body.is-gated { overflow: hidden; }
+    .enter-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background: #06050b;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(18px, 3vw, 34px) clamp(18px, 4.5vw, 56px);
+      overflow: hidden;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s ease, visibility 0.62s;
+    }
+    .enter-gate.is-entered {
+      transform: translateY(-100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .enter-bg-photo {
+      position: absolute;
+      inset: -4%;
+      background: url('assets/images/regional-win/win_photo_05.jpeg') center/cover no-repeat;
+      opacity: 0.20;
+      filter: saturate(1.15) contrast(1.08);
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+    .enter-bg-mesh {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 68% 60% at 72% 48%, rgba(125, 57, 235, 0.32), transparent 65%),
+        radial-gradient(ellipse 52% 48% at 18% 82%, rgba(198, 255, 51, 0.14), transparent 60%),
+        radial-gradient(rgba(181, 146, 247, 0.16) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      pointer-events: none;
+    }
+    .enter-hud-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 14px;
+    }
+    .enter-hud-left {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 1vw, 11.5px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.78);
+      text-transform: uppercase;
+    }
+    .enter-hud-brands {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .enter-hud-brands img { height: 28px; width: auto; display: block; }
+    .enter-hud-word {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--white);
+    }
+    .enter-main {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(20px, 4vw, 56px);
+      align-items: center;
+      max-width: 1380px;
+      width: 100%;
+      margin: auto;
+    }
+    .enter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--lime);
+      color: var(--black);
+      padding: 5px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .enter-headline {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(48px, 7.6vw, 108px);
+      line-height: 0.86;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+    .enter-headline .lime {
+      color: var(--lime);
+      text-shadow: 4px 4px 0px rgba(125, 57, 235, 0.85);
+    }
+    .enter-specs {
+      font-family: var(--font-mono);
+      font-size: clamp(10.5px, 1.05vw, 12.5px);
+      line-height: 1.55;
+      letter-spacing: 0.07em;
+      color: #d9d2f2;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+      border-left: 3px solid var(--violet-light);
+      padding-left: 14px;
+    }
+    .enter-cta-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .enter-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 34px;
+      background: var(--lime);
+      color: var(--black);
+      border: 2px solid var(--lime);
+      box-shadow: 6px 6px 0px var(--violet);
+      font-family: var(--font-mono);
+      font-size: clamp(13px, 1.25vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .enter-btn:hover, .enter-btn:focus-visible {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px var(--violet);
+      background: var(--white);
+      border-color: var(--white);
+      outline: none;
+    }
+    .enter-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 3px 3px 0px var(--violet);
+    }
+    .enter-hint-kbd {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.62);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .enter-poster-frame {
+      position: relative;
+      justify-self: end;
+      width: min(100%, 430px);
+      border: 1.5px solid rgba(198, 255, 51, 0.55);
+      background: #0a0812;
+      padding: 8px;
+      box-shadow: 10px 10px 0px rgba(125, 57, 235, 0.45);
+    }
+    .enter-poster-frame img {
+      width: 100%;
+      max-height: clamp(240px, 56vh, 455px);
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .enter-poster-tag {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--lime);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .enter-foot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 900px) {
+      .enter-main { grid-template-columns: 1fr; }
+      .enter-poster-frame { display: none; }
+      .enter-btn { width: 100%; }
+      .enter-foot { flex-wrap: wrap; font-size: 9px; }
+    }
+
+    /* ========================================================
        00 // HERO (21st.dev GridPulse Interactive Spectrum Grid + ARGUS HUD)
        ======================================================== */
     .hero {
@@ -1534,14 +1751,18 @@
     .comm-card.dark .comm-desc { color: #ccc; }
 
     /* ========================================================
-       10 // GALLERY — EDITORIAL ARC GALLERY (DEMO.TSX STYLE)
+       10 // GALLERY — ARGUS MATCH ARC GALLERY (ARGUS FONT & STYLE)
        ======================================================== */
     .sec-arc {
       position: relative;
       border-top: 2px solid var(--black);
-      background: #111111;
-      color: #f2f2f2;
-      font-family: var(--font-body);
+      background-color: #07060b;
+      background-image:
+        radial-gradient(ellipse 68% 58% at 50% 42%, rgba(125, 57, 235, 0.22), transparent 68%),
+        radial-gradient(ellipse 46% 40% at 84% 84%, rgba(198, 255, 51, 0.1), transparent 58%),
+        radial-gradient(rgba(181, 146, 247, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--white);
       overflow: hidden;
     }
     .arc-stage {
@@ -1562,26 +1783,34 @@
       pointer-events: none;
     }
     .arc-kicker {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border: 1.5px solid var(--lime);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--lime);
-      margin-bottom: 10px;
-      opacity: 0.9;
+      margin-bottom: 12px;
+      background: rgba(7, 6, 11, 0.72);
     }
     .arc-title {
-      font-family: var(--font-body);
-      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
-      line-height: 1.09;
-      font-weight: 500;
-      letter-spacing: -0.025em;
-      color: #f2f2f2;
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5.4vw, 76px);
+      line-height: 0.9;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: var(--white);
       margin: 0;
     }
-    .arc-title-sub { color: #8e8e93; font-weight: 400; }
+    .arc-title-sub {
+      color: var(--lime);
+      text-shadow: 3px 3px 0px rgba(125, 57, 235, 0.75);
+    }
     .arc-hint-coarse { display: none; }
     @media (pointer: coarse) {
       .arc-hint-fine { display: none; }
@@ -1599,21 +1828,23 @@
       top: 0;
       left: 0;
       z-index: 10;
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       border-radius: 9999px;
-      background: #f2f2f2;
-      color: #111111;
-      font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
+      background: var(--lime);
+      color: var(--black);
+      border: 2px solid var(--black);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       display: flex;
       align-items: center;
       justify-content: center;
       pointer-events: none;
       will-change: transform;
-      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 12px 30px -8px rgba(125, 57, 235, 0.65);
       transform: scale(0);
     }
     .arc-sr-only {
@@ -1654,10 +1885,12 @@
       cursor: pointer;
     }
     .arc-fb-title {
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 500;
-      color: #f2f2f2;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--lime);
+      line-height: 0.95;
       margin-bottom: 8px;
     }
     .arc-fb-img {
@@ -1666,14 +1899,15 @@
       object-fit: cover;
       object-position: center 22%;
       border-radius: 10px;
+      border: 1.5px solid rgba(198, 255, 51, 0.45);
       display: block;
     }
     .arc-fb-cap {
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 400;
-      color: rgba(242, 242, 242, 0.66);
-      line-height: 1.35;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(235, 230, 250, 0.82);
+      line-height: 1.4;
       margin-top: 10px;
     }
 
@@ -1945,7 +2179,64 @@
     }
   </style>
 </head>
-<body>
+<body class="is-gated">
+
+<!-- 00A // CLICK-TO-ENTER ARGUS CINEMATIC GATE -->
+<div class="enter-gate" id="enterGate" role="dialog" aria-modal="true" aria-label="Welcome to ARGUS NRL 2026">
+  <div class="enter-bg-photo" aria-hidden="true"></div>
+  <div class="enter-bg-mesh" aria-hidden="true"></div>
+
+  <div class="enter-hud-bar">
+    <div class="enter-hud-left">NATIONAL ROBOTICS LEAGUE · 2026 // HYPERDRIVE</div>
+    <div class="enter-hud-brands">
+      <img src="assets/images/nrl-logo.svg" alt="NRL Logo">
+      <img src="assets/images/argus_favicon.png" alt="ARGUS Emblem">
+      <span class="enter-hud-word">ARGUS</span>
+    </div>
+  </div>
+
+  <div class="enter-main">
+    <div>
+      <span class="enter-chip">★ TEAM 012 // ROBOT #298 · DELHI REGIONAL CHAMPIONS</span>
+      <h2 class="enter-headline">
+        BUILT TO <span class="lime">THINK.</span><br>
+        ENGINEERED<br>
+        TO COMPETE.
+      </h2>
+      <p class="enter-specs">
+        106 PTS FINALS RECORD · 2–0 CLEAN SWEEP · 490+ STUDENTS REACHED · MUMBAI NATIONALS DEC 2026
+      </p>
+      <div class="enter-cta-wrap">
+        <button type="button" class="enter-btn" id="enterSiteBtn">
+          <span>CLICK TO ENTER</span>
+          <span>➔</span>
+        </button>
+        <span class="enter-hint-kbd">PRESS ENTER TO LAUNCH ARGUS HQ</span>
+      </div>
+    </div>
+
+    <div class="enter-poster-frame">
+      <img src="assets/images/ARGUS_HYPERDRIVE_Instagram_Post.png" alt="ARGUS Team 012 Hyperdrive Robot Poster">
+      <div class="enter-poster-tag">
+        <span>DESIGN · BUILD · ITERATE</span>
+        <span>TEAM 012 // HYPERDRIVE</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="enter-foot">
+    <span>DBRA CM SHRI SECTOR 11 &amp; SECTOR 23 · DELHI</span>
+    <span>BUILT TO THINK. ENGINEERED TO COMPETE.</span>
+  </div>
+</div>
+<script>
+  // Auto-skip intro curtain when opening a direct deep link hash (e.g. #sessions, #outreach)
+  if (window.location.hash && window.location.hash.length > 1) {
+    document.body.classList.remove('is-gated');
+    var g = document.getElementById('enterGate');
+    if (g) g.classList.add('is-entered');
+  }
+</script>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -2059,10 +2350,10 @@
 
         <div class="hero-side-card">
           <div class="hero-img-box">
-            <img src="assets/images/regional-win/win_photo_14.jpeg" alt="ARGUS Robot #298 with Regional Championship Trophy and Medals">
+            <img src="assets/images/regional-win/win_photo_02.jpeg" alt="Team ARGUS qualified for NRL National Championship Mumbai holding Winner Regionals banner">
           </div>
           <div class="hero-card-foot">
-            <span class="m" style="font-weight: 700;">ROBOT #298 // WINNING HARDWARE</span>
+            <span class="m" style="font-weight: 700;">TEAM 012 // MUMBAI QUALIFIED</span>
             <span class="m" style="color: var(--violet-dark); font-weight: 700;">THYAGARAJ WIN</span>
           </div>
         </div>
@@ -2747,29 +3038,29 @@
     </div>
   </section>
 
-  <!-- 10 // GALLERY — EDITORIAL ARC GALLERY -->
+  <!-- 10 // GALLERY — ARGUS MATCH ARCHIVE ARC GALLERY -->
   <section class="sec-arc reveal" id="gallery">
     <div class="arc-stage" id="arcGalleryPane">
       <div class="arc-header">
-        <span class="arc-kicker">10 // Inside The Build</span>
+        <span class="arc-kicker">10 // Thyagaraj Match Archive</span>
         <h2 class="arc-title">
-          Inside the Build.
-          <span class="arc-title-sub arc-hint-fine">Scroll or Drag.</span>
-          <span class="arc-title-sub arc-hint-coarse">Swipe to Browse.</span>
+          MATCH DAY.
+          <span class="arc-title-sub arc-hint-fine">SCROLL OR DRAG.</span>
+          <span class="arc-title-sub arc-hint-coarse">SWIPE TO BROWSE.</span>
         </h2>
       </div>
       <canvas class="arc-canvas" id="arcGalleryCanvas" aria-hidden="true"></canvas>
-      <div class="arc-cursor-dot" data-cursor aria-hidden="true">View</div>
+      <div class="arc-cursor-dot" data-cursor aria-hidden="true">VIEW ↗</div>
       <div class="arc-fallback" id="arcGalleryFallback"></div>
-      <ul class="arc-sr-only" aria-label="Inside the build gallery archive">
-        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_14.jpeg', 'Robot #298 Flatlay — Brand Builder Trophy, 10 gold medals, and custom match controller.')">Robot #298 Flatlay. Brand Builder Trophy, 10 gold medals, and custom match controller.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/images/argus_team_lab.jpg', 'Build Lab — Hands-on chassis assembly and wiring in the workshop.')">Build Lab. Hands-on chassis assembly and wiring in the workshop.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/images/argus_robot_clean.jpg', 'Match Chassis — Laser-cut polycarbonate plates and competition drivetrain.')">Match Chassis. Laser-cut polycarbonate plates and competition drivetrain.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/images/argus_robot_cad.jpg', 'Onshape Twin — Full 3D CAD digital assembly before fabrication.')">Onshape Twin. Full 3D CAD digital assembly before fabrication.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/images/argus_programming.jpg', 'Telemetry Code — Autonomous OpMode calibration and closed-loop tuning.')">Telemetry Code. Autonomous OpMode calibration and closed-loop tuning.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_12.jpeg', 'Thyagaraj Finals — Team ARGUS on stage with Regional Champions banner.')">Thyagaraj Finals. Team ARGUS on stage with Regional Champions banner.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/outreach/s17_stage_robot.webp', 'School Outreach — Live robot demonstration during Delhi CM Shri School sessions.')">School Outreach. Live robot demonstration during Delhi CM Shri School sessions.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/outreach/s17_auditorium_wide.webp', '490+ Students — Interactive robotics and AI career sessions across Delhi schools.')">490+ Students. Interactive robotics and AI career sessions across Delhi schools.</button></li>
+      <ul class="arc-sr-only" aria-label="Thyagaraj match archive gallery">
+        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_05.jpeg', 'Semi-Final Match 3 — Live arena broadcast 263 vs 170 on Thyagaraj Stadium floor.')">Semi-Final Match 3. Live arena broadcast 263 vs 170 on Thyagaraj Stadium floor.</button></li>
+        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_09.jpeg', 'Robot #298 Scoring — Placing red CORE onto scoring pole mid-match against #263.')">Robot #298 Scoring. Placing red CORE onto scoring pole mid-match against #263.</button></li>
+        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_10.jpeg', 'Alliance Field Duel — Four robots contesting COREs around the red alliance ramp.')">Alliance Field Duel. Four robots contesting COREs around the red alliance ramp.</button></li>
+        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_11.jpeg', 'Pre-Match Grid Lineup — Drivers locked in with controllers behind red alliance bots.')">Pre-Match Grid Lineup. Drivers locked in with controllers behind red alliance bots.</button></li>
+        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_06.jpeg', 'Drive Team Callouts — Real-time match communication between drivers and alliance.')">Drive Team Callouts. Real-time match communication between drivers and alliance.</button></li>
+        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_02.jpeg', 'Mumbai Qualified Stage — Team 012 with Winner Regionals banner and Nationals screen.')">Mumbai Qualified Stage. Team 012 with Winner Regionals banner and Nationals screen.</button></li>
+        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_12.jpeg', 'Champions Confetti — Finals victory celebration with trophies on Thyagaraj floor.')">Champions Confetti. Finals victory celebration with trophies on Thyagaraj floor.</button></li>
+        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_13.jpeg', 'Brand Builder Award — On-stage award presentation for Team 012 ARGUS.')">Brand Builder Award. On-stage award presentation for Team 012 ARGUS.</button></li>
       </ul>
     </div>
   </section>
@@ -3147,6 +3438,32 @@
     revealEls.forEach(el => revObs.observe(el));
   } else revealEls.forEach(el => el.classList.add('in-view'));
 
+  // 0A. Click-To-Enter Gate Controller
+  (function initEnterGate() {
+    const gate = document.getElementById('enterGate');
+    const btn = document.getElementById('enterSiteBtn');
+    if (!gate || !btn) {
+      document.body.classList.remove('is-gated');
+      return;
+    }
+    let dismissed = gate.classList.contains('is-entered');
+    function unlockSite(method) {
+      if (dismissed) return;
+      dismissed = true;
+      gate.classList.add('is-entered');
+      document.body.classList.remove('is-gated');
+      window.trackArgusEvent?.('site_enter', { method: method || 'click' });
+      window.setTimeout(() => { gate.setAttribute('aria-hidden', 'true'); }, 650);
+    }
+    btn.addEventListener('click', () => unlockSite('button_click'));
+    document.addEventListener('keydown', (e) => {
+      if (!dismissed && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        unlockSite('keyboard_' + e.key);
+      }
+    });
+  })();
+
   // 4. Analytics Safe Wrapper, Gallery & Lightbox
   window.trackArgusEvent = function(eventName, params) {
     try {
@@ -3181,14 +3498,14 @@
     if (!pane || !el) return;
 
     const ITEMS = [
-      { image: 'assets/images/regional-win/win_photo_14.jpeg', title: 'Robot #298 Flatlay', caption: 'Brand Builder Trophy, 10 gold medals, and custom match controller.', fullCaption: 'ARGUS Robot #298 flatlay with Brand Builder Trophy, 10 gold medals, and controller' },
-      { image: 'assets/images/argus_team_lab.jpg', title: 'Build Lab', caption: 'Hands-on chassis assembly and wiring inside the workshop.', fullCaption: 'Team assembly session in the build room' },
-      { image: 'assets/images/argus_robot_clean.jpg', title: 'Match Chassis', caption: 'Laser-cut polycarbonate plates and competition drivetrain.', fullCaption: 'Competition Robot hardware top view' },
-      { image: 'assets/images/argus_robot_cad.jpg', title: 'Onshape Twin', caption: 'Full 3D CAD digital assembly verified before fabrication.', fullCaption: 'Onshape 3D CAD model rendering' },
-      { image: 'assets/images/argus_programming.jpg', title: 'Telemetry Code', caption: 'Autonomous OpMode calibration and closed-loop tuning.', fullCaption: 'Firmware compilation and calibration' },
-      { image: 'assets/images/regional-win/win_photo_12.jpeg', title: 'Thyagaraj Finals', caption: 'Team ARGUS on stage holding the Regional Champions banner.', fullCaption: 'Team ARGUS with Winner Regionals banner' },
-      { image: 'assets/outreach/s17_stage_robot.webp', title: 'School Outreach', caption: 'Live robot demonstration during Delhi CM Shri School sessions.', fullCaption: 'Live robot demonstration during CM Shri School outreach' },
-      { image: 'assets/outreach/s17_auditorium_wide.webp', title: '490+ Students', caption: 'Interactive robotics and AI career sessions across Delhi schools.', fullCaption: 'Students participating in ARGUS physical robotics outreach session' }
+      { image: 'assets/images/regional-win/win_photo_05.jpeg', title: 'SEMI-FINAL MATCH 3', caption: 'Live arena broadcast 263 vs 170 on Thyagaraj Stadium floor.', fullCaption: 'Semi-Final Match 3 — Live arena broadcast 263 vs 170 on Thyagaraj Stadium floor.' },
+      { image: 'assets/images/regional-win/win_photo_09.jpeg', title: 'ROBOT #298 SCORING', caption: 'Placing red CORE onto scoring pole mid-match against #263.', fullCaption: 'Robot #298 Scoring — Placing red CORE onto scoring pole mid-match against #263.' },
+      { image: 'assets/images/regional-win/win_photo_10.jpeg', title: 'ALLIANCE FIELD DUEL', caption: 'Four robots contesting COREs around the red alliance ramp.', fullCaption: 'Alliance Field Duel — Four robots contesting COREs around the red alliance ramp.' },
+      { image: 'assets/images/regional-win/win_photo_11.jpeg', title: 'PRE-MATCH GRID', caption: 'Drivers locked in with controllers behind red alliance bots.', fullCaption: 'Pre-Match Grid Lineup — Drivers locked in with controllers behind red alliance bots.' },
+      { image: 'assets/images/regional-win/win_photo_06.jpeg', title: 'DRIVE TEAM COMMS', caption: 'Real-time match communication between drivers and alliance.', fullCaption: 'Drive Team Callouts — Real-time match communication between drivers and alliance.' },
+      { image: 'assets/images/regional-win/win_photo_02.jpeg', title: 'MUMBAI QUALIFIED', caption: 'Team 012 with Winner Regionals banner and Nationals screen.', fullCaption: 'Mumbai Qualified Stage — Team 012 with Winner Regionals banner and Nationals screen.' },
+      { image: 'assets/images/regional-win/win_photo_12.jpeg', title: 'CHAMPIONS CONFETTI', caption: 'Finals victory celebration with trophies on Thyagaraj floor.', fullCaption: 'Champions Confetti — Finals victory celebration with trophies on Thyagaraj floor.' },
+      { image: 'assets/images/regional-win/win_photo_13.jpeg', title: 'BRAND BUILDER AWARD', caption: 'On-stage award presentation for Team 012 ARGUS.', fullCaption: 'Brand Builder Award — On-stage award presentation for Team 012 ARGUS.' }
     ];
 
     if (fallbackEl) {
@@ -3216,10 +3533,10 @@
     const n = ITEMS.length;
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const ratio = 1.48;
-    const accent = '#f2f2f2';
-    const ink = 'rgba(242,242,242,0.66)';
-    const titleWeight = 500;
-    const captionWeight = 400;
+    const accent = '#C6FF33';
+    const ink = 'rgba(235,230,250,0.82)';
+    const titleWeight = 900;
+    const captionWeight = 500;
 
     const VERT = `#version 300 es
     in vec2 aPos;
@@ -3382,24 +3699,24 @@
       c.height = ch;
       const g = c.getContext('2d');
       const namePx = size.name * dpr;
-      g.font = `${titleWeight} ${namePx}px ${family}`;
+      g.font = `${titleWeight} ${namePx}px "Big Shoulders Stencil Display", "Impact", sans-serif`;
       g.fillStyle = accent;
       g.textBaseline = 'top';
-      g.fillText(it.title, 0, 0);
+      g.fillText(it.title.toUpperCase(), 0, 0);
       const top = size.top * dpr;
       const ih = size.img * dpr;
       if (it.caption) {
         const fsz = size.cap * dpr;
-        g.font = `${captionWeight} ${fsz}px ${family}`;
+        g.font = `${captionWeight} ${fsz}px "JetBrains Mono", monospace`;
         g.fillStyle = ink;
         let line = '';
-        let y = top + ih + fsz * 1.1;
+        let y = top + ih + fsz * 1.15;
         for (const word of it.caption.split(' ')) {
           const test = line ? `${line} ${word}` : word;
           if (g.measureText(test).width > size.wrap * dpr && line) {
             g.fillText(line, 0, y);
             line = word;
-            y += fsz * 1.35;
+            y += fsz * 1.4;
           } else {
             line = test;
           }
@@ -3428,13 +3745,13 @@
         ? Math.min(W * 0.8, 380)
         : upright
           ? Math.min(W * 0.64, 560)
-          : Math.min(W * 0.36, 600, (H * 0.68) / (0.044 * 1.6 + 1 / ratio + 0.033 * 5.15));
-      const name = Math.max(w * 0.044, 15);
-      const cap = Math.max(w * 0.033, 13);
-      const wrap = phone ? w * 0.92 : w * 0.72;
-      const top = name * 1.6;
+          : Math.min(W * 0.36, 600, (H * 0.66) / (0.068 * 1.2 + 1 / ratio + 0.028 * 5.2));
+      const name = Math.max(w * 0.068, 22);
+      const cap = Math.max(w * 0.028, 11.5);
+      const wrap = phone ? w * 0.94 : w * 0.82;
+      const top = name * 1.18;
       const img = w / ratio;
-      size = { w, h: top + img + cap * (1.1 + 1.35 * 3), img, top, name, cap, wrap };
+      size = { w, h: top + img + cap * (1.15 + 1.4 * 3), img, top, name, cap, wrap };
       gap = phone ? 14 : upright ? 18 : 22;
       paintAll();
     };
