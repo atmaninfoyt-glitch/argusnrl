@@ -1533,164 +1533,18 @@
     .comm-card.dark .comm-desc { color: #ccc; }
 
     /* ========================================================
-       10 // GALLERY — WEBGL2 ARC GALLERY + CLEAN FALLBACK
+       10 // GALLERY
        ======================================================== */
-    .arc-gallery-shell {
-      position: relative;
-      width: 100%;
-      height: clamp(410px, 56vh, 540px);
-      background:
-        radial-gradient(65% 75% at 50% 45%, rgba(125, 57, 235, 0.14), transparent 72%),
-        linear-gradient(180deg, #0b0b10 0%, #060609 100%);
-      border: 2px solid var(--black);
-      box-shadow: 6px 6px 0px var(--black);
-      overflow: hidden;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .arc-gallery-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: grab;
-      touch-action: pan-y;
-    }
-    .arc-gallery-canvas.is-dragging { cursor: grabbing; }
-    .arc-gallery-canvas.has-hover { cursor: pointer; }
-    .arc-gallery-hud {
-      position: relative;
-      z-index: 2;
-      pointer-events: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #bdbdbd;
-    }
-    .arc-gallery-pill {
-      pointer-events: auto;
-      background: rgba(10, 10, 14, 0.86);
-      border: 1px solid #30303b;
-      padding: 4px 10px;
-      color: var(--lime);
-    }
-    .arc-gallery-controls {
-      position: absolute;
-      bottom: 12px;
-      right: 14px;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .arc-nav-btn {
-      background: rgba(12, 12, 16, 0.9);
-      color: var(--white);
-      border: 1.5px solid #3a3a46;
-      padding: 6px 12px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-    }
-    .arc-nav-btn:hover, .arc-nav-btn:focus-visible {
-      background: var(--lime);
-      color: var(--black);
-      border-color: var(--lime);
-      outline: none;
-    }
-    .arc-gallery-captionbar {
-      position: absolute;
-      left: 14px;
-      bottom: 14px;
-      z-index: 3;
-      pointer-events: none;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #b4b4c0;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .arc-gallery-cursor {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 90;
-      pointer-events: none;
-      opacity: 0;
-      padding: 6px 12px;
-      background: var(--lime);
-      color: var(--black);
-      border: 2px solid var(--black);
-      box-shadow: 3px 3px 0px var(--black);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transform: translate3d(-999px, -999px, 0) scale(0.86);
-      transition: opacity 0.16s ease, transform 0.18s ease;
-    }
-    .arc-gallery-cursor.visible {
-      opacity: 1;
-    }
-    /* Clean horizontal fallback when WebGL2 is unavailable or disabled */
-    .arc-gallery-fallback {
-      display: none;
-      position: absolute;
-      inset: 44px 12px 52px;
-      overflow-x: auto;
-      gap: 14px;
-      align-items: center;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-    .arc-gallery-fallback::-webkit-scrollbar { display: none; }
-    .arc-gallery-shell.is-fallback .arc-gallery-canvas { display: none; }
-    .arc-gallery-shell.is-fallback .arc-gallery-fallback { display: flex; }
-    .arc-fallback-card {
-      flex: 0 0 min(300px, 76vw);
-      scroll-snap-align: center;
-      background: #121218;
-      border: 1.5px solid #2f2f3b;
-      color: var(--white);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .arc-fallback-card img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      object-position: center 22%;
-      display: block;
-    }
-    .arc-fallback-meta { padding: 10px 12px; }
-    .arc-fallback-title { font-family: var(--font-display); font-size: 20px; color: var(--lime); letter-spacing: 0.03em; line-height: 1; }
-    .arc-fallback-sub { font-family: var(--font-body); font-size: 12px; color: #c7c7d2; margin-top: 4px; }
-    .arc-sr-list {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
+    .gallery-filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filter-btn { background: var(--white); color: var(--black); border: 2px solid var(--black); padding: 7px 14px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+    .filter-btn:hover, .filter-btn.active { background: var(--black); color: var(--lime); }
+
+    .gallery-masonry { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .gallery-item { border: 2px solid var(--black); background: var(--white); color: var(--black); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+    .gallery-item:hover { transform: translateY(-4px); box-shadow: 5px 5px 0px var(--violet); border-color: var(--violet); }
+    .gallery-item.col-span-2 { grid-column: span 2; }
+    .gallery-item-img { width: 100%; height: 215px; object-fit: cover; object-position: center 22%; display: block; }
+    .gallery-item-cap { padding: 9px 12px; background: var(--white); color: var(--black); border-top: 2px solid var(--black); font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
 
     /* Lightbox */
     .lightbox-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
@@ -1849,7 +1703,8 @@
       .pillar-card:last-child { border-bottom: none; }
       .squad-blue { border-right: none; border-bottom: 2px solid var(--black); }
       .win-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .arc-gallery-shell { height: clamp(360px, 50vh, 460px); }
+      .gallery-masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-item.col-span-2 { grid-column: span 2; }
     }
 
     /* Hide PC Driving Simulator ONLY on small screens / coarse touch devices (NOT zoomed-in laptops!) */
@@ -1911,7 +1766,7 @@
 
       /* Mobile Horizontal Snap Carousels (cuts repetitive vertical card walls!) */
       .mobile-swipe-hint { display: flex; }
-      .win-gallery-grid, .timeline-stream, .outreach-photos-grid {
+      .win-gallery-grid, .gallery-masonry, .timeline-stream, .outreach-photos-grid {
         display: grid;
         grid-template-columns: none;
         grid-auto-flow: column;
@@ -1925,15 +1780,14 @@
         scrollbar-width: none;
       }
       .win-gallery-grid::-webkit-scrollbar,
+      .gallery-masonry::-webkit-scrollbar,
       .timeline-stream::-webkit-scrollbar,
       .outreach-photos-grid::-webkit-scrollbar { display: none; }
-      .win-photo-card, .timeline-node, .outreach-photo-card { scroll-snap-align: start; }
+      .win-photo-card, .gallery-item, .timeline-node, .outreach-photo-card { scroll-snap-align: start; }
       .outreach-closing-cta { box-shadow: 4px 4px 0px var(--lime); }
       .outreach-closing-cta .btn { width: 100%; }
-      .arc-gallery-shell { height: 345px; box-shadow: 4px 4px 0px var(--black); }
-      .arc-gallery-hud { padding: 10px 12px; font-size: 9.5px; }
-      .arc-gallery-captionbar { display: none; }
-      .arc-gallery-controls { bottom: 10px; right: 10px; }
+      .gallery-item.col-span-2 { grid-column: auto; }
+      .gallery-item-img { height: auto; aspect-ratio: 16/10; }
 
       /* 3D Robot Tour Mobile Polish */
       .three-viewport { height: 300px; }
@@ -1958,6 +1812,9 @@
       .scoreboard-strip { padding: 10px 14px; gap: 6px; font-size: 10px; }
       .minister-banner { flex-direction: column; align-items: flex-start; padding: 14px; }
       .form-group label { white-space: normal; }
+      .gallery-filter-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+      .gallery-filter-tabs::-webkit-scrollbar { display: none; }
+      .filter-btn { flex-shrink: 0; }
       .toast-popup { left: 16px; right: 16px; bottom: 16px; }
     }
   </style>
@@ -2764,40 +2621,47 @@
     </div>
   </section>
 
-  <!-- 10 // GALLERY (WEBGL2 ARC GALLERY STRIP) -->
+  <!-- 10 // GALLERY -->
   <section class="sec reveal" id="gallery">
     <div class="sec-hdr">
       <span class="sec-tag">10 // Inside The Build</span>
       <h2 class="d h2">Inside the build.<br><span style="color:var(--violet);">Real evidence, captured.</span></h2>
     </div>
 
-    <div class="arc-gallery-shell" id="arcGalleryShell" aria-label="ARGUS interactive build photo gallery">
-      <div class="arc-gallery-hud">
-        <span class="arc-gallery-pill">ARC GALLERY // 6 ARCHIVE FRAMES</span>
-        <span>DRAG · SWIPE · CLICK TO ENLARGE</span>
+    <div class="gallery-filter-tabs">
+      <button class="filter-btn active" data-filter="all">ALL PHOTOS</button>
+      <button class="filter-btn" data-filter="win">REGIONAL WIN</button>
+      <button class="filter-btn" data-filter="cad">ROBOT &amp; CAD</button>
+      <button class="filter-btn" data-filter="lab">TEAM &amp; LAB</button>
+    </div>
+
+    <div class="mobile-swipe-hint"><span>BUILD ARCHIVE (6 PHOTOS)</span><span>SWIPE →</span></div>
+    <div class="gallery-masonry" id="galleryMasonry">
+      <div class="gallery-item col-span-2" data-cat="win" onclick="openLightbox('assets/images/regional-win/win_photo_14.jpeg', 'ARGUS Robot #298 flatlay with Brand Builder Trophy, 10 gold medals, and controller')">
+        <img src="assets/images/regional-win/win_photo_14.jpeg" alt="ARGUS Robot #298 flatlay with trophy and medals" class="gallery-item-img" decoding="async">
+        <div class="gallery-item-cap"><span>Robot #298 + Trophy &amp; Medals</span><span style="color:var(--violet-dark);">Win</span></div>
       </div>
-
-      <canvas class="arc-gallery-canvas" id="arcGalleryCanvas" aria-hidden="true"></canvas>
-
-      <div class="arc-gallery-fallback" id="arcGalleryFallback"></div>
-
-      <nav class="arc-sr-list" aria-label="Inside the build photo archive">
-        <button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_14.jpeg', 'ARGUS Robot #298 flatlay with Brand Builder Trophy, 10 gold medals, and controller')">Robot #298 Win — Trophy and 10 Gold Medals</button>
-        <button type="button" onclick="openLightbox('assets/images/argus_team_lab.jpg', 'Team assembly session in the build room')">Build Lab — Team Assembly Session</button>
-        <button type="button" onclick="openLightbox('assets/images/argus_robot_clean.jpg', 'Competition Robot hardware top view')">Robot Hardware — Competition Drivetrain</button>
-        <button type="button" onclick="openLightbox('assets/images/argus_robot_cad.jpg', 'Onshape 3D CAD model rendering')">Onshape CAD — Full Mechanical Assembly</button>
-        <button type="button" onclick="openLightbox('assets/images/argus_programming.jpg', 'Firmware compilation and calibration')">Telemetry Code — OpMode Calibration</button>
-        <button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_12.jpeg', 'Team ARGUS on stage with Winner Regionals banner')">Thyagaraj Finals — Regional Champions Banner</button>
-      </nav>
-
-      <div class="arc-gallery-captionbar" id="arcGalleryCounter">FRAME 01 / 06</div>
-
-      <div class="arc-gallery-controls">
-        <button type="button" class="arc-nav-btn" id="arcPrevBtn" aria-label="Previous archive photo">← Prev</button>
-        <button type="button" class="arc-nav-btn" id="arcNextBtn" aria-label="Next archive photo">Next →</button>
+      <div class="gallery-item" data-cat="lab" onclick="openLightbox('assets/images/argus_team_lab.jpg', 'Team assembly session in the build room')">
+        <img src="assets/images/argus_team_lab.jpg" alt="Team working on assembly in the lab" class="gallery-item-img" decoding="async">
+        <div class="gallery-item-cap"><span>Assembly Session</span><span style="color:var(--violet-dark);">Lab</span></div>
+      </div>
+      <div class="gallery-item" data-cat="cad" onclick="openLightbox('assets/images/argus_robot_clean.jpg', 'Competition Robot hardware top view')">
+        <img src="assets/images/argus_robot_clean.jpg" alt="Competition Robot hardware" class="gallery-item-img" decoding="async">
+        <div class="gallery-item-cap"><span>Robot Hardware</span><span style="color:var(--violet-dark);">Chassis</span></div>
+      </div>
+      <div class="gallery-item" data-cat="cad" onclick="openLightbox('assets/images/argus_robot_cad.jpg', 'Onshape 3D CAD model rendering')">
+        <img src="assets/images/argus_robot_cad.jpg" alt="Onshape 3D CAD model rendering" class="gallery-item-img" decoding="async">
+        <div class="gallery-item-cap"><span>Onshape CAD</span><span style="color:var(--violet-dark);">CAD</span></div>
+      </div>
+      <div class="gallery-item" data-cat="lab" onclick="openLightbox('assets/images/argus_programming.jpg', 'Firmware compilation and calibration')">
+        <img src="assets/images/argus_programming.jpg" alt="Firmware compilation and calibration" class="gallery-item-img" decoding="async">
+        <div class="gallery-item-cap"><span>OpMode Calibration</span><span style="color:var(--violet-dark);">Code</span></div>
+      </div>
+      <div class="gallery-item col-span-2" data-cat="win" onclick="openLightbox('assets/images/regional-win/win_photo_12.jpeg', 'Team ARGUS on stage with Winner Regionals banner')">
+        <img src="assets/images/regional-win/win_photo_12.jpeg" alt="Team ARGUS with Winner Regionals banner" class="gallery-item-img" decoding="async">
+        <div class="gallery-item-cap"><span>Regional Champions — Thyagaraj</span><span style="color:var(--violet-dark);">Finals</span></div>
       </div>
     </div>
-    <div class="arc-gallery-cursor" id="arcGalleryCursor" aria-hidden="true">VIEW ↗</div>
   </section>
 
   <!-- 11 // CONTACT (NO KEY CONTACTS SECTION AS REQUESTED) -->
@@ -3173,7 +3037,7 @@
     revealEls.forEach(el => revObs.observe(el));
   } else revealEls.forEach(el => el.classList.add('in-view'));
 
-  // 4. Analytics Safe Wrapper + Lightbox + WebGL2 ArcGallery
+  // 4. Analytics Safe Wrapper, Gallery & Lightbox
   window.trackArgusEvent = function(eventName, params) {
     try {
       if (typeof window.gtag === 'function') {
@@ -3200,508 +3064,16 @@
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
-  (function initArcGallery() {
-    const shell = document.getElementById('arcGalleryShell');
-    const canvas = document.getElementById('arcGalleryCanvas');
-    const fallbackEl = document.getElementById('arcGalleryFallback');
-    const cursorEl = document.getElementById('arcGalleryCursor');
-    const counterEl = document.getElementById('arcGalleryCounter');
-    const prevBtn = document.getElementById('arcPrevBtn');
-    const nextBtn = document.getElementById('arcNextBtn');
-    if (!shell || !canvas) return;
-
-    const ARC_ITEMS = [
-      { image: 'assets/images/regional-win/win_photo_14.jpeg', title: 'ROBOT #298 WIN', caption: 'Brand Builder Trophy & 10 gold medals', fullCaption: 'ARGUS Robot #298 flatlay with Brand Builder Trophy, 10 gold medals, and controller' },
-      { image: 'assets/images/argus_team_lab.jpg', title: 'BUILD LAB', caption: 'Team assembly session in the workshop', fullCaption: 'Team assembly session in the build room' },
-      { image: 'assets/images/argus_robot_clean.jpg', title: 'ROBOT HARDWARE', caption: 'Competition Robot #298 chassis', fullCaption: 'Competition Robot hardware top view' },
-      { image: 'assets/images/argus_robot_cad.jpg', title: 'ONSHAPE CAD', caption: '3D CAD mechanical digital twin', fullCaption: 'Onshape 3D CAD model rendering' },
-      { image: 'assets/images/argus_programming.jpg', title: 'OPMODE CODE', caption: 'Firmware compilation & calibration', fullCaption: 'Firmware compilation and calibration' },
-      { image: 'assets/images/regional-win/win_photo_12.jpeg', title: 'THYAGARAJ FINALS', caption: 'Winner Regionals banner on stage', fullCaption: 'Team ARGUS with Winner Regionals banner' }
-    ];
-
-    if (fallbackEl) {
-      fallbackEl.innerHTML = ARC_ITEMS.map(item => `
-        <button type="button" class="arc-fallback-card" data-src="${item.image}" data-cap="${item.fullCaption.replace(/"/g, '&quot;')}">
-          <img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async">
-          <div class="arc-fallback-meta">
-            <div class="arc-fallback-title">${item.title}</div>
-            <div class="arc-fallback-sub">${item.caption}</div>
-          </div>
-        </button>
-      `).join('');
-      fallbackEl.querySelectorAll('.arc-fallback-card').forEach(card => {
-        card.addEventListener('click', () => openLightbox(card.dataset.src, card.dataset.cap));
-      });
-    }
-
-    function activateFallback() {
-      shell.classList.add('is-fallback');
-      if (cursorEl) cursorEl.style.display = 'none';
-      if (prevBtn && nextBtn && fallbackEl) {
-        prevBtn.onclick = () => fallbackEl.scrollBy({ left: -310, behavior: 'smooth' });
-        nextBtn.onclick = () => fallbackEl.scrollBy({ left: 310, behavior: 'smooth' });
-      }
-    }
-
-    const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' });
-    if (!gl) { activateFallback(); return; }
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-
-    const VERT = `#version 300 es
-    in vec2 aPos;
-    uniform vec2 uView;
-    uniform vec2 uCenter;
-    uniform vec2 uSize;
-    uniform float uBend;
-    uniform float uDist;
-    uniform float uReveal;
-    out vec2 vUv;
-    out float vBack;
-    void main() {
-      vec2 p = uCenter + aPos * uSize + vec2(0.0, (1.0 - uReveal) * uSize.y * 0.22);
-      float nx = p.x / (uView.x * 0.5);
-      float g = exp(-pow(nx / 0.5, 2.0));
-      float z = uBend * uDist * (0.2 * g - 0.1);
-      float s = uDist / (uDist - z);
-      gl_Position = vec4(p.x * s / (uView.x * 0.5), -p.y * s / (uView.y * 0.5), 0.0, 1.0);
-      vUv = aPos + 0.5;
-      vBack = clamp(-z / (uDist * 0.2), 0.0, 1.0);
-    }`;
-
-    const FRAG = `#version 300 es
-    precision highp float;
-    uniform sampler2D uText;
-    uniform sampler2D uPhoto;
-    uniform vec2 uSize;
-    uniform vec4 uImg;
-    uniform float uRadius;
-    uniform float uPhotoAspect;
-    uniform float uPar;
-    uniform float uSplit;
-    uniform float uReveal;
-    in vec2 vUv;
-    in float vBack;
-    out vec4 o;
-
-    vec2 photoUv(vec2 local) {
-      float rect = uImg.z / max(uImg.w, 1.0);
-      vec2 fit = rect > uPhotoAspect ? vec2(1.0, uPhotoAspect / rect) : vec2(rect / max(uPhotoAspect, 0.01), 1.0);
-      fit /= 1.32;
-      return (local - 0.5) * fit + 0.5 + vec2(uPar * (1.0 - fit.x) * 0.5, 0.0);
-    }
-
-    void main() {
-      float edge = 1.0 - uReveal * 1.12;
-      float shown = smoothstep(edge - 0.06, edge + 0.06, vUv.y);
-      if (shown <= 0.0) discard;
-
-      vec2 split = vec2(uSplit, 0.0);
-      vec4 tc = texture(uText, vUv);
-      vec4 text = vec4(
-        texture(uText, vUv + split).r,
-        tc.g,
-        texture(uText, vUv - split).b,
-        tc.a
-      );
-      text.a = max(text.a, max(text.r, text.b));
-
-      vec2 px = vUv * uSize;
-      vec2 hs = uImg.zw * 0.5;
-      vec2 q = abs(px - (uImg.xy + hs)) - hs + uRadius;
-      float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRadius;
-      float inside = 1.0 - smoothstep(-0.75, 0.75, d);
-
-      vec2 local = clamp((px - uImg.xy) / max(uImg.zw, vec2(1.0)), 0.0, 1.0);
-      vec2 puv = clamp(photoUv(local), 0.002, 0.998);
-      vec3 photo = vec3(
-        texture(uPhoto, clamp(puv + split * 1.4, 0.002, 0.998)).r,
-        texture(uPhoto, puv).g,
-        texture(uPhoto, clamp(puv - split * 1.4, 0.002, 0.998)).b
-      );
-
-      float rim = (1.0 - smoothstep(0.0, 2.2, abs(d))) * (1.0 - vBack * 0.6);
-      vec3 frameCol = mix(photo * (1.0 - vBack * 0.36), vec3(0.776, 1.0, 0.2), rim * 0.48);
-      vec4 imgCol = vec4(frameCol * inside, inside);
-
-      o = (imgCol * (1.0 - text.a) + text) * shown;
-      if (o.a <= 0.002) discard;
-    }`;
-
-    function compile(type, src) {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-        gl.deleteShader(s);
-        return null;
-      }
-      return s;
-    }
-
-    const vs = compile(gl.VERTEX_SHADER, VERT);
-    const fs = compile(gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) { activateFallback(); return; }
-
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { activateFallback(); return; }
-
-    const vao = gl.createVertexArray();
-    gl.bindVertexArray(vao);
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
-      -0.5, -0.5, 0.5, -0.5, -0.5, 0.5,
-      -0.5, 0.5, 0.5, -0.5, 0.5, 0.5
-    ]), gl.STATIC_DRAW);
-    const posLoc = gl.getAttribLocation(prog, 'aPos');
-    gl.enableVertexAttribArray(posLoc);
-    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
-
-    const U = {
-      view: gl.getUniformLocation(prog, 'uView'),
-      center: gl.getUniformLocation(prog, 'uCenter'),
-      size: gl.getUniformLocation(prog, 'uSize'),
-      bend: gl.getUniformLocation(prog, 'uBend'),
-      dist: gl.getUniformLocation(prog, 'uDist'),
-      reveal: gl.getUniformLocation(prog, 'uReveal'),
-      text: gl.getUniformLocation(prog, 'uText'),
-      photo: gl.getUniformLocation(prog, 'uPhoto'),
-      img: gl.getUniformLocation(prog, 'uImg'),
-      radius: gl.getUniformLocation(prog, 'uRadius'),
-      photoAspect: gl.getUniformLocation(prog, 'uPhotoAspect'),
-      par: gl.getUniformLocation(prog, 'uPar'),
-      split: gl.getUniformLocation(prog, 'uSplit')
-    };
-
-    gl.useProgram(prog);
-    gl.uniform1i(U.text, 0);
-    gl.uniform1i(U.photo, 1);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-    function makePlaceholderTex() {
-      const t = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([22, 22, 30, 255]));
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      return t;
-    }
-
-    const panelState = {
-      vw: 1000,
-      vh: 500,
-      dpr: 1,
-      panelW: 320,
-      panelH: 360,
-      imgRect: [0, 38, 320, 270],
-      step: 360,
-      radius: 8,
-      titleSize: 22,
-      captionSize: 13
-    };
-
-    function paintTextTexture(item) {
-      const dpr = panelState.dpr;
-      const w = Math.max(128, Math.round(panelState.panelW * dpr));
-      const h = Math.max(128, Math.round(panelState.panelH * dpr));
-      const c = document.createElement('canvas');
-      c.width = w;
-      c.height = h;
-      const g = c.getContext('2d');
-      g.scale(dpr, dpr);
-      g.clearRect(0, 0, panelState.panelW, panelState.panelH);
-
-      g.fillStyle = '#C6FF33';
-      g.font = `900 ${panelState.titleSize}px "Big Shoulders Stencil Display", "Archivo", sans-serif`;
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      g.fillText(item.title, 2, 2);
-
-      g.fillStyle = '#E5E7EB';
-      g.font = `600 ${panelState.captionSize}px "JetBrains Mono", "Archivo", monospace`;
-      g.textBaseline = 'bottom';
-      const cap = item.caption.length > 34 ? item.caption.slice(0, 33) + '…' : item.caption;
-      g.fillText(cap, 2, panelState.panelH - 4);
-
-      const tex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      return tex;
-    }
-
-    const panels = ARC_ITEMS.map((item, idx) => {
-      const pTex = makePlaceholderTex();
-      const rec = { item, idx, photoTex: pTex, textTex: null, aspect: 1.33, reveal: reducedMotion ? 1 : 0, hover: false };
-      const img = new Image();
-      img.onload = () => {
-        try {
-          gl.bindTexture(gl.TEXTURE_2D, pTex);
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-          gl.generateMipmap(gl.TEXTURE_2D);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-          rec.aspect = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1.33;
-        } catch (_) {
-          activateFallback();
-        }
-      };
-      img.src = item.image;
-      return rec;
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.getAttribute('data-filter');
+      galleryItems.forEach(item => { item.style.display = (cat === 'all' || item.getAttribute('data-cat') === cat) ? 'flex' : 'none'; });
     });
-
-    function measure() {
-      const rect = shell.getBoundingClientRect();
-      panelState.vw = Math.max(300, rect.width);
-      panelState.vh = Math.max(260, rect.height);
-      panelState.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(panelState.vw * panelState.dpr);
-      canvas.height = Math.round(panelState.vh * panelState.dpr);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-
-      const isCompact = panelState.vw < 640;
-      const imgH = clamp(panelState.vh * (isCompact ? 0.56 : 0.62), 185, 340);
-      const ratio = isCompact ? 1.18 : 1.28;
-      const imgW = Math.min(panelState.vw * (isCompact ? 0.78 : 0.44), imgH * ratio);
-      const topBand = isCompact ? 28 : 34;
-      const botBand = isCompact ? 24 : 28;
-      panelState.panelW = imgW;
-      panelState.panelH = imgH + topBand + botBand;
-      panelState.imgRect = [0, topBand, imgW, imgH];
-      panelState.step = imgW + (isCompact ? 24 : 44);
-      panelState.radius = 6;
-      panelState.titleSize = isCompact ? 20 : 25;
-      panelState.captionSize = isCompact ? 10 : 11;
-
-      for (const p of panels) {
-        if (p.textTex) gl.deleteTexture(p.textTex);
-        p.textTex = paintTextTexture(p.item);
-      }
-    }
-
-    measure();
-    document.fonts?.ready.then(() => {
-      for (const p of panels) {
-        if (p.textTex) gl.deleteTexture(p.textTex);
-        p.textTex = paintTextTexture(p.item);
-      }
-    }).catch(() => {});
-
-    let pos = 0;
-    let target = 0;
-    let vel = 0;
-    let bend = 0;
-    let split = 0;
-    let visible = false;
-    let entered = reducedMotion;
-    let enterStart = 0;
-    let dragging = false;
-    let pointerDown = false;
-    let movedPx = 0;
-    let lastX = 0;
-    let lastY = 0;
-    let hoveredIdx = -1;
-    let cursorX = -999, cursorY = -999;
-
-    function panelWorldX(i, offset) {
-      const total = panels.length * panelState.step;
-      let d = ((i * panelState.step - offset) % total + total) % total;
-      if (d > total * 0.5) d -= total;
-      return d;
-    }
-
-    function hitTest(clientX, clientY) {
-      const r = canvas.getBoundingClientRect();
-      const px = clientX - r.left - r.width * 0.5;
-      const py = clientY - r.top - r.height * 0.5;
-      const imgYTop = -panelState.panelH * 0.5 + panelState.imgRect[1];
-      const imgYBot = imgYTop + panelState.imgRect[3];
-      if (py < imgYTop || py > imgYBot) return -1;
-      for (let i = 0; i < panels.length; i++) {
-        const cx = panelWorldX(i, pos);
-        if (Math.abs(px - cx) <= panelState.imgRect[2] * 0.5) return i;
-      }
-      return -1;
-    }
-
-    function stepBy(dir) {
-      target += dir * panelState.step;
-    }
-    if (prevBtn) prevBtn.addEventListener('click', () => stepBy(-1));
-    if (nextBtn) nextBtn.addEventListener('click', () => stepBy(1));
-
-    canvas.addEventListener('pointerdown', e => {
-      pointerDown = true;
-      dragging = false;
-      movedPx = 0;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-
-    window.addEventListener('pointermove', e => {
-      cursorX = e.clientX;
-      cursorY = e.clientY;
-      if (pointerDown) {
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        movedPx += Math.hypot(dx, dy);
-        if (!dragging && movedPx > 6 && Math.abs(dx) >= Math.abs(dy)) {
-          dragging = true;
-          canvas.classList.add('is-dragging');
-        }
-        if (dragging) {
-          target -= dx * 1.25;
-          vel = -dx * 1.25;
-        }
-        lastX = e.clientX;
-        lastY = e.clientY;
-      }
-
-      if (!dragging && e.pointerType !== 'touch') {
-        const hit = hitTest(e.clientX, e.clientY);
-        hoveredIdx = hit;
-        canvas.classList.toggle('has-hover', hit >= 0);
-        if (cursorEl) {
-          cursorEl.classList.toggle('visible', hit >= 0);
-          cursorEl.style.transform = `translate3d(${Math.round(e.clientX + 14)}px, ${Math.round(e.clientY + 14)}px, 0) scale(${hit >= 0 ? 1 : 0.86})`;
-        }
-      }
-    }, { passive: true });
-
-    window.addEventListener('pointerup', e => {
-      if (!pointerDown) return;
-      const wasClick = !dragging && movedPx < 8;
-      pointerDown = false;
-      dragging = false;
-      canvas.classList.remove('is-dragging');
-      if (wasClick) {
-        const hit = hitTest(e.clientX, e.clientY);
-        if (hit >= 0) {
-          const item = panels[hit].item;
-          openLightbox(item.image, item.fullCaption);
-        }
-      }
-    });
-
-    canvas.addEventListener('pointerleave', () => {
-      hoveredIdx = -1;
-      canvas.classList.remove('has-hover');
-      if (cursorEl) cursorEl.classList.remove('visible');
-    });
-
-    canvas.addEventListener('wheel', e => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
-        e.preventDefault();
-        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-        target += delta * 1.1;
-      }
-    }, { passive: false });
-
-    // Gentle page-scroll parallax kick without locking vertical scroll
-    let lastScrollY = window.scrollY;
-    window.addEventListener('scroll', () => {
-      const sy = window.scrollY;
-      const dy = sy - lastScrollY;
-      lastScrollY = sy;
-      if (visible && !reducedMotion && Math.abs(dy) < 220) {
-        target += dy * 0.22;
-      }
-    }, { passive: true });
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        visible = Boolean(entry && entry.isIntersecting);
-        if (visible && !entered) {
-          entered = true;
-          enterStart = performance.now();
-        }
-      }, { threshold: 0.08 }).observe(shell);
-    } else {
-      visible = true;
-      entered = true;
-    }
-
-    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(shell);
-    else window.addEventListener('resize', measure);
-
-    let lastShownIdx = -1;
-    let lastT = performance.now();
-    function frame(now) {
-      requestAnimationFrame(frame);
-      if (!visible && entered) return;
-
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
-      lastT = now;
-
-      if (!dragging) target += vel * 0.08;
-      vel *= 0.92;
-      const diff = target - pos;
-      pos += diff * Math.min(1, dt * 8.5);
-
-      const speed = Math.abs(diff);
-      const targetBend = reducedMotion ? 0 : clamp(speed / 120, 0, 1);
-      bend += (targetBend - bend) * Math.min(1, dt * 8);
-      const targetSplit = reducedMotion ? 0 : clamp(speed / 600, 0, 0.012);
-      split += (targetSplit - split) * Math.min(1, dt * 10);
-
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.useProgram(prog);
-      gl.bindVertexArray(vao);
-      gl.uniform2f(U.view, panelState.vw, panelState.vh);
-      gl.uniform2f(U.size, panelState.panelW, panelState.panelH);
-      gl.uniform4f(U.img, panelState.imgRect[0], panelState.imgRect[1], panelState.imgRect[2], panelState.imgRect[3]);
-      gl.uniform1f(U.radius, panelState.radius);
-      gl.uniform1f(U.bend, bend);
-      gl.uniform1f(U.dist, Math.max(600, panelState.vw * 1.1));
-
-      let centerIdx = 0;
-      let minDist = 1e9;
-      for (let i = 0; i < panels.length; i++) {
-        const p = panels[i];
-        const cx = panelWorldX(i, pos);
-        if (Math.abs(cx) < minDist) { minDist = Math.abs(cx); centerIdx = i; }
-        if (Math.abs(cx) > panelState.vw * 0.95 + panelState.panelW) continue;
-
-        if (reducedMotion) p.reveal = 1;
-        else if (entered) {
-          const elap = Math.max(0, (now - enterStart - i * 75) / 520);
-          p.reveal = 1 - Math.pow(1 - clamp(elap, 0, 1), 3);
-        }
-
-        const nx = clamp(cx / (panelState.vw * 0.5), -1.2, 1.2);
-        gl.uniform2f(U.center, cx, 0);
-        gl.uniform1f(U.reveal, p.reveal);
-        gl.uniform1f(U.photoAspect, p.aspect);
-        gl.uniform1f(U.par, nx * 0.45);
-        gl.uniform1f(U.split, split);
-
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, p.textTex);
-        gl.activeTexture(gl.TEXTURE1);
-        gl.bindTexture(gl.TEXTURE_2D, p.photoTex);
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
-      }
-
-      if (counterEl && centerIdx !== lastShownIdx) {
-        lastShownIdx = centerIdx;
-        counterEl.textContent = `FRAME 0${centerIdx + 1} / 0${panels.length} — ${panels[centerIdx].item.title}`;
-      }
-    }
-    requestAnimationFrame(frame);
-  })();
+  });
 
   // 5. Mobile Drawer
   const mobileDrawer = document.getElementById('mobileDrawer');
