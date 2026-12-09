@@ -129,6 +129,25 @@ function buildStudentEmailHtml(record, whatsappUrl) {
 </html>`;
 }
 
+async function sendViaResend({ apiKey, from, to, replyTo, subject, html, text }) {
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from,
+      to: Array.isArray(to) ? to : [to],
+      reply_to: replyTo || undefined,
+      subject,
+      html: html || undefined,
+      text: text || undefined,
+    }),
+  });
+  return res.ok;
+}
+
 module.exports = async (req, res) => {
   if (req.method === "OPTIONS") {
     res.setHeader("Allow", "POST, OPTIONS");
@@ -152,7 +171,10 @@ module.exports = async (req, res) => {
   }
 
   const smtp = createTransporter();
-  const adminEmail = cleanStr(process.env.ARGUS_ADMIN_EMAIL || (smtp ? smtp.user : ""), 180);
+  const resendKey = (process.env.RESEND_API_KEY || "").trim();
+  const resendFrom = cleanStr(process.env.RESEND_FROM_EMAIL || "ARGUS Bootcamp <onboarding@resend.dev>", 160);
+  const resendHasVerifiedDomain = Boolean(resendKey && !resendFrom.toLowerCase().includes("onboarding@resend.dev"));
+  const adminEmail = cleanStr(process.env.ARGUS_ADMIN_EMAIL || (smtp ? smtp.user : "") || "alokmishra.one@gmail.com", 180);
 
   if (body.kind === "contact") {
     const name = cleanStr(body.name, 100);
@@ -163,7 +185,21 @@ module.exports = async (req, res) => {
       return res.status(400).json({ ok: false, error: "Please complete all required contact fields." });
     }
     let emailSent = false;
-    if (smtp && adminEmail) {
+    if (resendKey && adminEmail) {
+      try {
+        emailSent = await sendViaResend({
+          apiKey: resendKey,
+          from: resendFrom,
+          to: adminEmail,
+          replyTo: email,
+          subject: `[ARGUS Contact] ${enquiryType} from ${name}`,
+          text: `Name: ${name}\nEmail: ${email}\nEnquiry Type: ${enquiryType}\n\nMessage:\n${message}`,
+        });
+      } catch (err) {
+        console.warn("Resend contact notify failed:", err);
+      }
+    }
+    if (!emailSent && smtp && adminEmail) {
       await smtp.transporter.sendMail({
         from: `"ARGUS Website Contact" <${smtp.user}>`,
         to: adminEmail,
@@ -209,6 +245,7 @@ module.exports = async (req, res) => {
 
   let savedFirebase = false;
   let emailSent = false;
+  let adminNotified = false;
 
   try {
     savedFirebase = await saveBootcampToFirestore(record);
@@ -216,37 +253,74 @@ module.exports = async (req, res) => {
     console.warn("Firestore REST error:", err);
   }
 
+  const studentSubject = `Seat Confirmed (${regId}) — ARGUS Free Robotics Bootcamp (20–25 Dec)`;
+  const studentHtml = buildStudentEmailHtml(record, whatsappUrl);
+  const studentText =
+    `Hi ${name},\n\n` +
+    `Your seat for the ARGUS Free 5-Day Online Robotics Bootcamp (20–25 Dec 2026, 8:00–9:00 PM IST daily) is CONFIRMED.\n` +
+    `Registration ID: ${regId}\n` +
+    `School / Grade: ${school} (${grade})\n` +
+    `Track: ${interest} (${level})\n` +
+    (whatsappUrl ? `\nJoin Bootcamp WhatsApp Group: ${whatsappUrl}\n` : "") +
+    `\nTeam 012 ARGUS — Built to think. Engineered to compete.`;
+
+  const adminSubject = `[New Bootcamp Student] ${name} (${school}) — ${regId}`;
+  const adminText =
+    `New Bootcamp Registration\n\n` +
+    `ID: ${regId}\nName: ${name}\nWhatsApp: ${phone}\nEmail: ${email}\n` +
+    `School: ${school}\nGrade: ${grade}\nCity: ${city}\nLevel: ${level}\n` +
+    `Track: ${interest}\nGoal: ${goal || "None"}`;
+
+  if (resendKey) {
+    try {
+      if (adminEmail) {
+        adminNotified = await sendViaResend({
+          apiKey: resendKey,
+          from: resendFrom,
+          to: adminEmail,
+          replyTo: email,
+          subject: adminSubject,
+          text: adminText,
+        });
+      }
+      if (resendHasVerifiedDomain) {
+        emailSent = await sendViaResend({
+          apiKey: resendKey,
+          from: resendFrom,
+          to: email,
+          replyTo: adminEmail,
+          subject: studentSubject,
+          html: studentHtml,
+          text: studentText,
+        });
+      }
+    } catch (err) {
+      console.warn("Resend email failed:", err);
+    }
+  }
+
   if (smtp) {
     try {
-      await smtp.transporter.sendMail({
-        from: `"Team ARGUS × NRL 2026" <${smtp.user}>`,
-        to: email,
-        replyTo: adminEmail || smtp.user,
-        subject: `Seat Confirmed (${regId}) — ARGUS Free Robotics Bootcamp (20–25 Dec)`,
-        html: buildStudentEmailHtml(record, whatsappUrl),
-        text:
-          `Hi ${name},\n\n` +
-          `Your seat for the ARGUS Free 5-Day Online Robotics Bootcamp (20–25 Dec 2026, 8:00–9:00 PM IST daily) is CONFIRMED.\n` +
-          `Registration ID: ${regId}\n` +
-          `School / Grade: ${school} (${grade})\n` +
-          `Track: ${interest} (${level})\n` +
-          (whatsappUrl ? `\nJoin Bootcamp WhatsApp Group: ${whatsappUrl}\n` : "") +
-          `\nTeam 012 ARGUS — Built to think. Engineered to compete.`,
-      });
-      emailSent = true;
-
-      if (adminEmail) {
+      if (!emailSent) {
+        await smtp.transporter.sendMail({
+          from: `"Team ARGUS × NRL 2026" <${smtp.user}>`,
+          to: email,
+          replyTo: adminEmail || smtp.user,
+          subject: studentSubject,
+          html: studentHtml,
+          text: studentText,
+        });
+        emailSent = true;
+      }
+      if (!adminNotified && adminEmail) {
         await smtp.transporter.sendMail({
           from: `"ARGUS Bootcamp Bot" <${smtp.user}>`,
           to: adminEmail,
           replyTo: email,
-          subject: `[New Bootcamp Student] ${name} (${school}) — ${regId}`,
-          text:
-            `New Bootcamp Registration\n\n` +
-            `ID: ${regId}\nName: ${name}\nWhatsApp: ${phone}\nEmail: ${email}\n` +
-            `School: ${school}\nGrade: ${grade}\nCity: ${city}\nLevel: ${level}\n` +
-            `Track: ${interest}\nGoal: ${goal || "None"}`,
+          subject: adminSubject,
+          text: adminText,
         });
+        adminNotified = true;
       }
     } catch (err) {
       console.warn("SMTP confirmation email failed:", err);
@@ -258,6 +332,7 @@ module.exports = async (req, res) => {
     regId,
     savedFirebase,
     emailSent,
+    adminNotified,
     whatsappUrl,
   });
 };

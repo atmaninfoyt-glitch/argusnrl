@@ -3789,6 +3789,7 @@
 
     let savedFirebase = false;
     let emailSent = false;
+    let adminNotified = false;
     let serverWaUrl = '';
 
     try {
@@ -3802,6 +3803,7 @@
         if (apiData && apiData.ok) {
           savedFirebase = Boolean(apiData.savedFirebase);
           emailSent = Boolean(apiData.emailSent);
+          adminNotified = Boolean(apiData.adminNotified);
           serverWaUrl = String(apiData.whatsappUrl || '').trim();
         }
       }
@@ -3839,7 +3841,9 @@
     const waUrl = serverWaUrl || (window.ARGUS_BOOTCAMP_CFG?.whatsappUrl || '').trim();
     const emailLine = emailSent
       ? `Confirmation email sent to <b>${escHtml(email)}</b>.`
-      : `Confirmation details recorded for <b>${escHtml(email)}</b>.`;
+      : adminNotified
+        ? `Registration notified to Team ARGUS for <b>${escHtml(email)}</b>.`
+        : `Confirmation details recorded for <b>${escHtml(email)}</b>.`;
     const dbNote = savedFirebase ? ' • Saved to Firebase database' : '';
     const waBlock = waUrl
       ? `<a href="${escHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="wa-join-btn">Join Official Bootcamp WhatsApp Group ➔</a>`
