@@ -270,11 +270,11 @@
       border-color: var(--lime);
     }
 
-    /* Smooth Scroll-Reveal */
+    /* Smooth Scroll-Reveal & Stagger Choreography */
     .reveal {
       opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.in-view {
@@ -282,8 +282,75 @@
       transform: none;
     }
 
+    .reveal .pillar-card,
+    .reveal .team-card,
+    .reveal .school-card,
+    .reveal .outreach-kpi-box,
+    .reveal .outreach-photo-card,
+    .reveal .news-card,
+    .reveal .session-fact-card,
+    .reveal .cp-step {
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.18s ease;
+    }
+    .reveal.in-view .pillar-card,
+    .reveal.in-view .team-card,
+    .reveal.in-view .school-card,
+    .reveal.in-view .outreach-kpi-box,
+    .reveal.in-view .outreach-photo-card,
+    .reveal.in-view .news-card,
+    .reveal.in-view .session-fact-card,
+    .reveal.in-view .cp-step {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal.in-view :is(.pillar-card, .team-card, .school-card, .outreach-kpi-box, .outreach-photo-card, .news-card, .session-fact-card, .cp-step):nth-child(2) { transition-delay: 0.04s; }
+    .reveal.in-view :is(.pillar-card, .team-card, .school-card, .outreach-kpi-box, .outreach-photo-card, .news-card, .session-fact-card, .cp-step):nth-child(3) { transition-delay: 0.08s; }
+    .reveal.in-view :is(.pillar-card, .team-card, .school-card, .outreach-kpi-box, .outreach-photo-card, .news-card, .session-fact-card, .cp-step):nth-child(4) { transition-delay: 0.12s; }
+    .reveal.in-view :is(.team-card, .school-card, .outreach-photo-card, .news-card, .cp-step):nth-child(n+5) { transition-delay: 0.15s; }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes topoDrift {
+      0%, 100% { transform: translateY(0px); stroke-dashoffset: 0; }
+      50% { transform: translateY(-6px); stroke-dashoffset: -48; }
+    }
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(198, 255, 51, 0.75); }
+      55% { opacity: 0.7; transform: scale(1.18); box-shadow: 0 0 0 7px rgba(198, 255, 51, 0); }
+    }
+    @keyframes heroKenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.075) translate3d(-1.2%, -0.8%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
+    @keyframes heroScan {
+      0% { transform: translateY(-100%); opacity: 0; }
+      18% { opacity: 0.75; }
+      82% { opacity: 0.75; }
+      100% { transform: translateY(380%); opacity: 0; }
+    }
+    @keyframes cpBeamTravel {
+      0% { left: -12%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { left: 100%; opacity: 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .reveal,
+      .reveal .pillar-card, .reveal .team-card, .reveal .school-card, .reveal .outreach-kpi-box,
+      .reveal .outreach-photo-card, .reveal .news-card, .reveal .session-fact-card, .reveal .cp-step {
+        opacity: 1 !important; transform: none !important; transition: none !important; transition-delay: 0s !important;
+      }
       * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
 
@@ -507,6 +574,23 @@
       pointer-events: none;
       opacity: 0.36;
     }
+    .hero-topo-svg path {
+      stroke-dasharray: 18 10;
+      animation: topoDrift 14s ease-in-out infinite;
+    }
+    .hero-topo-svg path:nth-child(even) { animation-duration: 19s; animation-direction: reverse; }
+
+    .hero-content > div:first-child > * {
+      animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-content > div:first-child > *:nth-child(2) { animation-delay: 0.06s; }
+    .hero-content > div:first-child > *:nth-child(3) { animation-delay: 0.12s; }
+    .hero-content > div:first-child > *:nth-child(4) { animation-delay: 0.17s; }
+    .hero-content > div:first-child > *:nth-child(5) { animation-delay: 0.22s; }
+    .hero-content > div:first-child > *:nth-child(6) { animation-delay: 0.27s; }
+    .hero-content > div:last-child {
+      animation: heroFadeUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
 
     .hero-verbs {
       display: inline-flex;
@@ -534,27 +618,125 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
       overflow: hidden;
     }
-    .hero-mark-stage {
-      padding: clamp(18px, 2.5vw, 26px);
+    .hero-live-feed {
+      position: relative;
+      aspect-ratio: 16 / 9.2;
+      background: #06040b;
+      border-bottom: 1.5px solid var(--rule-grey);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .hero-live-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 44%;
+      filter: contrast(1.08) saturate(1.12) brightness(0.86);
+      animation: heroKenBurns 18s ease-in-out infinite;
+      will-change: transform;
+    }
+    .hero-live-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(6, 4, 11, 0.78) 0%, rgba(6, 4, 11, 0.12) 45%, rgba(6, 4, 11, 0.88) 100%),
+        radial-gradient(circle at 80% 20%, rgba(125, 57, 235, 0.25), transparent 55%);
+      pointer-events: none;
+    }
+    .hero-live-scan {
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 28%;
+      background: linear-gradient(180deg, transparent 0%, rgba(198, 255, 51, 0.12) 50%, transparent 100%);
+      border-bottom: 1px solid rgba(198, 255, 51, 0.32);
+      animation: heroScan 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+    .hero-live-hud {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-live-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      border-bottom: 1px solid var(--rule-grey);
-      background:
-        radial-gradient(circle at 78% 50%, rgba(125, 57, 235, 0.26), transparent 65%),
-        #050409;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .hero-hex-svg {
-      width: clamp(78px, 9vw, 108px);
-      height: auto;
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 18px rgba(125, 57, 235, 0.4));
+    .hero-rec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0, 0, 0, 0.78);
+      border: 1px solid rgba(198, 255, 51, 0.65);
+      color: var(--lime);
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
-    .hero-mark-legend { display: flex; flex-direction: column; gap: 7px; flex: 1; min-width: 0; }
-    .hero-mark-kicker { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.11em; color: var(--lime); text-transform: uppercase; }
-    .hero-mark-row { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10.5px; color: #e2ddf5; }
-    .hero-mark-swatch { width: 10px; height: 10px; flex-shrink: 0; }
+    .hero-rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      animation: recPulse 1.8s ease-out infinite;
+    }
+    .hero-live-score {
+      background: rgba(18, 12, 33, 0.85);
+      border: 1px solid rgba(181, 146, 247, 0.55);
+      color: #efeaff;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .hero-live-btm {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-live-caption {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.35;
+      color: #f3effc;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+    .hero-live-caption b { display: block; color: var(--lime); font-size: 11px; margin-bottom: 2px; }
+    .hero-live-play {
+      background: var(--lime);
+      color: var(--black);
+      border: 1.5px solid var(--black);
+      padding: 6px 11px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 2px 2px 0px var(--violet);
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .hero-live-play:hover { background: var(--white); transform: translate(-1px, -1px); }
 
     .grid-pulse-layer {
       position: absolute;
@@ -1401,26 +1583,42 @@
       font-weight: 700;
     }
 
+    .outreach-photos-hdr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 28px 0 12px;
+      padding-top: 20px;
+      border-top: 1px solid #2b2246;
+    }
+
     .outreach-photos-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
       margin-bottom: 24px;
     }
 
     .outreach-photo-card {
-      border: 2px solid var(--lime);
+      padding: 0;
+      font: inherit;
+      text-align: left;
+      width: 100%;
+      border: 1.5px solid #3c2f63;
       background: #0d0818;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
     .outreach-photo-card:hover,
     .outreach-photo-card:focus-visible {
       transform: translateY(-3px);
+      border-color: var(--lime);
       box-shadow: 4px 4px 0px var(--violet);
       outline: 2px solid var(--white);
       outline-offset: 2px;
@@ -1431,6 +1629,7 @@
       aspect-ratio: 16/10;
       overflow: hidden;
       background: #140f24;
+      position: relative;
     }
 
     .outreach-photo-card img {
@@ -1438,21 +1637,142 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .outreach-photo-card:hover img {
+      transform: scale(1.05);
     }
 
     .outreach-photo-cap {
       padding: 8px 10px;
-      border-top: 1.5px solid var(--lime);
+      border-top: 1.5px solid #2c214a;
       background: #080510;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       color: #eee;
       text-transform: uppercase;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      width: 100%;
     }
+    .outreach-photo-card:hover .outreach-photo-cap {
+      border-top-color: var(--lime);
+      color: var(--lime);
+    }
+
+    /* Interactive Checkpoint Progression Track (Schools -> Winter Bootcamp, PDF p. 14) */
+    .outreach-checkpoint-track {
+      margin: 22px 0 26px;
+      padding: 18px 18px 20px;
+      border: 1.5px solid #35285a;
+      background:
+        radial-gradient(ellipse 65% 80% at 92% 50%, rgba(198, 255, 51, 0.08), transparent 65%),
+        linear-gradient(135deg, #0b0716 0%, #110b22 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .cp-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cp-rail-wrap {
+      position: relative;
+      height: 4px;
+      background: #231a3d;
+      margin: 0 6px 18px;
+      overflow: hidden;
+    }
+    .cp-rail-fill {
+      position: absolute;
+      inset-y: 0;
+      left: 0;
+      width: 0%;
+      background: linear-gradient(90deg, var(--violet) 0%, #a56eff 58%, var(--lime) 100%);
+      transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .outreach-checkpoint-track.is-active .cp-rail-fill {
+      width: 100%;
+    }
+    .cp-rail-pulse {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 14%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.92) 50%, transparent 100%);
+      animation: cpBeamTravel 3.4s linear infinite;
+    }
+    .cp-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .cp-step {
+      padding: 11px 10px;
+      border: 1.5px solid #2b2149;
+      background: rgba(8, 5, 16, 0.9);
+      color: var(--white);
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-decoration: none;
+      position: relative;
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cp-step:hover, .cp-step:focus-visible {
+      border-color: var(--lime);
+      transform: translateY(-2px);
+      box-shadow: 3px 3px 0px var(--violet);
+    }
+    .cp-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--grey-label);
+    }
+    .cp-node {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--violet-light);
+      box-shadow: 0 0 8px rgba(181, 146, 247, 0.7);
+      flex-shrink: 0;
+    }
+    .cp-step-title {
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.25;
+    }
+    .cp-step-sub {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: #bdb4d8;
+      line-height: 1.35;
+    }
+    .cp-step.is-bootcamp {
+      border-color: var(--lime);
+      background: linear-gradient(155deg, rgba(198, 255, 51, 0.14) 0%, #0b0816 70%);
+    }
+    .cp-step.is-bootcamp .cp-node {
+      background: var(--lime);
+      animation: recPulse 1.9s ease-out infinite;
+    }
+    .cp-step.is-bootcamp .cp-step-title { color: var(--lime); }
 
     /* School-by-School Grid & Play-on-Click Videos (Community Award Proof) */
     .outreach-kpi-row {
@@ -1494,13 +1814,15 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transition: border-color 0.16s ease, transform 0.16s ease;
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .school-card:hover { border-color: var(--lime); transform: translateY(-2px); }
+    .school-card:hover { border-color: var(--lime); transform: translateY(-3px); box-shadow: 4px 4px 0px var(--violet); }
     .school-thumb {
       width: 100%;
       aspect-ratio: 16/9;
-      background: linear-gradient(135deg, #160f2b 0%, #090612 100%);
+      background:
+        radial-gradient(circle at 75% 28%, rgba(125, 57, 235, 0.34), transparent 62%),
+        linear-gradient(135deg, #160f2b 0%, #090612 100%);
       overflow: hidden;
       position: relative;
       display: flex;
@@ -1508,13 +1830,27 @@
       justify-content: center;
       border-bottom: 1px solid #2b2246;
     }
-    .school-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .school-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .school-card:hover .school-thumb img { transform: scale(1.04); }
     .school-thumb-tag {
       font-family: var(--font-display);
       font-size: 28px;
       font-weight: 900;
       color: var(--lime);
       letter-spacing: 0.04em;
+    }
+    .school-thumb-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(0, 0, 0, 0.82);
+      border: 1px solid rgba(198, 255, 51, 0.55);
+      color: var(--lime);
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
     }
     .school-body {
       padding: 12px;
@@ -1552,8 +1888,9 @@
       font-weight: 700;
       text-transform: uppercase;
       cursor: pointer;
+      transition: background-color 0.14s ease, transform 0.14s ease;
     }
-    .school-play-btn:hover { background: var(--white); }
+    .school-play-btn:hover { background: var(--white); transform: translateY(-1px); }
 
     .films-bar {
       margin-top: 22px;
@@ -1577,8 +1914,9 @@
       font-weight: 700;
       cursor: pointer;
       min-height: 40px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
-    .film-btn:hover { background: var(--lime); color: var(--black); border-color: var(--lime); }
+    .film-btn:hover { background: var(--lime); color: var(--black); border-color: var(--lime); transform: translateY(-1px); }
 
     /* Accessible Video Lightbox Modal */
     .video-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 18px; }
@@ -1891,7 +2229,9 @@
       .stat-cell:nth-child(2n) { border-right: none; }
       .press-strip { grid-template-columns: 1fr; }
       .outreach-kpi-row { grid-template-columns: 1fr; }
+      .cp-steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .school-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .outreach-photos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .bootcamp-layout { grid-template-columns: 1fr; }
     }
 
@@ -1934,6 +2274,8 @@
       .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       .hero-ctas .btn { width: 100%; padding: 10px 10px; font-size: 10.5px; white-space: normal; text-align: center; min-height: 42px; }
       .hero-bootcamp-pill { width: 100%; margin-top: 14px; padding: 8px 10px; font-size: 10px; box-shadow: 3px 3px 0px var(--violet); }
+      .hero-live-hud { padding: 10px; }
+      .hero-live-caption { font-size: 9px; }
       .countdown-card { padding: 14px; box-shadow: 4px 4px 0px var(--lime); }
       .cd-box { padding: 8px 3px; }
       .cd-val { font-size: 28px; }
@@ -1954,8 +2296,8 @@
       .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stat-cell { min-height: 88px; padding: 12px; }
       .stat-cell:nth-child(2n) { border-right: none; }
+      .cp-steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .school-grid { grid-template-columns: 1fr; }
-      .hero-mark-stage { flex-direction: column; align-items: flex-start; }
       .sessions-card-grid, .form-row-2 { grid-template-columns: 1fr; }
 
       /* Mobile Horizontal Snap Carousel for Outreach Photos */
@@ -2110,18 +2452,22 @@
 
       <div>
         <div class="hero-showcase-card" data-grid-avoid>
-          <div class="hero-mark-stage">
-            <svg class="hero-hex-svg" viewBox="0 0 120 132" aria-label="ARGUS Panoptes Geometric Mark">
-              <polygon points="60,6 10,35 10,97 60,126 60,104 28,86 28,46 60,28" fill="#FFFFFF"/>
-              <polygon points="64,6 112,34 112,56 64,28" fill="#7D39EB"/>
-              <polygon points="112,68 112,97 64,126 64,104 94,86 94,68" fill="#C6FF33"/>
-              <polygon points="60,44 77,54 77,78 60,88 43,78 43,54" fill="#7D39EB"/>
-            </svg>
-            <div class="hero-mark-legend">
-              <div class="hero-mark-kicker">01 / ARGUS PANOPTES · ID 298</div>
-              <div class="hero-mark-row"><span class="hero-mark-swatch" style="background:#FFFFFF;"></span><span><b>WHITE</b> · The Frame (Structure)</span></div>
-              <div class="hero-mark-row"><span class="hero-mark-swatch" style="background:#7D39EB;"></span><span><b>VIOLET</b> · The Core (Vision &amp; AI)</span></div>
-              <div class="hero-mark-row"><span class="hero-mark-swatch" style="background:#C6FF33;"></span><span><b>LIME</b> · The Signal (Action)</span></div>
+          <div class="hero-live-feed" role="button" tabindex="0" aria-label="Play Road to Glory ARGUS documentary film" onclick="openVideoModal('11mRiXdfzMBaQa1VIR78KqggchiN7nEni', 'Road to Glory — ARGUS Official Film (4m32 · 720p)')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVideoModal('11mRiXdfzMBaQa1VIR78KqggchiN7nEni', 'Road to Glory — ARGUS Official Film (4m32 · 720p)');}">
+            <img src="assets/images/regional-win/win_photo_05.jpeg" alt="Live NRL Delhi Regional Semi-Final Match 3 stadium view with four active robots competing and 263 to 170 on the arena screen" class="hero-live-img" decoding="async" fetchpriority="high">
+            <div class="hero-live-vignette" aria-hidden="true"></div>
+            <div class="hero-live-scan" aria-hidden="true"></div>
+            <div class="hero-live-hud">
+              <div class="hero-live-top">
+                <span class="hero-rec-pill"><span class="hero-rec-dot" aria-hidden="true"></span> LIVE ARENA FEED · ID 298</span>
+                <span class="hero-live-score">MATCH 3 · 263 VS 170</span>
+              </div>
+              <div class="hero-live-btm">
+                <div class="hero-live-caption">
+                  <b>THYAGARAJ STADIUM · DELHI FINALS</b>
+                  SEMI-FINAL MATCHUP · HYPERDRIVE 2026
+                </div>
+                <span class="hero-live-play">▶ ROAD TO GLORY (4M32)</span>
+              </div>
             </div>
           </div>
 
@@ -2150,10 +2496,10 @@
 
   <!-- STATS STRIP (4 CORE METRICS) -->
   <div class="stats-strip" aria-label="Championship Statistics">
-    <div class="stat-cell"><div class="stat-num">106</div><div class="stat-label">Finals high score<br><span style="color:var(--lime);font-weight:700;">Delhi Regional Record</span></div></div>
+    <div class="stat-cell"><div class="stat-num" data-count-to="106">106</div><div class="stat-label">Finals high score<br><span style="color:var(--lime);font-weight:700;">Delhi Regional Record</span></div></div>
     <div class="stat-cell"><div class="stat-num">2-0</div><div class="stat-label">Finals result<br>Clean championship sweep</div></div>
-    <div class="stat-cell"><div class="stat-num">1540+</div><div class="stat-label">Students mentored<br><span style="color:var(--lime);font-weight:700;">School Robotics Outreach</span></div></div>
-    <div class="stat-cell"><div class="stat-num">10</div><div class="stat-label">Team members<br>CM SHRI Sec 11 &amp; 23</div></div>
+    <div class="stat-cell"><div class="stat-num" data-count-to="1540" data-count-suffix="+">1540+</div><div class="stat-label">Students mentored<br><span style="color:var(--lime);font-weight:700;">School Robotics Outreach</span></div></div>
+    <div class="stat-cell"><div class="stat-num" data-count-to="10">10</div><div class="stat-label">Team members<br>CM SHRI Sec 11 &amp; 23</div></div>
   </div>
 
   <!-- 01 // WHO WE ARE -->
@@ -2476,24 +2822,69 @@
     <!-- Headline Proof Metrics -->
     <div class="outreach-kpi-row">
       <div class="outreach-kpi-box">
-        <div class="outreach-kpi-num">1540+</div>
+        <div class="outreach-kpi-num" data-count-to="1540" data-count-suffix="+">1540+</div>
         <div class="outreach-kpi-lbl">Students Mentored<br>(Portfolio p. 14 reports 1000+ milestone)</div>
       </div>
       <div class="outreach-kpi-box">
-        <div class="outreach-kpi-num">08</div>
+        <div class="outreach-kpi-num" data-count-to="8" data-count-pad="2">08</div>
         <div class="outreach-kpi-lbl">Documented School Sessions<br>40s · 1920×1080 Video Proof</div>
       </div>
       <div class="outreach-kpi-box">
-        <div class="outreach-kpi-num">04</div>
+        <div class="outreach-kpi-num" data-count-to="4" data-count-pad="2">04</div>
         <div class="outreach-kpi-lbl">Core Topics Covered (PDF p. 14)<br>Intro · Hardware · Code &amp; AI · Careers</div>
       </div>
     </div>
 
+    <!-- Animated Checkpoint Route (PDF p. 14: Schools -> Winter Bootcamp) -->
+    <div class="outreach-checkpoint-track" id="outreachCheckpoints" aria-label="School outreach progression to Winter Bootcamp">
+      <div class="cp-head">
+        <span class="m" style="color:var(--lime);font-weight:700;">OUTREACH CIRCUIT ROUTE · SCHOOLS ➔ WINTER BOOTCAMP (PDF P. 14)</span>
+        <span class="m" style="color:var(--grey-label);">CLICK ANY CHECKPOINT TO PLAY OR JUMP</span>
+      </div>
+      <div class="cp-rail-wrap" aria-hidden="true">
+        <div class="cp-rail-fill"></div>
+        <div class="cp-rail-pulse"></div>
+      </div>
+      <div class="cp-steps-grid">
+        <button type="button" class="cp-step" onclick="openVideoModal('1bHYMejEbAgfgLmQZsHGY4cENUZLRr1JT', 'CM SHRI School, Rohini Sector 17 — Outreach Video (40s)')">
+          <div class="cp-step-top"><span>STOP 01</span><span class="cp-node" aria-hidden="true"></span></div>
+          <div class="cp-step-title">CM SHRI Sec 17</div>
+          <div class="cp-step-sub">Auditorium Session &amp; 40s Film ▶</div>
+        </button>
+        <button type="button" class="cp-step" onclick="openVideoModal('1X3uHOiV-EP7m5Wr3ngek6obThU2p2bLY', 'CM SHRI School, Rohini Sector 18 — Outreach Video (40s)')">
+          <div class="cp-step-top"><span>STOP 02</span><span class="cp-node" aria-hidden="true"></span></div>
+          <div class="cp-step-title">CM SHRI Sec 18</div>
+          <div class="cp-step-sub">Live Robot Floor Demo ▶</div>
+        </button>
+        <button type="button" class="cp-step" onclick="openVideoModal('1AaBP-nOfU79w5MjeWtw5H2mjHFQcZv3Z', 'Sector 15 Co-Ed School — Outreach Video (40s)')">
+          <div class="cp-step-top"><span>STOP 03</span><span class="cp-node" aria-hidden="true"></span></div>
+          <div class="cp-step-title">Sec 15 Co-Ed</div>
+          <div class="cp-step-sub">Hardware, AI &amp; Q&amp;A ▶</div>
+        </button>
+        <a href="#outreachGrid" class="cp-step">
+          <div class="cp-step-top"><span>STOP 04</span><span class="cp-node" aria-hidden="true"></span></div>
+          <div class="cp-step-title">4 Delhi Stops</div>
+          <div class="cp-step-sub">Prashant Vihar · Kohat · Prahladpur · Sec 8 ↓</div>
+        </a>
+        <button type="button" class="cp-step" onclick="openVideoModal('1j88Ns4wfcSZF9KZ-X6nQHARLqVTOO7ND', 'Titiksha School — Outreach Video (40s)')">
+          <div class="cp-step-top"><span>STOP 05</span><span class="cp-node" aria-hidden="true"></span></div>
+          <div class="cp-step-title">Titiksha School</div>
+          <div class="cp-step-sub">Portfolio Venue · Video ▶</div>
+        </button>
+        <a href="#sessions" class="cp-step is-bootcamp">
+          <div class="cp-step-top"><span style="color:var(--lime);">NEXT STAGE</span><span class="cp-node" aria-hidden="true"></span></div>
+          <div class="cp-step-title">Winter Bootcamp</div>
+          <div class="cp-step-sub" style="color:#f0ffd0;">20–25 Dec · Free (₹0) · Register ➔</div>
+        </a>
+      </div>
+    </div>
+
     <!-- School-by-School Grid (Exact PDF Names + Drive Videos) -->
-    <div class="school-grid" aria-label="School-by-school outreach grid">
+    <div class="school-grid" id="outreachGrid" aria-label="School-by-school outreach grid">
       <article class="school-card">
         <div class="school-thumb">
           <img src="assets/outreach/s17_stage_robot.webp" alt="ARGUS team demonstrating competition robot at CM SHRI School, Rohini Sector 17" loading="lazy" decoding="async">
+          <span class="school-thumb-pill">40S · 1080P</span>
         </div>
         <div class="school-body">
           <h3 class="school-name">CM SHRI School, Rohini Sector 17</h3>
@@ -2504,7 +2895,8 @@
 
       <article class="school-card">
         <div class="school-thumb">
-          <img src="assets/outreach/s17_auditorium_wide.webp" alt="Students seated in school auditorium during ARGUS robotics outreach session" loading="lazy" decoding="async">
+          <img src="assets/outreach/p18_live_robot.webp" alt="ARGUS competition robot demonstrating object pickup on the school floor at CM SHRI School, Rohini Sector 18" loading="lazy" decoding="async">
+          <span class="school-thumb-pill">40S · 1080P</span>
         </div>
         <div class="school-body">
           <h3 class="school-name">CM SHRI School, Rohini Sector 18</h3>
@@ -2515,7 +2907,8 @@
 
       <article class="school-card">
         <div class="school-thumb">
-          <img src="assets/outreach/s17_team_teachers.webp" alt="ARGUS outreach team with host school faculty after robotics workshop" loading="lazy" decoding="async">
+          <img src="assets/outreach/s17_team_teachers.webp" alt="ARGUS outreach presenters with school faculty and students" loading="lazy" decoding="async">
+          <span class="school-thumb-pill">40S · 1080P</span>
         </div>
         <div class="school-body">
           <h3 class="school-name">Sector 15 Co-Ed School</h3>
@@ -2525,7 +2918,10 @@
       </article>
 
       <article class="school-card">
-        <div class="school-thumb"><span class="school-thumb-tag">TITIKSHA</span></div>
+        <div class="school-thumb">
+          <span class="school-thumb-tag">TITIKSHA</span>
+          <span class="school-thumb-pill">40S · 1080P</span>
+        </div>
         <div class="school-body">
           <h3 class="school-name">Titiksha School</h3>
           <div class="school-meta">PDF p. 14: Upcoming venue<br>Video record archived (40s · 1080p)</div>
@@ -2534,7 +2930,10 @@
       </article>
 
       <article class="school-card">
-        <div class="school-thumb"><span class="school-thumb-tag">PRASHANT VIHAR</span></div>
+        <div class="school-thumb">
+          <span class="school-thumb-tag">PRASHANT VIHAR</span>
+          <span class="school-thumb-pill">V4 · 40S · 1080P</span>
+        </div>
         <div class="school-body">
           <h3 class="school-name">Prashant Vihar</h3>
           <div class="school-meta">Video archive v4 (40s · 1920×1080)<br>Date &amp; student tally: Per report PDF</div>
@@ -2543,7 +2942,10 @@
       </article>
 
       <article class="school-card">
-        <div class="school-thumb"><span class="school-thumb-tag">KOHAT ENCLAVE</span></div>
+        <div class="school-thumb">
+          <span class="school-thumb-tag">KOHAT ENCLAVE</span>
+          <span class="school-thumb-pill">V1 · 40S · 1080P</span>
+        </div>
         <div class="school-body">
           <h3 class="school-name">Kohat Enclave</h3>
           <div class="school-meta">Video archive v1 (40s · 1920×1080)<br>Date &amp; student tally: Per report PDF</div>
@@ -2552,7 +2954,10 @@
       </article>
 
       <article class="school-card">
-        <div class="school-thumb"><span class="school-thumb-tag">PRAHLADPUR</span></div>
+        <div class="school-thumb">
+          <span class="school-thumb-tag">PRAHLADPUR</span>
+          <span class="school-thumb-pill">V1 · 40S · 1080P</span>
+        </div>
         <div class="school-body">
           <h3 class="school-name">Prahladpur</h3>
           <div class="school-meta">Video archive v1 (40s · 1920×1080)<br>Date &amp; student tally: Per report PDF</div>
@@ -2561,13 +2966,92 @@
       </article>
 
       <article class="school-card">
-        <div class="school-thumb"><span class="school-thumb-tag">SECTOR 8</span></div>
+        <div class="school-thumb">
+          <span class="school-thumb-tag">SECTOR 8</span>
+          <span class="school-thumb-pill">V1 · 40S · 1080P</span>
+        </div>
         <div class="school-body">
           <h3 class="school-name">Sector 8</h3>
           <div class="school-meta">Video archive v1 (40s · 1920×1080)<br>Date &amp; student tally: Per report PDF</div>
           <button type="button" class="school-play-btn" onclick="openVideoModal('1_h51VyI3semcj_EyGTfVEmSNQGvnFD-u', 'Sector 8 — Outreach Video v1 (40s)')">▶ Play 40s Video</button>
         </div>
       </article>
+    </div>
+
+    <!-- All Available Raw Outreach Photos (Lightbox Archive) -->
+    <div class="outreach-photos-hdr">
+      <div>
+        <div class="m" style="color:var(--lime);font-weight:700;">ON-GROUND OUTREACH PHOTO ARCHIVE · 16 VERIFIED FRAMES</div>
+        <div style="font-size:13px;color:#d6d0e8;margin-top:2px;">Raw school auditorium photos, curriculum slides, live robot demos, and student reflections — click any frame to zoom.</div>
+      </div>
+      <a href="#sessions" class="btn btn-lime" style="padding:9px 14px;font-size:10.5px;">Join Free Bootcamp (20–25 Dec) ➔</a>
+    </div>
+    <div class="mobile-swipe-hint"><span>OUTREACH GALLERY</span><span>SWIPE CARDS ➔</span></div>
+    <div class="outreach-photos-grid" aria-label="Complete ARGUS School Outreach Photo Archive">
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_stage_robot.webp', 'CM SHRI Sec 17 — Live Competition Robot #298 On Stage')">
+        <div class="outreach-photo-media"><img src="assets/outreach/s17_stage_robot.webp" alt="Three ARGUS presenters on school stage demonstrating competition robot #298 to students" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">01 · Robot #298 Live Stage Demo</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/p18_live_robot.webp', 'CM SHRI Sec 18 — Live Robot #012 Pickup Demonstration')">
+        <div class="outreach-photo-media"><img src="assets/outreach/p18_live_robot.webp" alt="ARGUS competition robot #012 picking up a game object live during CM SHRI Sec 18 outreach" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">02 · Sec 18 Live Robot Floor Demo</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_auditorium_wide.webp', 'CM SHRI Sec 17 — Packed School Auditorium')">
+        <div class="outreach-photo-media"><img src="assets/outreach/s17_auditorium_wide.webp" alt="Wide view of students filling the school auditorium during ARGUS robotics outreach" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">03 · Full School Auditorium</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_presenters_stage.webp', 'Outreach Keynote — We Don’t Just Build Robots, We Build Solutions')">
+        <div class="outreach-photo-media"><img src="assets/outreach/s17_presenters_stage.webp" alt="Two ARGUS speakers presenting engineering problem solving slides on the auditorium screen" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">04 · We Build Solutions Keynote</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_modules_slide.webp', 'Outreach Curriculum — Basics, Electronics, Programming & CAD')">
+        <div class="outreach-photo-media"><img src="assets/outreach/s17_modules_slide.webp" alt="ARGUS presenter explaining the four outreach modules: Basics, Electronics, Programming, and CAD" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">05 · Four Robotics Modules</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_numbers_auditorium.webp', 'Interactive Session — By The Numbers Presentation')">
+        <div class="outreach-photo-media"><img src="assets/outreach/s17_numbers_auditorium.webp" alt="Students watching ARGUS presenter discuss competitive robotics metrics in the auditorium" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">06 · By The Numbers Briefing</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_team_slide.webp', 'Engineering Walkthrough — Competition Strategy & Team Structure')">
+        <div class="outreach-photo-media"><img src="assets/outreach/s17_team_slide.webp" alt="ARGUS speaker presenting match alliance strategy and team roles on projector screen" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">07 · Competition Strategy Slide</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_achievements_slide.webp', 'Achievements Showcase — 1st Regional Championship & 106 Score')">
+        <div class="outreach-photo-media"><img src="assets/outreach/s17_achievements_slide.webp" alt="ARGUS speakers on stage pointing to Our Achievements slide showing 1st place and 106 high score" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">08 · Achievements &amp; Awards Deck</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_students_seated.webp', 'Engaged Students — Interactive Session Audience')">
+        <div class="outreach-photo-media"><img src="assets/outreach/s17_students_seated.webp" alt="Rows of uniformed school students listening intently during the robotics outreach session" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">09 · Student Cohort Attending</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_teacher_auditorium.webp', 'School Faculty Coordination & Q&A Dialogue')">
+        <div class="outreach-photo-media"><img src="assets/outreach/s17_teacher_auditorium.webp" alt="Host school teacher addressing students with microphone during ARGUS outreach Q&A" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">10 · Faculty &amp; Student Q&amp;A</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_team_teachers.webp', 'ARGUS Mentors & Host School Faculty Group Photo')">
+        <div class="outreach-photo-media"><img src="assets/outreach/s17_team_teachers.webp" alt="ARGUS outreach team photographed with host school teachers and students after the workshop" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">11 · Team &amp; Host Faculty</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/p17_podium.webp', 'CM SHRI Sec 17 — Podium Introduction')">
+        <div class="outreach-photo-media"><img src="assets/outreach/p17_podium.webp" alt="ARGUS presenter speaking from the school auditorium podium during Sector 17 session" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">12 · Sec 17 Podium Intro</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/p17_student_quote.webp', 'CM SHRI Sec 17 Student Reflection — Interactive & Engaging')">
+        <div class="outreach-photo-media"><img src="assets/outreach/p17_student_quote.webp" alt="CM SHRI Sector 17 students interviewed after the session praising its interactive format" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">13 · Sec 17 Student Voice</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/p18_student_quote.webp', 'CM SHRI Sec 18 Student Reflection — Inspiring Robotics Program')">
+        <div class="outreach-photo-media"><img src="assets/outreach/p18_student_quote.webp" alt="CM SHRI Sector 18 students sharing that the robotics program was very inspiring" loading="lazy" decoding="async"></div>
+        <div class="outreach-photo-cap">14 · Sec 18 Student Voice</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/cover_outreach_robot.webp', 'Official NRL Outreach Visual — Competition Hardware Poster')">
+        <div class="outreach-photo-media"><img src="assets/outreach/cover_outreach_robot.webp" alt="ARGUS NRL School Outreach visual featuring acrylic chassis robot closeup" loading="lazy" decoding="async" style="object-position:center 68%;"></div>
+        <div class="outreach-photo-cap">15 · NRL Outreach Hardware Frame</div>
+      </button>
+      <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/cover_outreach_presenter.webp', 'Official NRL Outreach Visual — Student Speaker Frame')">
+        <div class="outreach-photo-media"><img src="assets/outreach/cover_outreach_presenter.webp" alt="ARGUS NRL Outreach visual highlighting student mentor speaking with mic at CM SHRI Sec 17" loading="lazy" decoding="async" style="object-position:center 65%;"></div>
+        <div class="outreach-photo-cap">16 · NRL Outreach Speaker Frame</div>
+      </button>
     </div>
 
     <!-- Competition & Brand Films (Play-on-Click) -->
@@ -3118,6 +3602,52 @@
     }, { threshold: 0, rootMargin: '120px 0px 120px 0px' });
     revealEls.forEach(el => revObs.observe(el));
   } else revealEls.forEach(el => el.classList.add('in-view'));
+
+  // 3B. Smooth Stat Count-Up & Outreach Checkpoint Beam Activation
+  (function initCountersAndCheckpoints() {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cpTrack = document.getElementById('outreachCheckpoints');
+    if (cpTrack) {
+      if (reduced || !('IntersectionObserver' in window)) {
+        cpTrack.classList.add('is-active');
+      } else {
+        const cpObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { cpTrack.classList.add('is-active'); cpObs.unobserve(cpTrack); }
+          });
+        }, { threshold: 0.15 });
+        cpObs.observe(cpTrack);
+      }
+    }
+
+    const counters = document.querySelectorAll('[data-count-to]');
+    if (!counters.length || reduced || !('IntersectionObserver' in window)) return;
+    function animateCounter(el) {
+      const target = Number(el.dataset.countTo || 0);
+      const suffix = el.dataset.countSuffix || '';
+      const pad = Number(el.dataset.countPad || 0);
+      if (!target) return;
+      const start = performance.now();
+      const duration = 900;
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 4);
+        const val = Math.round(target * eased);
+        el.textContent = (pad ? String(val).padStart(pad, '0') : String(val)) + suffix;
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    const cObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          cObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    counters.forEach(el => cObs.observe(el));
+  })();
 
   // 4. Analytics Safe Wrapper, Gallery & Lightbox
   window.trackArgusEvent = function(eventName, params) {
