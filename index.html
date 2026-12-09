@@ -483,223 +483,6 @@
     }
 
     /* ========================================================
-       00A // CLICK-TO-ENTER ARGUS CINEMATIC GATE
-       ======================================================== */
-    body.is-gated { overflow: hidden; }
-    .enter-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 800;
-      background: #06050b;
-      color: var(--white);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(18px, 3vw, 34px) clamp(18px, 4.5vw, 56px);
-      overflow: hidden;
-      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s ease, visibility 0.62s;
-    }
-    .enter-gate.is-entered {
-      transform: translateY(-100%);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .enter-bg-photo {
-      position: absolute;
-      inset: -4%;
-      background: url('assets/images/regional-win/win_photo_05.jpeg') center/cover no-repeat;
-      opacity: 0.20;
-      filter: saturate(1.15) contrast(1.08);
-      transform: scale(1.03);
-      pointer-events: none;
-    }
-    .enter-bg-mesh {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(ellipse 68% 60% at 72% 48%, rgba(125, 57, 235, 0.32), transparent 65%),
-        radial-gradient(ellipse 52% 48% at 18% 82%, rgba(198, 255, 51, 0.14), transparent 60%),
-        radial-gradient(rgba(181, 146, 247, 0.16) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 24px 24px;
-      pointer-events: none;
-    }
-    .enter-hud-bar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      padding-bottom: 14px;
-    }
-    .enter-hud-left {
-      font-family: var(--font-mono);
-      font-size: clamp(10px, 1vw, 11.5px);
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: rgba(255, 255, 255, 0.78);
-      text-transform: uppercase;
-    }
-    .enter-hud-brands {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .enter-hud-brands img { height: 28px; width: auto; display: block; }
-    .enter-hud-word {
-      font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      line-height: 1;
-      color: var(--white);
-    }
-    .enter-main {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: clamp(20px, 4vw, 56px);
-      align-items: center;
-      max-width: 1380px;
-      width: 100%;
-      margin: auto;
-    }
-    .enter-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--lime);
-      color: var(--black);
-      padding: 5px 12px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .enter-headline {
-      font-family: var(--font-display);
-      font-weight: 900;
-      font-size: clamp(48px, 7.6vw, 108px);
-      line-height: 0.86;
-      text-transform: uppercase;
-      letter-spacing: 0.01em;
-      color: var(--white);
-      margin-bottom: 18px;
-    }
-    .enter-headline .lime {
-      color: var(--lime);
-      text-shadow: 4px 4px 0px rgba(125, 57, 235, 0.85);
-    }
-    .enter-specs {
-      font-family: var(--font-mono);
-      font-size: clamp(10.5px, 1.05vw, 12.5px);
-      line-height: 1.55;
-      letter-spacing: 0.07em;
-      color: #d9d2f2;
-      text-transform: uppercase;
-      margin-bottom: 26px;
-      border-left: 3px solid var(--violet-light);
-      padding-left: 14px;
-    }
-    .enter-cta-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-    }
-    .enter-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 16px 34px;
-      background: var(--lime);
-      color: var(--black);
-      border: 2px solid var(--lime);
-      box-shadow: 6px 6px 0px var(--violet);
-      font-family: var(--font-mono);
-      font-size: clamp(13px, 1.25vw, 15px);
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
-    }
-    .enter-btn:hover, .enter-btn:focus-visible {
-      transform: translate(-3px, -3px);
-      box-shadow: 9px 9px 0px var(--violet);
-      background: var(--white);
-      border-color: var(--white);
-      outline: none;
-    }
-    .enter-btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 3px 3px 0px var(--violet);
-    }
-    .enter-hint-kbd {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: rgba(255, 255, 255, 0.62);
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-    .enter-poster-frame {
-      position: relative;
-      justify-self: end;
-      width: min(100%, 430px);
-      border: 1.5px solid rgba(198, 255, 51, 0.55);
-      background: #0a0812;
-      padding: 8px;
-      box-shadow: 10px 10px 0px rgba(125, 57, 235, 0.45);
-    }
-    .enter-poster-frame img {
-      width: 100%;
-      max-height: clamp(240px, 56vh, 455px);
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-    .enter-poster-tag {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 8px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--lime);
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-    .enter-foot {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      padding-top: 12px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: rgba(255, 255, 255, 0.6);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-    @media (max-width: 900px) {
-      .enter-main { grid-template-columns: 1fr; }
-      .enter-poster-frame { display: none; }
-      .enter-btn { width: 100%; }
-      .enter-foot { flex-wrap: wrap; font-size: 9px; }
-    }
-
-    /* ========================================================
        00 // HERO (21st.dev GridPulse Interactive Spectrum Grid + ARGUS HUD)
        ======================================================== */
     .hero {
@@ -872,29 +655,6 @@
     }
 
     .countdown-location span.dot { width: 6px; height: 6px; background: var(--lime); flex-shrink: 0; }
-
-    .hero-side-card {
-      border: 2px solid var(--lime);
-      background: var(--white);
-      color: var(--black);
-      box-shadow: 6px 6px 0px var(--violet);
-      overflow: hidden;
-      margin-top: 16px;
-    }
-
-    .hero-img-box { width: 100%; aspect-ratio: 16/10; overflow: hidden; background: var(--gray-900); }
-    .hero-img-box img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
-
-    .hero-card-foot {
-      padding: 10px 14px;
-      background: var(--white);
-      border-top: 2px solid var(--black);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
 
     /* ========================================================
        STATS STRIP & MARQUEE
@@ -1931,8 +1691,11 @@
     .form-group select { height: 44px; }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--violet); box-shadow: 3px 3px 0px var(--violet); }
 
-    .form-status-msg { margin-top: 12px; font-family: var(--font-mono); font-size: 12px; padding: 12px; display: none; line-height: 1.45; }
+    .form-status-msg { margin-top: 12px; font-family: var(--font-mono); font-size: 12px; padding: 14px; display: none; line-height: 1.5; }
     .form-status-msg.success { display: block; background: var(--lime); color: var(--black); border: 2px solid var(--black); font-weight: 700; }
+    .form-status-msg.error { display: block; background: #fee2e2; color: #7f1d1d; border: 2px solid #991b1b; font-weight: 700; }
+    .wa-join-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; width: 100%; padding: 12px 16px; background: #000000; color: var(--lime); border: 2px solid #000000; font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; text-decoration: none; letter-spacing: 0.06em; }
+    .wa-join-btn:hover { background: var(--violet); color: var(--white); border-color: var(--violet); }
 
     footer.site-foot {
       background: var(--black);
@@ -2098,8 +1861,6 @@
       .countdown-card { padding: 14px; box-shadow: 4px 4px 0px var(--lime); }
       .cd-box { padding: 8px 3px; }
       .cd-val { font-size: 28px; }
-      .hero-side-card { box-shadow: 4px 4px 0px var(--violet); margin-top: 12px; }
-      .hero-img-box { aspect-ratio: 16/9; }
 
       /* Lighter crisp shadows on narrow phones */
       .scoreboard-wrap, .bootcamp-form-box, .contact-form-box, .robot-stage-shell, .news-card, .comm-card, .minister-banner, .outreach-progress-card {
@@ -2179,64 +1940,7 @@
     }
   </style>
 </head>
-<body class="is-gated">
-
-<!-- 00A // CLICK-TO-ENTER ARGUS CINEMATIC GATE -->
-<div class="enter-gate" id="enterGate" role="dialog" aria-modal="true" aria-label="Welcome to ARGUS NRL 2026">
-  <div class="enter-bg-photo" aria-hidden="true"></div>
-  <div class="enter-bg-mesh" aria-hidden="true"></div>
-
-  <div class="enter-hud-bar">
-    <div class="enter-hud-left">NATIONAL ROBOTICS LEAGUE · 2026 // HYPERDRIVE</div>
-    <div class="enter-hud-brands">
-      <img src="assets/images/nrl-logo.svg" alt="NRL Logo">
-      <img src="assets/images/argus_favicon.png" alt="ARGUS Emblem">
-      <span class="enter-hud-word">ARGUS</span>
-    </div>
-  </div>
-
-  <div class="enter-main">
-    <div>
-      <span class="enter-chip">★ TEAM 012 // ROBOT #298 · DELHI REGIONAL CHAMPIONS</span>
-      <h2 class="enter-headline">
-        BUILT TO <span class="lime">THINK.</span><br>
-        ENGINEERED<br>
-        TO COMPETE.
-      </h2>
-      <p class="enter-specs">
-        106 PTS FINALS RECORD · 2–0 CLEAN SWEEP · 490+ STUDENTS REACHED · MUMBAI NATIONALS DEC 2026
-      </p>
-      <div class="enter-cta-wrap">
-        <button type="button" class="enter-btn" id="enterSiteBtn">
-          <span>CLICK TO ENTER</span>
-          <span>➔</span>
-        </button>
-        <span class="enter-hint-kbd">PRESS ENTER TO LAUNCH ARGUS HQ</span>
-      </div>
-    </div>
-
-    <div class="enter-poster-frame">
-      <img src="assets/images/ARGUS_HYPERDRIVE_Instagram_Post.png" alt="ARGUS Team 012 Hyperdrive Robot Poster">
-      <div class="enter-poster-tag">
-        <span>DESIGN · BUILD · ITERATE</span>
-        <span>TEAM 012 // HYPERDRIVE</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="enter-foot">
-    <span>DBRA CM SHRI SECTOR 11 &amp; SECTOR 23 · DELHI</span>
-    <span>BUILT TO THINK. ENGINEERED TO COMPETE.</span>
-  </div>
-</div>
-<script>
-  // Auto-skip intro curtain when opening a direct deep link hash (e.g. #sessions, #outreach)
-  if (window.location.hash && window.location.hash.length > 1) {
-    document.body.classList.remove('is-gated');
-    var g = document.getElementById('enterGate');
-    if (g) g.classList.add('is-entered');
-  }
-</script>
+<body>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -2345,16 +2049,6 @@
           <div class="countdown-location">
             <span class="dot"></span>
             <span>Target: 12 December 2026 — VJTI, Mumbai</span>
-          </div>
-        </div>
-
-        <div class="hero-side-card">
-          <div class="hero-img-box">
-            <img src="assets/images/regional-win/win_photo_02.jpeg" alt="Team ARGUS qualified for NRL National Championship Mumbai holding Winner Regionals banner">
-          </div>
-          <div class="hero-card-foot">
-            <span class="m" style="font-weight: 700;">TEAM 012 // MUMBAI QUALIFIED</span>
-            <span class="m" style="color: var(--violet-dark); font-weight: 700;">THYAGARAJ WIN</span>
           </div>
         </div>
       </div>
@@ -2964,8 +2658,28 @@
               <input type="email" id="bcEmail" required placeholder="student@domain.com">
             </div>
             <div class="form-group">
-              <label for="bcSchool">School / Class *</label>
-              <input type="text" id="bcSchool" required placeholder="e.g. DBRA CM SHRI / Class 10">
+              <label for="bcSchool">School / Institution *</label>
+              <input type="text" id="bcSchool" required placeholder="e.g. DBRA CM SHRI Sector 17">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="bcGrade">Class / Grade *</label>
+              <select id="bcGrade" required>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10" selected>Class 10</option>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 12">Class 12</option>
+                <option value="College / Other">College / Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bcCity">City / Region *</label>
+              <input type="text" id="bcCity" required placeholder="e.g. Delhi">
             </div>
           </div>
 
@@ -2994,7 +2708,7 @@
             <textarea id="bcGoal" rows="2" placeholder="Tell us your goals for the bootcamp..."></textarea>
           </div>
 
-          <button type="submit" class="btn btn-lime" style="width:100%;">
+          <button type="submit" id="bcSubmitBtn" class="btn btn-lime" style="width:100%;">
             Register for Free Bootcamp (20–25 Dec) ➔
           </button>
 
@@ -3437,32 +3151,6 @@
     }, { threshold: 0, rootMargin: '120px 0px 120px 0px' });
     revealEls.forEach(el => revObs.observe(el));
   } else revealEls.forEach(el => el.classList.add('in-view'));
-
-  // 0A. Click-To-Enter Gate Controller
-  (function initEnterGate() {
-    const gate = document.getElementById('enterGate');
-    const btn = document.getElementById('enterSiteBtn');
-    if (!gate || !btn) {
-      document.body.classList.remove('is-gated');
-      return;
-    }
-    let dismissed = gate.classList.contains('is-entered');
-    function unlockSite(method) {
-      if (dismissed) return;
-      dismissed = true;
-      gate.classList.add('is-entered');
-      document.body.classList.remove('is-gated');
-      window.trackArgusEvent?.('site_enter', { method: method || 'click' });
-      window.setTimeout(() => { gate.setAttribute('aria-hidden', 'true'); }, 650);
-    }
-    btn.addEventListener('click', () => unlockSite('button_click'));
-    document.addEventListener('keydown', (e) => {
-      if (!dismissed && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        unlockSite('keyboard_' + e.key);
-      }
-    });
-  })();
 
   // 4. Analytics Safe Wrapper, Gallery & Lightbox
   window.trackArgusEvent = function(eventName, params) {
@@ -4003,31 +3691,149 @@
   document.getElementById('closeDrawerBtn').addEventListener('click', () => setDrawer(false));
   document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', () => setDrawer(false)));
 
-  // 6. Toast & Forms
+  // 6. Toast & Forms (Firebase Firestore + EmailJS Confirmation + WhatsApp Group)
+  window.ARGUS_BOOTCAMP_CFG = {"firebase": {"apiKey": "", "authDomain": "", "projectId": "", "storageBucket": "", "messagingSenderId": "", "appId": ""}, "emailjs": {"publicKey": "", "serviceId": "", "templateId": ""}, "whatsappUrl": ""};
+
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[ch]);
+  }
+
+  let _fbDbPromise = null;
+  async function getFirestoreDb() {
+    const fb = window.ARGUS_BOOTCAMP_CFG?.firebase;
+    if (!fb || !fb.apiKey || !fb.projectId) return null;
+    if (!_fbDbPromise) {
+      _fbDbPromise = (async () => {
+        const [{ initializeApp, getApps }, { getFirestore, collection, addDoc, serverTimestamp }] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
+        ]);
+        const app = getApps().length ? getApps()[0] : initializeApp(fb);
+        return { db: getFirestore(app), collection, addDoc, serverTimestamp };
+      })();
+    }
+    return _fbDbPromise;
+  }
+
+  async function sendBootcampEmail(payload) {
+    const ej = window.ARGUS_BOOTCAMP_CFG?.emailjs;
+    if (!ej || !ej.publicKey || !ej.serviceId || !ej.templateId) return false;
+    const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        service_id: ej.serviceId,
+        template_id: ej.templateId,
+        user_id: ej.publicKey,
+        template_params: {
+          to_name: payload.name,
+          to_email: payload.email,
+          reply_to: payload.email,
+          reg_id: payload.regId,
+          phone: payload.phone,
+          school: payload.school,
+          grade: payload.grade,
+          city: payload.city,
+          level: payload.level,
+          interest: payload.interest,
+          goal: payload.goal || 'Not specified',
+          bootcamp_dates: '20–25 December 2026',
+          bootcamp_time: '8:00–9:00 PM IST (up to 2 hours)',
+          whatsapp_link: window.ARGUS_BOOTCAMP_CFG?.whatsappUrl || 'Shared separately by Team ARGUS'
+        }
+      })
+    });
+    return res.ok;
+  }
+
   function showToast(msg) {
     const t = document.getElementById('toastPopup');
     t.textContent = msg;
     t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 4500);
   }
-  function handleBootcampSubmit(e) {
+
+  async function handleBootcampSubmit(e) {
     e.preventDefault();
+    const msgEl = document.getElementById('bootcampStatusMsg');
+    const submitBtn = document.getElementById('bcSubmitBtn');
     const name = document.getElementById('bcName').value.trim();
     const phone = document.getElementById('bcPhone').value.trim();
     const email = document.getElementById('bcEmail').value.trim();
     const school = document.getElementById('bcSchool').value.trim();
+    const grade = document.getElementById('bcGrade').value;
+    const city = document.getElementById('bcCity').value.trim();
     const level = document.getElementById('bcLevel').value;
     const interest = document.getElementById('bcInterest').value;
+    const goal = document.getElementById('bcGoal').value.trim();
+
+    if (phone.replace(/\D/g, '').length < 10) {
+      msgEl.className = 'form-status-msg error';
+      msgEl.textContent = 'Please enter a valid 10-digit WhatsApp / phone number.';
+      return;
+    }
+
+    const regId = 'ARG-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const record = {
+      regId, name, phone, email, school, grade, city, level, interest, goal,
+      bootcamp: '20-25 Dec 2026 (Free Virtual)',
+      submittedAt: new Date().toISOString()
+    };
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving Registration...';
+    }
+
+    let savedFirebase = false;
+    let emailSent = false;
+    try {
+      const fb = await getFirestoreDb();
+      if (fb) {
+        await fb.addDoc(fb.collection(fb.db, 'bootcamp_registrations'), {
+          ...record,
+          createdAt: fb.serverTimestamp()
+        });
+        savedFirebase = true;
+      }
+    } catch (err) {
+      console.warn('Firebase save skipped/failed:', err);
+    }
+
+    try {
+      emailSent = await sendBootcampEmail(record);
+    } catch (err) {
+      console.warn('Email confirmation skipped/failed:', err);
+    }
+
     try {
       const prev = JSON.parse(localStorage.getItem('argus_bootcamp_regs') || '[]');
-      prev.push({ name, phone, email, school, level, interest, date: new Date().toISOString() });
+      prev.push({ ...record, savedFirebase, emailSent });
       localStorage.setItem('argus_bootcamp_regs', JSON.stringify(prev));
     } catch (_) {}
-    const msgEl = document.getElementById('bootcampStatusMsg');
-    msgEl.innerHTML = `✅ Seat Confirmed for <b>${name}</b> (${school})!<br>Free Virtual Bootcamp: 20–25 Dec 2026, 8:00–9:00 PM IST (up to 2 hrs). Details will be sent to <b>${email}</b> &amp; <b>${phone}</b>.`;
-    msgEl.classList.add('success');
-    showToast(`Registered ${name} for the FREE 20–25 Dec Bootcamp!`);
-    window.trackArgusEvent?.('bootcamp_register', { level, interest, school });
+
+    const waUrl = (window.ARGUS_BOOTCAMP_CFG?.whatsappUrl || '').trim();
+    const emailLine = emailSent
+      ? `Confirmation email sent to <b>${escHtml(email)}</b>.`
+      : `Confirmation details recorded for <b>${escHtml(email)}</b>.`;
+    const dbNote = savedFirebase ? ' • Saved to cloud database' : '';
+    const waBlock = waUrl
+      ? `<a href="${escHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="wa-join-btn">Join Official Bootcamp WhatsApp Group ➔</a>`
+      : `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,0.22);font-size:11px;">WhatsApp Community invite link will also be shared to <b>${escHtml(phone)}</b> &amp; <b>${escHtml(email)}</b>.</div>`;
+
+    msgEl.className = 'form-status-msg success';
+    msgEl.innerHTML = `✅ Seat Confirmed for <b>${escHtml(name)}</b> (${escHtml(school)} • ${escHtml(grade)})!<br>` +
+      `Registration ID: <b>${escHtml(regId)}</b>${dbNote}<br>` +
+      `Free Bootcamp: 20–25 Dec 2026, 8:00–9:00 PM IST.<br>${emailLine}${waBlock}`;
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Register for Free Bootcamp (20–25 Dec) ➔';
+    }
+    showToast(`Seat confirmed (${regId}) for ${name}!`);
+    window.trackArgusEvent?.('bootcamp_register', { reg_id: regId, grade, level, interest, school, saved_firebase: savedFirebase, email_sent: emailSent });
     e.target.reset();
   }
   function handleFormSubmit(e) {
