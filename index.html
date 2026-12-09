@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ARGUS × NRL 2026 — Engineering ideas into intelligent machines</title>
-  <meta name="description" content="ARGUS — NRL 2026 Regional Champions leading multi-school robotics outreach (490+ students reached across Delhi schools) and a free 5-day online robotics bootcamp from 20–25 December 2026.">
+  <meta name="description" content="ARGUS — NRL 2026 Regional Champions mentoring 1540+ students across Delhi school robotics outreach and hosting a free 5-day online robotics bootcamp from 20–25 December 2026.">
   <meta name="theme-color" content="#000000">
 
   <!-- Open Graph / Meta -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="ARGUS × NRL 2026 — Built to think. Engineered to compete.">
-  <meta property="og:description" content="490+ students reached physically across Delhi schools & Free 5-Day Online Robotics Bootcamp (20–25 Dec 2026, 8–9 PM IST).">
+  <meta property="og:description" content="1540+ students mentored across Delhi outreach & Free 5-Day Online Robotics Bootcamp (20–25 Dec 2026, 8–9 PM IST).">
   <meta property="og:image" content="assets/outreach/s17_stage_robot.webp">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -25,7 +25,7 @@
         "sport": "Robotics",
         "url": "https://argusnrl.vercel.app/",
         "sameAs": ["https://www.instagram.com/argusnrl/"],
-        "description": "Student robotics team competing in National Robotics League (NRL) 2026 HYPERDRIVE and running physical robotics outreach across Delhi schools."
+        "description": "Student robotics team competing in National Robotics League (NRL) 2026 HYPERDRIVE and mentoring 1540+ students through school robotics outreach."
       },
       {
         "@type": "Event",
@@ -164,15 +164,13 @@
       padding: var(--pad-y) var(--pad-x);
       border-top: 2px solid var(--black);
       position: relative;
-      background-color: var(--white);
-      background-image: radial-gradient(rgba(125, 57, 235, 0.085) 1px, transparent 1px);
-      background-size: 24px 24px;
+      background: var(--white);
       color: var(--black);
     }
 
     .sec-dark {
       background-color: #07060b;
-      background-image: radial-gradient(circle at 82% 14%, rgba(125, 57, 235, 0.18), transparent 52%), radial-gradient(circle at 12% 88%, rgba(198, 255, 51, 0.09), transparent 46%);
+      background-image: radial-gradient(circle at 82% 14%, rgba(125, 57, 235, 0.16), transparent 52%), radial-gradient(circle at 12% 88%, rgba(198, 255, 51, 0.08), transparent 46%);
       background-size: 100% 100%;
       color: var(--white);
       border-color: var(--black);
@@ -657,44 +655,28 @@
     .countdown-location span.dot { width: 6px; height: 6px; background: var(--lime); flex-shrink: 0; }
 
     /* ========================================================
-       STATS STRIP & MARQUEE
+       STATS STRIP (CLEAN 4-COLUMN SUMMARY)
        ======================================================== */
     .stats-strip {
       background: var(--black);
       color: var(--white);
-      border-top: 2px solid var(--black);
+      border-top: 1px solid #222;
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .stat-cell {
-      padding: clamp(18px, 2.2vw, 28px) clamp(12px, 1.8vw, 20px);
-      border-right: 1px solid #2b2b2b;
+      padding: clamp(16px, 2vw, 24px) clamp(14px, 2vw, 24px);
+      border-right: 1px solid #24242c;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 124px;
+      min-height: 104px;
     }
 
     .stat-cell:last-child { border-right: none; }
-    .stat-num { font-family: var(--font-display); font-size: clamp(38px, 4.4vw, 64px); font-weight: 900; line-height: 0.85; color: var(--lime); }
-    .stat-label { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; color: #ccc; margin-top: 8px; line-height: 1.35; }
-
-    .marquee-wrap {
-      background: var(--black);
-      color: var(--lime);
-      overflow: hidden;
-      white-space: nowrap;
-      border-top: 2px solid var(--black);
-      border-bottom: 2px solid var(--black);
-      padding: 12px 0;
-      display: flex;
-    }
-
-    .marquee-track { display: flex; animation: marquee-anim 28s linear infinite; }
-    .marquee-item { font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 34px); font-weight: 900; text-transform: uppercase; display: flex; align-items: center; padding-right: 28px; }
-    .marquee-item span.sep { color: var(--violet-light); margin: 0 18px; font-size: 18px; }
-    @keyframes marquee-anim { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .stat-num { font-family: var(--font-display); font-size: clamp(36px, 4vw, 56px); font-weight: 900; line-height: 0.85; color: var(--lime); }
+    .stat-label { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; color: #c7c4d4; margin-top: 8px; line-height: 1.35; }
 
     /* ========================================================
        01 // WHO WE ARE
@@ -747,70 +729,38 @@
     .identity-logo-wrap img { max-height: 100px; object-fit: contain; }
 
     /* ========================================================
-       02 // THE TEAM (Dhruv = Captain, Alok = Member)
+       02 // THE TEAM (COMPACT DARK ROSTER STRIP)
        ======================================================== */
     .team-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 16px;
+      gap: 12px;
     }
 
     .team-card {
-      border: 2px solid var(--white);
-      background: var(--white);
-      color: var(--black);
+      border: 1.5px solid #27203b;
+      background: #100c1b;
+      color: var(--white);
+      padding: 16px 14px;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
       min-width: 0;
     }
 
-    .team-card:hover { transform: translateY(-4px); box-shadow: 5px 5px 0px var(--lime); border-color: var(--lime); }
-
-    .team-banner-art {
-      height: 88px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-bottom: 2px solid var(--black);
-      background: linear-gradient(135deg, #0c0c0c 0%, var(--violet) 100%);
+    .team-card.is-captain {
+      border-color: var(--lime);
+      background: linear-gradient(155deg, #1b1133 0%, #0d0917 100%);
     }
 
-    .team-banner-art.captain { background: linear-gradient(135deg, var(--violet-dark) 0%, #1c0547 100%); }
-
-    .team-num { font-family: var(--font-display); font-size: clamp(38px, 4vw, 52px); font-weight: 900; line-height: 0.8; color: var(--lime); }
-
-    .team-tag-pill {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 3px 7px;
-      text-transform: uppercase;
-      background: var(--black);
-      color: var(--white);
-      border: 1px solid var(--white);
-    }
-
-    .team-tag-pill.lime { background: var(--lime); color: var(--black); border-color: var(--black); }
-
-    .team-details { padding: 14px 12px 16px; display: flex; flex-direction: column; gap: 5px; flex: 1; background: var(--white); color: var(--black); }
-    .team-name { font-family: var(--font-display); font-size: clamp(21px, 2vw, 25px); font-weight: 900; line-height: 1; text-transform: uppercase; color: var(--black); }
-    .team-role { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--violet-dark); letter-spacing: 0.06em; text-transform: uppercase; }
-    .team-badge-sub { font-family: var(--font-mono); font-size: 9.5px; color: #555; margin-top: auto; }
-
-    .team-lab-feature {
-      margin-top: 28px;
-      border: 2px solid var(--white);
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      background: #0d0d0d;
-      color: var(--white);
-    }
-
-    .team-lab-photo { aspect-ratio: 16/10; overflow: hidden; }
-    .team-lab-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
-    .team-lab-copy { padding: clamp(18px, 3vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .team-card:hover { transform: translateY(-2px); border-color: var(--lime); background: #161026; }
+    .team-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .team-num { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--lime); letter-spacing: 0.08em; }
+    .team-tag-pill { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; padding: 2px 7px; text-transform: uppercase; background: var(--lime); color: var(--black); }
+    .team-name { font-family: var(--font-display); font-size: clamp(22px, 2vw, 27px); font-weight: 900; line-height: 0.95; text-transform: uppercase; color: var(--white); }
+    .team-role { font-family: var(--font-mono); font-size: 10px; font-weight: 500; color: #a89fc4; letter-spacing: 0.06em; text-transform: uppercase; }
 
     /* ========================================================
        03 // SIMPLIFIED 3D ROBOT TOUR WITH DIE-CUT STICKER + LIVE 3D CALLOUT
@@ -1057,47 +1007,15 @@
       font-weight: 700;
     }
 
-    .camaraderie-note { border-left: 4px solid var(--violet); padding: 14px 18px; background: var(--gray-100); color: var(--black); margin-bottom: 28px; font-size: 14.5px; line-height: 1.5; }
+    .camaraderie-note { border-left: 4px solid var(--violet); padding: 14px 18px; background: var(--gray-100); color: var(--black); margin-bottom: 22px; font-size: 14.5px; line-height: 1.5; }
 
-    .win-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .win-photo-card { border: 2px solid var(--black); background: var(--white); color: var(--black); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
-    .win-photo-card:hover { transform: translateY(-4px); box-shadow: 5px 5px 0px var(--violet); border-color: var(--violet); }
-    .win-photo-img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: center 22%; display: block; }
-    .win-photo-cap { padding: 10px 12px; background: var(--white); color: var(--black); border-top: 2px solid var(--black); font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
-
-    /* ========================================================
-       05 // IN THE NEWS
-       ======================================================== */
-    .news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
-    .news-card { border: 2px solid var(--black); background: var(--white); color: var(--black); padding: clamp(18px, 2.8vw, 28px); box-shadow: 6px 6px 0px var(--black); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-    .news-source-line { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--black); padding-bottom: 8px; }
-    .news-headline { font-family: var(--font-display); font-size: clamp(24px, 2.5vw, 30px); font-weight: 900; line-height: 1; text-transform: uppercase; color: var(--black); }
-    .news-snippet { font-size: 14px; color: #222; line-height: 1.5; }
-
-    .minister-banner { border: 2px solid var(--black); background: var(--white); color: var(--black); padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 5px 5px 0px var(--black); }
-    .minister-inner { display: flex; align-items: center; gap: 12px; }
-
-    /* ========================================================
-       06 // ENGINEERING JOURNEY
-       ======================================================== */
-    .process-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 2px solid var(--white); margin-bottom: 28px; }
-    .process-step { padding: 16px 10px; border-right: 2px solid var(--white); background: #111; color: var(--white); text-align: center; transition: background 0.2s, color 0.2s; }
-    .process-step:last-child { border-right: none; }
-    .process-step:hover { background: var(--lime); color: var(--black); }
-    .process-step:hover .process-step-num { color: var(--black); }
-    .process-step-num { font-family: var(--font-mono); font-size: 10px; color: var(--lime); font-weight: 700; }
-    .process-step-name { font-family: var(--font-display); font-size: 22px; font-weight: 900; text-transform: uppercase; }
-
-    .timeline-stream { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }
-    .timeline-node { border: 2px solid #333; background: #141414; color: var(--white); padding: 16px; display: flex; flex-direction: column; gap: 6px; }
-    .timeline-date { font-family: var(--font-mono); font-size: 10.5px; color: var(--lime); font-weight: 700; }
-    .timeline-title { font-family: var(--font-display); font-size: 22px; font-weight: 900; color: var(--white); text-transform: uppercase; }
-    .timeline-desc { font-size: 13px; color: #c5c5c5; line-height: 1.4; }
-
-    .eng-deepdive-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .eng-box { border: 2px solid #333; background: #121212; color: var(--white); padding: clamp(18px, 2.5vw, 26px); }
-    .eng-box-title { font-family: var(--font-display); font-size: 26px; font-weight: 900; color: var(--lime); margin-bottom: 10px; text-transform: uppercase; }
-    .eng-box p { font-size: 14px; line-height: 1.5; color: #ccc; margin-bottom: 10px; }
+    /* Compact Press & Recognition Strip inside Champions */
+    .press-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .press-card { border: 1.5px solid var(--black); background: var(--white); color: var(--black); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .press-source { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--violet-dark); letter-spacing: 0.06em; text-transform: uppercase; }
+    .press-title { font-family: var(--font-body); font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--black); }
+    .press-link { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--black); text-decoration: none; border-bottom: 2px solid var(--lime); width: fit-content; }
+    .press-link:hover { color: var(--violet-dark); }
 
     /* ========================================================
        07 // THE FIELD — PLAYABLE VIRTUAL ROBOT ARENA SIMULATOR
@@ -1473,45 +1391,8 @@
       text-overflow: ellipsis;
     }
 
-    .outreach-closing-cta {
-      border: 2px solid var(--lime);
-      background: linear-gradient(125deg, #170d2e 0%, #090611 100%);
-      padding: clamp(16px, 2.5vw, 24px);
-      box-shadow: 5px 5px 0px var(--lime);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .outreach-tiny-foot {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid #2b2144;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: #a99ec8;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
     /* ========================================================
-       09 // COMMUNITY & SUPPORT
-       ======================================================== */
-    .comm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .comm-card { border: 2px solid var(--black); background: var(--white); color: var(--black); padding: clamp(20px, 2.8vw, 30px); box-shadow: 6px 6px 0px var(--black); display: flex; flex-direction: column; justify-content: space-between; }
-    .comm-card.dark { background: var(--black); color: var(--white); }
-    .comm-title { font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 34px); font-weight: 900; line-height: 0.95; margin: 6px 0 12px; text-transform: uppercase; }
-    .comm-desc { font-size: 14.5px; line-height: 1.5; color: #333; margin-bottom: 18px; }
-    .comm-card.dark .comm-desc { color: #ccc; }
-
-    /* ========================================================
-       10 // GALLERY — ARGUS MATCH ARC GALLERY (ARGUS FONT & STYLE)
+       08 // GALLERY — ARGUS MATCH ARC GALLERY (ARGUS FONT & STYLE)
        ======================================================== */
     .sec-arc {
       position: relative;
@@ -1808,13 +1689,10 @@
 
     @media (max-width: 1180px) {
       .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .stats-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .stat-cell { border-bottom: 1px solid #2b2b2b; }
-      .stat-cell:nth-child(3n) { border-right: none; }
-      .process-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .process-step:nth-child(3n) { border-right: none; }
-      .process-step { border-bottom: 2px solid var(--white); }
-      .timeline-stream { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-cell { border-bottom: 1px solid #24242c; }
+      .stat-cell:nth-child(2n) { border-right: none; }
+      .press-strip { grid-template-columns: 1fr; }
       .bootcamp-layout { grid-template-columns: 1fr; }
     }
 
@@ -1822,7 +1700,7 @@
     @media (max-width: 940px) {
       .nav-links, .nav-live-badge { display: none !important; }
       .mobile-menu-btn { display: inline-flex; align-items: center; }
-      .hero-content, .about-grid, .team-lab-feature, .scoreboard-main, .news-grid, .eng-deepdive-grid, .comm-grid, .contact-grid {
+      .hero-content, .about-grid, .scoreboard-main, .contact-grid {
         grid-template-columns: 1fr;
       }
       .outreach-photos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1830,7 +1708,6 @@
       .pillar-card { border-right: none; border-bottom: 2px solid var(--black); }
       .pillar-card:last-child { border-bottom: none; }
       .squad-blue { border-right: none; border-bottom: 2px solid var(--black); }
-      .win-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .arc-stage { height: clamp(460px, 68svh, 580px); }
     }
 
@@ -1863,35 +1740,26 @@
       .cd-val { font-size: 28px; }
 
       /* Lighter crisp shadows on narrow phones */
-      .scoreboard-wrap, .bootcamp-form-box, .contact-form-box, .robot-stage-shell, .news-card, .comm-card, .minister-banner, .outreach-progress-card {
+      .scoreboard-wrap, .bootcamp-form-box, .contact-form-box, .robot-stage-shell {
         box-shadow: 4px 4px 0px var(--black);
       }
-      .outreach-progress-card { box-shadow: 4px 4px 0px var(--lime); }
       .robot-stage-shell { box-shadow: 4px 4px 0px var(--lime); }
       .contact-form-box { box-shadow: 4px 4px 0px var(--lime); }
 
-      /* Cleaner compact Team cards */
+      /* Compact Team cards on mobile */
       .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .team-banner-art { height: 54px; padding: 7px 9px; }
-      .team-num { font-size: 30px; }
-      .team-tag-pill { font-size: 8.5px; padding: 2px 5px; }
-      .team-details { padding: 10px; gap: 3px; }
-      .team-name { font-size: 18px; }
-      .team-badge-sub { display: none; }
+      .team-card { padding: 12px; gap: 6px; }
+      .team-name { font-size: 19px; }
 
-      /* Stats & Process Grids */
+      /* Stats & Bootcamp Grids */
       .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stat-cell { min-height: 92px; padding: 12px; }
-      .stat-cell:nth-child(3n) { border-right: 1px solid #2b2b2b; }
+      .stat-cell { min-height: 88px; padding: 12px; }
       .stat-cell:nth-child(2n) { border-right: none; }
       .sessions-card-grid, .form-row-2 { grid-template-columns: 1fr; }
-      .process-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .process-step:nth-child(3n) { border-right: 2px solid var(--white); }
-      .process-step:nth-child(2n) { border-right: none; }
 
-      /* Mobile Horizontal Snap Carousels (cuts repetitive vertical card walls!) */
+      /* Mobile Horizontal Snap Carousel for Outreach Photos */
       .mobile-swipe-hint { display: flex; }
-      .win-gallery-grid, .timeline-stream, .outreach-photos-grid {
+      .outreach-photos-grid {
         display: grid;
         grid-template-columns: none;
         grid-auto-flow: column;
@@ -1904,12 +1772,8 @@
         padding-bottom: 10px;
         scrollbar-width: none;
       }
-      .win-gallery-grid::-webkit-scrollbar,
-      .timeline-stream::-webkit-scrollbar,
       .outreach-photos-grid::-webkit-scrollbar { display: none; }
-      .win-photo-card, .timeline-node, .outreach-photo-card { scroll-snap-align: start; }
-      .outreach-closing-cta { box-shadow: 4px 4px 0px var(--lime); }
-      .outreach-closing-cta .btn { width: 100%; }
+      .outreach-photo-card { scroll-snap-align: start; }
       .arc-stage { height: clamp(420px, 64svh, 510px); }
       .arc-cursor-dot { display: none; }
 
@@ -1931,10 +1795,9 @@
       .robot-single-spec { padding: 14px; }
       .robot-single-spec .btn { width: 100%; }
 
-      /* Scoreboard & Banners */
+      /* Scoreboard */
       .scoreboard-header { padding: 10px 14px; }
       .scoreboard-strip { padding: 10px 14px; gap: 6px; font-size: 10px; }
-      .minister-banner { flex-direction: column; align-items: flex-start; padding: 14px; }
       .form-group label { white-space: normal; }
       .toast-popup { left: 16px; right: 16px; bottom: 16px; }
     }
@@ -1986,15 +1849,12 @@
       <a href="#about" class="drawer-link">01 // Who We Are</a>
       <a href="#team" class="drawer-link">02 // The Team</a>
       <a href="#robot-tour" class="drawer-link">03 // 3D Robot CAD</a>
-      <a href="#champions" class="drawer-link">04 // Regional Champions</a>
-      <a href="#news" class="drawer-link">05 // In The News</a>
-      <a href="#journey" class="drawer-link">06 // Journey</a>
-      <a href="#field" class="drawer-link">07 // Drive Arena 3D</a>
-      <a href="#outreach" class="drawer-link" style="color:var(--violet-dark);">/// Community Outreach</a>
-      <a href="#sessions" class="drawer-link" style="color:var(--violet);">08 // Free Virtual Bootcamp</a>
-      <a href="#community" class="drawer-link">09 // Community &amp; Support</a>
-      <a href="#gallery" class="drawer-link">10 // Gallery</a>
-      <a href="#contact" class="drawer-link">11 // Contact</a>
+      <a href="#champions" class="drawer-link">04 // Finals &amp; Press</a>
+      <a href="#field" class="drawer-link">05 // Drive Arena 3D</a>
+      <a href="#outreach" class="drawer-link" style="color:var(--violet-dark);">06 // 1540+ Outreach</a>
+      <a href="#sessions" class="drawer-link" style="color:var(--violet);">07 // Free Virtual Bootcamp</a>
+      <a href="#gallery" class="drawer-link">08 // Match Day Archive</a>
+      <a href="#contact" class="drawer-link">09 // Contact</a>
     </div>
   </div>
 
@@ -2055,22 +1915,12 @@
     </div>
   </header>
 
-  <!-- STATS STRIP -->
+  <!-- STATS STRIP (4 CORE METRICS) -->
   <div class="stats-strip" aria-label="Championship Statistics">
-    <div class="stat-cell"><div class="stat-num">106</div><div class="stat-label">Finals score<br><span style="color:var(--lime);font-weight:700;">Event high score</span></div></div>
-    <div class="stat-cell"><div class="stat-num">2-0</div><div class="stat-label">Finals result<br>Clean sweep</div></div>
-    <div class="stat-cell"><div class="stat-num">27</div><div class="stat-label">Qualifier rank<br>Before comeback</div></div>
-    <div class="stat-cell"><div class="stat-num">10</div><div class="stat-label">Team members<br>One unit</div></div>
-    <div class="stat-cell"><div class="stat-num">5</div><div class="stat-label">Claw tuning<br>Iterations</div></div>
-    <div class="stat-cell"><div class="stat-num">105°</div><div class="stat-label">Measured max<br>Claw grip</div></div>
-  </div>
-
-  <!-- FEATURE MARQUEE -->
-  <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marquee-item">TWO-SERVO ARM <span class="sep">✦</span> PRESET ARM LADDER <span class="sep">✦</span> GYRO SNAP TURNS <span class="sep">✦</span> ESP-NOW LINK <span class="sep">✦</span> LIVE TELEMETRY <span class="sep">✦</span> FDM PAYLOAD <span class="sep">✦</span> TANK DRIVE <span class="sep">✦</span> OBSERVE — ENGINEER — ADAPT — EXECUTE <span class="sep">✦</span></div>
-      <div class="marquee-item">TWO-SERVO ARM <span class="sep">✦</span> PRESET ARM LADDER <span class="sep">✦</span> GYRO SNAP TURNS <span class="sep">✦</span> ESP-NOW LINK <span class="sep">✦</span> LIVE TELEMETRY <span class="sep">✦</span> FDM PAYLOAD <span class="sep">✦</span> TANK DRIVE <span class="sep">✦</span> OBSERVE — ENGINEER — ADAPT — EXECUTE <span class="sep">✦</span></div>
-    </div>
+    <div class="stat-cell"><div class="stat-num">106</div><div class="stat-label">Finals high score<br><span style="color:var(--lime);font-weight:700;">Delhi Regional Record</span></div></div>
+    <div class="stat-cell"><div class="stat-num">2-0</div><div class="stat-label">Finals result<br>Clean championship sweep</div></div>
+    <div class="stat-cell"><div class="stat-num">1540+</div><div class="stat-label">Students mentored<br><span style="color:var(--lime);font-weight:700;">School Robotics Outreach</span></div></div>
+    <div class="stat-cell"><div class="stat-num">10</div><div class="stat-label">Team members<br>CM SHRI Sec 11 &amp; 23</div></div>
   </div>
 
   <!-- 01 // WHO WE ARE -->
@@ -2083,7 +1933,7 @@
     <div class="about-grid">
       <div>
         <p class="about-manifesto">
-          "ARGUS brings together people who want to understand how things work, and then build something better. We approach robotics as a complete engineering discipline, combining mechanical systems, electronics, programming, strategy, testing, and collaboration. Our objective is not simply to produce a working machine. It is to understand every decision behind it, learn from every iteration, and continuously improve our approach."
+          "ARGUS approaches robotics as a complete engineering discipline — combining mechanical systems, electronics, programming, strategy, and testing to understand every decision and improve through evidence."
         </p>
 
         <div class="pillars-grid">
@@ -2107,163 +1957,61 @@
           <div class="identity-logo-wrap">
             <img src="assets/images/argus_emblem.jpg" alt="ARGUS Emblem" loading="lazy" decoding="async">
           </div>
-          <div class="m" style="font-weight: 700; margin-bottom: 4px;">ARGUS EMBLEM // SYSTEM IDENTITY</div>
+          <div class="m" style="font-weight: 700; margin-bottom: 4px;">TEAM 012 // ROBOT #298</div>
           <p style="font-size: 13.5px; color: #444;">Observe — Engineer — Adapt — Execute.</p>
-        </div>
-
-        <div class="identity-card dark-box">
-          <span class="m" style="color: var(--lime); font-weight: 700;">TEAM IDENTIFIERS</span>
-          <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-mono); font-size: 11px;">
-            <div>NAME: <span style="color:var(--lime);">ARGUS (Team 012 // #298)</span></div>
-            <div>SCHOOLS: <span>DBRA CM SHRI Sector 11 &amp; DBRA CM SHRI Sector 23</span></div>
-            <div>COMPETITION: <span>National Robotics League (NRL) 2026</span></div>
-            <div>STATUS: <span style="color:var(--lime);">DELHI REGIONAL CHAMPIONS</span></div>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 02 // THE TEAM (Dhruv = Captain, Alok = Team member) -->
+  <!-- 02 // THE TEAM -->
   <section class="sec sec-dark reveal" id="team">
     <div class="sec-hdr">
       <span class="sec-tag">02 // The Team</span>
-      <h2 class="d h2">Ten people.<br><span style="color:var(--lime);">One machine.</span></h2>
-      <p class="m" style="color:#bbb;">DBRA CM SHRI Sector 11 &amp; DBRA CM SHRI Sector 23 // NRL Team 012</p>
+      <h2 class="d h2">Ten minds.<br><span style="color:var(--lime);">One machine.</span></h2>
+      <p class="m" style="color:#bbb;">DBRA CM SHRI Sector 11 &amp; Sector 23 // NRL Team 012</p>
     </div>
 
     <div class="team-grid">
+      <div class="team-card is-captain">
+        <div class="team-card-top"><span class="team-num">01</span><span class="team-tag-pill">CAPTAIN</span></div>
+        <div><div class="team-name">Dhruv Jha</div><div class="team-role">Captain</div></div>
+      </div>
       <div class="team-card">
-        <div class="team-banner-art captain">
-          <span class="team-num">01</span>
-          <span class="team-tag-pill lime">CAPTAIN</span>
-        </div>
-        <div class="team-details">
-          <div class="team-name">Dhruv Jha</div>
-          <div class="team-role">Captain</div>
-          <div class="team-badge-sub">Team 012 // ARGUS</div>
-        </div>
+        <div class="team-card-top"><span class="team-num">02</span></div>
+        <div><div class="team-name">Alok Mishra</div><div class="team-role">Team Member</div></div>
       </div>
-
       <div class="team-card">
-        <div class="team-banner-art">
-          <span class="team-num">02</span>
-          <span class="team-tag-pill">MEMBER</span>
-        </div>
-        <div class="team-details">
-          <div class="team-name">Alok Mishra</div>
-          <div class="team-role">Team member</div>
-          <div class="team-badge-sub">Team 012 // ARGUS</div>
-        </div>
+        <div class="team-card-top"><span class="team-num">03</span></div>
+        <div><div class="team-name">Aayush Kumar</div><div class="team-role">Team Member</div></div>
       </div>
-
       <div class="team-card">
-        <div class="team-banner-art">
-          <span class="team-num">03</span>
-          <span class="team-tag-pill">MEMBER</span>
-        </div>
-        <div class="team-details">
-          <div class="team-name">Aayush Kumar</div>
-          <div class="team-role">Team member</div>
-          <div class="team-badge-sub">Team 012 // ARGUS</div>
-        </div>
+        <div class="team-card-top"><span class="team-num">04</span></div>
+        <div><div class="team-name">Dipanshu</div><div class="team-role">Team Member</div></div>
       </div>
-
       <div class="team-card">
-        <div class="team-banner-art">
-          <span class="team-num">04</span>
-          <span class="team-tag-pill">MEMBER</span>
-        </div>
-        <div class="team-details">
-          <div class="team-name">Dipanshu</div>
-          <div class="team-role">Team member</div>
-          <div class="team-badge-sub">Team 012 // ARGUS</div>
-        </div>
+        <div class="team-card-top"><span class="team-num">05</span></div>
+        <div><div class="team-name">Abhinav Jha</div><div class="team-role">Team Member</div></div>
       </div>
-
       <div class="team-card">
-        <div class="team-banner-art">
-          <span class="team-num">05</span>
-          <span class="team-tag-pill">MEMBER</span>
-        </div>
-        <div class="team-details">
-          <div class="team-name">Abhinav Jha</div>
-          <div class="team-role">Team member</div>
-          <div class="team-badge-sub">Team 012 // ARGUS</div>
-        </div>
+        <div class="team-card-top"><span class="team-num">06</span></div>
+        <div><div class="team-name">Naitik</div><div class="team-role">Team Member</div></div>
       </div>
-
       <div class="team-card">
-        <div class="team-banner-art">
-          <span class="team-num">06</span>
-          <span class="team-tag-pill">MEMBER</span>
-        </div>
-        <div class="team-details">
-          <div class="team-name">Naitik</div>
-          <div class="team-role">Team member</div>
-          <div class="team-badge-sub">Team 012 // ARGUS</div>
-        </div>
+        <div class="team-card-top"><span class="team-num">07</span></div>
+        <div><div class="team-name">Dipesh Yadav</div><div class="team-role">Team Member</div></div>
       </div>
-
       <div class="team-card">
-        <div class="team-banner-art">
-          <span class="team-num">07</span>
-          <span class="team-tag-pill">MEMBER</span>
-        </div>
-        <div class="team-details">
-          <div class="team-name">Dipesh Yadav</div>
-          <div class="team-role">Team member</div>
-          <div class="team-badge-sub">Team 012 // ARGUS</div>
-        </div>
+        <div class="team-card-top"><span class="team-num">08</span></div>
+        <div><div class="team-name">Soumil Katariya</div><div class="team-role">Team Member</div></div>
       </div>
-
       <div class="team-card">
-        <div class="team-banner-art">
-          <span class="team-num">08</span>
-          <span class="team-tag-pill">MEMBER</span>
-        </div>
-        <div class="team-details">
-          <div class="team-name">Soumil Katariya</div>
-          <div class="team-role">Team member</div>
-          <div class="team-badge-sub">Team 012 // ARGUS</div>
-        </div>
+        <div class="team-card-top"><span class="team-num">09</span></div>
+        <div><div class="team-name">Devansh Upadhyay</div><div class="team-role">Team Member</div></div>
       </div>
-
       <div class="team-card">
-        <div class="team-banner-art">
-          <span class="team-num">09</span>
-          <span class="team-tag-pill">MEMBER</span>
-        </div>
-        <div class="team-details">
-          <div class="team-name">Devansh Upadhyay</div>
-          <div class="team-role">Team member</div>
-          <div class="team-badge-sub">Team 012 // ARGUS</div>
-        </div>
-      </div>
-
-      <div class="team-card">
-        <div class="team-banner-art">
-          <span class="team-num">10</span>
-          <span class="team-tag-pill">MEMBER</span>
-        </div>
-        <div class="team-details">
-          <div class="team-name">Komal</div>
-          <div class="team-role">Team member</div>
-          <div class="team-badge-sub">Team 012 // ARGUS</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="team-lab-feature">
-      <div class="team-lab-photo">
-        <img src="assets/images/argus_team_lab.jpg" alt="ARGUS team working on robot in the engineering lab" loading="lazy" decoding="async">
-      </div>
-      <div class="team-lab-copy">
-        <span class="sec-tag">BUILD ROOM</span>
-        <h3 class="d h3" style="color:var(--lime);">TEN MINDS. ONE MACHINE.</h3>
-        <p style="font-size: 14px; color: #d0d0d0; line-height: 1.5;">
-          From CAD assemblies and acrylic chassis fabrication to ESP32 firmware and driver drills — built together.
-        </p>
+        <div class="team-card-top"><span class="team-num">10</span></div>
+        <div><div class="team-name">Komal</div><div class="team-role">Team Member</div></div>
       </div>
     </div>
   </section>
@@ -2378,99 +2126,35 @@
       <b>Alliance Camaraderie:</b> Ranked 27th after qualifiers, ARGUS mounted a comeback into the playoffs with alliance partner <b>#263 Overclocked</b>, posting an event-high <b>106 points</b> and sweeping the finals <b>2-0</b>.
     </div>
 
-    <div class="mobile-swipe-hint"><span>WIN ARCHIVE (3 HIGHLIGHTS)</span><span>SWIPE →</span></div>
-    <div class="win-gallery-grid">
-      <div class="win-photo-card" onclick="openLightbox('assets/images/regional-win/win_photo_12.jpeg', 'ARGUS on stage with Winner Regionals banner and gold medals')">
-        <img src="assets/images/regional-win/win_photo_12.jpeg" alt="ARGUS on stage with Winner Regionals banner" class="win-photo-img" decoding="async">
-        <div class="win-photo-cap"><span>01 // Regional Champions</span><span style="color:var(--violet-dark);">Stage</span></div>
-      </div>
-      <div class="win-photo-card" onclick="openLightbox('assets/images/regional-win/win_photo_13.jpeg', 'Brand Builder Award celebration under confetti')">
-        <img src="assets/images/regional-win/win_photo_13.jpeg" alt="Brand Builder Award celebration" class="win-photo-img" decoding="async">
-        <div class="win-photo-cap"><span>02 // Brand Builder</span><span style="color:var(--violet-dark);">Award</span></div>
-      </div>
-      <div class="win-photo-card" onclick="openLightbox('assets/images/regional-win/win_photo_09.jpeg', 'Robot #298 scoring CORE in the arena')">
-        <img src="assets/images/regional-win/win_photo_09.jpeg" alt="Robot #298 scoring CORE" class="win-photo-img" decoding="async">
-        <div class="win-photo-cap"><span>03 // Arena Scoring</span><span style="color:var(--violet-dark);">Match</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 // IN THE NEWS -->
-  <section class="sec sec-lime reveal" id="news">
-    <div class="sec-hdr">
-      <span class="sec-tag" style="background:#000;color:var(--lime);border-color:#000;">05 // In The News</span>
-      <h2 class="d h2">Delhi's innovators<br>in the spotlight.</h2>
-    </div>
-
-    <div class="news-grid">
-      <div class="news-card">
+    <div class="press-strip" aria-label="Press and Official Recognition">
+      <div class="press-card">
         <div>
-          <div class="news-source-line"><span class="m" style="font-weight:700;">THEPRINT (PTI)</span><span class="m" style="color:#555;">18 NOV 2026</span></div>
-          <h3 class="news-headline" style="margin: 12px 0;">"Over 43 teams compete in Delhi regional round of National Robotics League 2026"</h3>
-          <p class="news-snippet">Names Overclocked and Team 12 CM SHRI (Rohini) as Champions Award winners.</p>
+          <div class="press-source">THEPRINT (PTI) · 18 NOV 2026</div>
+          <div class="press-title">"Over 43 teams compete in Delhi regional round of National Robotics League 2026"</div>
         </div>
-        <a href="https://theprint.in/india/over-43-teams-compete-in-delhi-regional-round-of-national-robotics-league-2026/3102507/" target="_blank" rel="noopener noreferrer" class="btn btn-dark-solid">Read on ThePrint ↗</a>
+        <a href="https://theprint.in/india/over-43-teams-compete-in-delhi-regional-round-of-national-robotics-league-2026/3102507/" target="_blank" rel="noopener noreferrer" class="press-link">Read Article ↗</a>
       </div>
-
-      <div class="news-card">
+      <div class="press-card">
         <div>
-          <div class="news-source-line"><span class="m" style="font-weight:700;">THE STATESMAN (UNI)</span><span class="m" style="color:#555;">18 NOV 2026</span></div>
-          <h3 class="news-headline" style="margin: 12px 0;">"12 CM SHRI teams compete in National Robotics League; Ashish Sood hails young innovators"</h3>
-          <p class="news-snippet">Highlights CM SHRI school teams competing at Thyagaraj Stadium.</p>
+          <div class="press-source">THE STATESMAN (UNI) · 18 NOV 2026</div>
+          <div class="press-title">"12 CM SHRI teams compete in National Robotics League; Ashish Sood hails young innovators"</div>
         </div>
-        <a href="https://www.thestatesman.com/cities/delhi/12-cm-shri-teams-compete-in-national-robotics-league-ashish-sood-hails-young-innovators-1503664098.html" target="_blank" rel="noopener noreferrer" class="btn btn-dark-solid">Read on The Statesman ↗</a>
+        <a href="https://www.thestatesman.com/cities/delhi/12-cm-shri-teams-compete-in-national-robotics-league-ashish-sood-hails-young-innovators-1503664098.html" target="_blank" rel="noopener noreferrer" class="press-link">Read Article ↗</a>
       </div>
-    </div>
-
-    <div class="minister-banner">
-      <div class="minister-inner">
-        <span style="font-size:24px;color:var(--violet-dark);">★</span>
-        <div style="font-size:14.5px;font-weight:600;">Delhi Education Minister <b>Ashish Sood</b> visited the Regional Final and congratulated qualifying teams.</div>
-      </div>
-      <div class="m" style="background:#000;color:#fff;padding:7px 12px;">GOVT. OF NCT OF DELHI</div>
-    </div>
-  </section>
-
-  <!-- 06 // ENGINEERING JOURNEY -->
-  <section class="sec sec-dark reveal" id="journey">
-    <div class="sec-hdr">
-      <span class="sec-tag">06 // Engineering Journey</span>
-      <h2 class="d h2">Milestones &amp; methods.<br><span style="color:var(--lime);">Evidence over guesswork.</span></h2>
-    </div>
-
-    <div class="process-strip">
-      <div class="process-step"><div class="process-step-num">01</div><div class="process-step-name">Understand</div></div>
-      <div class="process-step"><div class="process-step-num">02</div><div class="process-step-name">Design</div></div>
-      <div class="process-step"><div class="process-step-num">03</div><div class="process-step-name">Build</div></div>
-      <div class="process-step"><div class="process-step-num">04</div><div class="process-step-name">Program</div></div>
-      <div class="process-step"><div class="process-step-num">05</div><div class="process-step-name">Test</div></div>
-      <div class="process-step"><div class="process-step-num">06</div><div class="process-step-name">Improve</div></div>
-    </div>
-
-    <div class="mobile-swipe-hint"><span>KEY MILESTONES</span><span>SWIPE →</span></div>
-    <div class="timeline-stream">
-      <div class="timeline-node"><span class="timeline-date">12 OCT 2026</span><div class="timeline-title">Team Formed</div><p class="timeline-desc">ARGUS formed across Sec 11 &amp; Sec 23 and kickoff started.</p></div>
-      <div class="timeline-node"><span class="timeline-date">15–17 OCT 2026</span><div class="timeline-title">Build &amp; First Match</div><p class="timeline-desc">Chassis built, calibrated, cargo bay &amp; payload tested live.</p></div>
-      <div class="timeline-node" style="border-color:var(--lime);background:#1b1b1b;"><span class="timeline-date">17 NOV 2026</span><div class="timeline-title" style="color:var(--lime);">Regional Champs</div><p class="timeline-desc">106 high score, 2-0 Finals sweep, Brand Builder award.</p></div>
-      <div class="timeline-node"><span class="timeline-date">DEC 2026</span><div class="timeline-title">Nationals &amp; Outreach</div><p class="timeline-desc">Mumbai Finals + 490+ students reached across Delhi schools.</p></div>
-    </div>
-
-    <div class="eng-deepdive-grid">
-      <div class="eng-box">
-        <div class="eng-box-title">Claw Tuning (90° ➔ 105°)</div>
-        <p>Claw close tuned across five iterations from 90° to 105° measured max grip on the robot.</p>
-      </div>
-      <div class="eng-box">
-        <div class="eng-box-title">OpModes &amp; Rule R8.2</div>
-        <p>Stick deadband &amp; curves, RT-gated arm rate control, gyro heading-hold, 90° snap turns, instant stop, and radio-loss cutoff (2:30 TeleOp / 60 s Auto).</p>
+      <div class="press-card">
+        <div>
+          <div class="press-source">GOVT. OF NCT OF DELHI</div>
+          <div class="press-title">Delhi Education Minister Ashish Sood visited the Regional Final and congratulated qualifying teams.</div>
+        </div>
+        <span class="press-source" style="color:#000;">Thyagaraj Stadium</span>
       </div>
     </div>
   </section>
 
-  <!-- 07 // THE FIELD — PLAYABLE VIRTUAL ROBOT ARENA -->
+  <!-- 05 // THE FIELD — PLAYABLE VIRTUAL ROBOT ARENA -->
   <section class="sec reveal" id="field">
     <div class="sec-hdr">
-      <span class="sec-tag">07 // The Field — Drive ARGUS #298</span>
+      <span class="sec-tag">05 // The Field — Drive ARGUS #298</span>
       <h2 class="d h2">Know the arena.<br><span style="color:var(--violet);">Drive our robot live.</span></h2>
       <p class="m" style="color:#555;">HYPERDRIVE 2026 3D Simulator // Desktop Keyboard Drive, Claw &amp; Match Arena</p>
     </div>
@@ -2540,25 +2224,25 @@
     </div>
   </section>
 
-  <!-- COMMUNITY OUTREACH: ARGUS x NRL 2026 -->
+  <!-- 06 // COMMUNITY OUTREACH: ARGUS x NRL 2026 -->
   <section class="sec sec-outreach reveal" id="outreach" aria-labelledby="outreachHeading">
     <div class="sec-hdr">
       <div class="outreach-top-tags">
-        <span class="sec-tag" style="color:var(--lime);border-color:var(--lime);">/// COMMUNITY OUTREACH</span>
-        <span class="outreach-stat-badge">490+ STUDENTS REACHED</span>
+        <span class="sec-tag" style="color:var(--lime);border-color:var(--lime);">06 // Community Outreach</span>
+        <span class="outreach-stat-badge">1540+ STUDENTS MENTORED</span>
         <span class="sec-tag" style="color:#e6dff7;border-color:#4b3b75;">NRL 2026</span>
       </div>
       <h2 id="outreachHeading" class="d h2" style="color:var(--white);margin-bottom:6px;">
         ROBOTICS<br><span style="color:var(--lime);">IN SCHOOLS.</span>
       </h2>
       <p style="font-size:clamp(14.5px,1.4vw,17px);color:#ddd5f0;max-width:780px;line-height:1.55;">
-        ARGUS takes live competition robotics into Delhi schools — reaching <b>490+ students physically</b> so far across <b>CM Shri School (Rohini Sector 17 &amp; Sector 18)</b>, <b>Sector 21</b>, <b>Sector 15 Co-Ed School</b>, and <b>GBSSS Paschim Vihar</b>, with more schools upcoming including <b>Titiksha School</b>.
+        ARGUS brings live competition robotics mentorship into Delhi schools — mentoring <b>1540+ students</b> across school workshops including <b>CM Shri School (Rohini Sector 17 &amp; Sector 18)</b>, <b>Sector 21</b>, <b>Sector 15 Co-Ed School</b>, and <b>GBSSS Paschim Vihar</b>.
       </p>
 
       <div class="outreach-schools-line" aria-label="Outreach schools and topics">
         <span class="outreach-school-pill">CM Shri Sec 17 &amp; 18</span>
         <span class="outreach-school-pill">Sec 15 Co-Ed &amp; GBSSS Paschim Vihar</span>
-        <span class="outreach-school-pill">Sec 21 • Titiksha (Upcoming)</span>
+        <span class="outreach-school-pill">Sec 21 • More Schools</span>
         <span class="outreach-school-pill" style="border-color:var(--lime);color:var(--lime);">Topics: Intro • Hardware • Careers • Business • AI</span>
       </div>
     </div>
@@ -2571,36 +2255,20 @@
         <div class="outreach-photo-cap">01 // Live Robot #298 Demo on Stage</div>
       </div>
       <div class="outreach-photo-card" tabindex="0" role="button" aria-label="Enlarge auditorium student crowd photo" onclick="openLightbox('assets/outreach/s17_auditorium_wide.webp', 'Packed auditorium of school students attending ARGUS robotics outreach talk')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
-        <div class="outreach-photo-media"><img src="assets/outreach/s17_auditorium_wide.webp" alt="Full school auditorium of students watching ARGUS robotics session" decoding="async"></div>
-        <div class="outreach-photo-cap">02 // Interactive Student Sessions (490+)</div>
+        <div class="outreach-photo-media"><img src="assets/outreach/s17_auditorium_wide.webp" alt="Full school auditorium of students watching ARGUS robotics mentorship session" decoding="async"></div>
+        <div class="outreach-photo-cap">02 // Mentorship &amp; Outreach (1540+)</div>
       </div>
       <div class="outreach-photo-card" tabindex="0" role="button" aria-label="Enlarge outreach speakers & faculty photo" onclick="openLightbox('assets/outreach/s17_team_teachers.webp', 'ARGUS student speakers with school faculty after outreach session')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
         <div class="outreach-photo-media"><img src="assets/outreach/s17_team_teachers.webp" alt="ARGUS outreach team with host school teachers outside campus" decoding="async"></div>
         <div class="outreach-photo-cap">03 // Across Multiple Delhi Schools</div>
       </div>
     </div>
-
-    <!-- Clean Invitation Into 5-Day Free Bootcamp -->
-    <div class="outreach-closing-cta">
-      <div>
-        <div class="m" style="color:var(--lime);font-weight:700;margin-bottom:4px;">NEXT STEP AFTER SCHOOL OUTREACH // 100% FREE</div>
-        <div class="d" style="font-size:clamp(24px,3vw,34px);color:var(--white);line-height:0.95;">
-          Join our 5-day online bootcamp — 20 to 25 Dec, 8 to 9 PM IST
-        </div>
-      </div>
-      <a href="#sessions" class="btn btn-lime">Register Free (₹0) ➔</a>
-    </div>
-
-    <div class="outreach-tiny-foot">
-      <span>BUILT TO THINK. ENGINEERED TO COMPETE.</span>
-      <span>TEAM ARGUS // 490+ STUDENTS REACHED</span>
-    </div>
   </section>
 
-  <!-- 08 // FREE 5-DAY ONLINE ROBOTICS BOOTCAMP -->
+  <!-- 07 // FREE 5-DAY ONLINE ROBOTICS BOOTCAMP -->
   <section class="sec sec-vio reveal" id="sessions">
     <div class="sec-hdr">
-      <span class="sec-tag">08 // Free 5-Day Online Bootcamp</span>
+      <span class="sec-tag">07 // Free 5-Day Online Bootcamp</span>
       <h2 class="d h2">Learn robotics.<br><span style="color:var(--lime);">Free of cost. 20–25 Dec.</span></h2>
       <p style="font-size: clamp(15px, 1.6vw, 18px); line-height: 1.5; max-width: 780px; font-weight: 500;">
         Sparked interest at our school outreach? Get full step-by-step specification in our <b>free 5-day virtual bootcamp</b> from <b>20 to 25 December 2026</b> (8:00–9:00 PM IST daily, up to 2 hours) — covering <b>Intro, Programming, Hardware, CAD &amp; Integration</b> at zero cost.
@@ -2718,45 +2386,11 @@
     </div>
   </section>
 
-  <!-- 09 // COMMUNITY & SUPPORT -->
-  <section class="sec reveal" id="community">
-    <div class="sec-hdr">
-      <span class="sec-tag">09 // Community &amp; Support</span>
-      <h2 class="d h2">Beyond the arena.<br><span style="color:var(--violet);">Community &amp; Partners.</span></h2>
-    </div>
-
-    <div class="comm-grid">
-      <div class="comm-card">
-        <div>
-          <span class="m" style="color:var(--violet-dark);font-weight:700;">STEM OUTREACH</span>
-          <div class="comm-title">School Workshops</div>
-          <p class="comm-desc">ARGUS runs physical robotics workshops across Delhi schools — reaching 490+ students across Sec 17, Sec 18, Sec 21, Sec 15 Co-Ed, Paschim Vihar GBSSS, with more scheduled.</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <span class="badge-champion">490+ Students • Multiple Schools</span>
-          <a href="#outreach" class="btn btn-dark-solid" style="min-height:36px;padding:7px 14px;font-size:11px;">Outreach ↑</a>
-        </div>
-      </div>
-
-      <div class="comm-card dark">
-        <div>
-          <span class="m" style="color:var(--lime);font-weight:700;">COLLABORATE</span>
-          <div class="comm-title" style="color:var(--white);">Support The Team</div>
-          <p class="comm-desc">Sponsorship and collaboration enquiries for the NRL National Finals in Mumbai, December 2026.</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="#contact" class="btn btn-lime">Enquire Now ➔</a>
-          <a href="https://www.instagram.com/argusnrl/" target="_blank" rel="noopener noreferrer" class="btn btn-dark">@argusnrl ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10 // GALLERY — ARGUS MATCH ARCHIVE ARC GALLERY -->
+  <!-- 08 // GALLERY — ARGUS MATCH ARCHIVE ARC GALLERY -->
   <section class="sec-arc reveal" id="gallery">
     <div class="arc-stage" id="arcGalleryPane">
       <div class="arc-header">
-        <span class="arc-kicker">10 // Thyagaraj Match Archive</span>
+        <span class="arc-kicker">08 // Thyagaraj Match Archive</span>
         <h2 class="arc-title">
           MATCH DAY.
           <span class="arc-title-sub arc-hint-fine">SCROLL OR DRAG.</span>
@@ -2779,10 +2413,10 @@
     </div>
   </section>
 
-  <!-- 11 // CONTACT (NO KEY CONTACTS SECTION AS REQUESTED) -->
+  <!-- 09 // CONTACT -->
   <section class="sec sec-dark reveal" id="contact">
     <div class="sec-hdr">
-      <span class="sec-tag">11 // Contact Us</span>
+      <span class="sec-tag">09 // Contact Us</span>
       <h2 class="d h2">Build something<br><span style="color:var(--lime);">that matters.</span></h2>
     </div>
 
