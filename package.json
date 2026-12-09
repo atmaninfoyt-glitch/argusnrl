@@ -1,0 +1,9 @@
+{
+  "name": "argus-nrl-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ARGUS NRL 2026 static site and serverless registration confirmation handler",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

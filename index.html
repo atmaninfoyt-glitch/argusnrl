@@ -3789,23 +3789,45 @@
 
     let savedFirebase = false;
     let emailSent = false;
-    try {
-      const fb = await getFirestoreDb();
-      if (fb) {
-        await fb.addDoc(fb.collection(fb.db, 'bootcamp_registrations'), {
-          ...record,
-          createdAt: fb.serverTimestamp()
-        });
-        savedFirebase = true;
-      }
-    } catch (err) {
-      console.warn('Firebase save skipped/failed:', err);
-    }
+    let serverWaUrl = '';
 
     try {
-      emailSent = await sendBootcampEmail(record);
-    } catch (err) {
-      console.warn('Email confirmation skipped/failed:', err);
+      const apiRes = await fetch('/api/bootcamp-register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(record)
+      });
+      if (apiRes.ok) {
+        const apiData = await apiRes.json();
+        if (apiData && apiData.ok) {
+          savedFirebase = Boolean(apiData.savedFirebase);
+          emailSent = Boolean(apiData.emailSent);
+          serverWaUrl = String(apiData.whatsappUrl || '').trim();
+        }
+      }
+    } catch (_) {}
+
+    if (!savedFirebase) {
+      try {
+        const fb = await getFirestoreDb();
+        if (fb) {
+          await fb.addDoc(fb.collection(fb.db, 'bootcamp_registrations'), {
+            ...record,
+            createdAt: fb.serverTimestamp()
+          });
+          savedFirebase = true;
+        }
+      } catch (err) {
+        console.warn('Firebase save skipped/failed:', err);
+      }
+    }
+
+    if (!emailSent) {
+      try {
+        emailSent = await sendBootcampEmail(record);
+      } catch (err) {
+        console.warn('Email confirmation skipped/failed:', err);
+      }
     }
 
     try {
@@ -3814,11 +3836,11 @@
       localStorage.setItem('argus_bootcamp_regs', JSON.stringify(prev));
     } catch (_) {}
 
-    const waUrl = (window.ARGUS_BOOTCAMP_CFG?.whatsappUrl || '').trim();
+    const waUrl = serverWaUrl || (window.ARGUS_BOOTCAMP_CFG?.whatsappUrl || '').trim();
     const emailLine = emailSent
       ? `Confirmation email sent to <b>${escHtml(email)}</b>.`
       : `Confirmation details recorded for <b>${escHtml(email)}</b>.`;
-    const dbNote = savedFirebase ? ' • Saved to cloud database' : '';
+    const dbNote = savedFirebase ? ' • Saved to Firebase database' : '';
     const waBlock = waUrl
       ? `<a href="${escHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="wa-join-btn">Join Official Bootcamp WhatsApp Group ➔</a>`
       : `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,0.22);font-size:11px;">WhatsApp Community invite link will also be shared to <b>${escHtml(phone)}</b> &amp; <b>${escHtml(email)}</b>.</div>`;
@@ -3836,9 +3858,19 @@
     window.trackArgusEvent?.('bootcamp_register', { reg_id: regId, grade, level, interest, school, saved_firebase: savedFirebase, email_sent: emailSent });
     e.target.reset();
   }
-  function handleFormSubmit(e) {
+  async function handleFormSubmit(e) {
     e.preventDefault();
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
     const enquiryType = document.getElementById('contactType')?.value || 'General';
+    const message = document.getElementById('contactMsg').value.trim();
+    try {
+      await fetch('/api/bootcamp-register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: 'contact', name, email, enquiryType, message })
+      });
+    } catch (_) {}
     document.getElementById('formStatusMsg').classList.add('success');
     showToast('Message recorded! Team ARGUS will reply soon.');
     window.trackArgusEvent?.('contact_submit', { enquiry_type: enquiryType });
