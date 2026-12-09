@@ -336,25 +336,31 @@
       82% { opacity: 0.75; }
       100% { transform: translateY(380%); opacity: 0; }
     }
-    @keyframes cpBeamTravel {
-      0% { left: -12%; opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { left: 100%; opacity: 0; }
+    @keyframes flagPlant {
+      0% { opacity: 0; transform: translateY(-40px) rotate(-6deg); }
+      58% { opacity: 1; transform: translateY(2px) rotate(3deg); }
+      82% { transform: translateY(-1px) rotate(-1.5deg); }
+      100% { opacity: 1; transform: translateY(0) rotate(0deg); }
     }
-    @keyframes outreachReelScroll {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
+    @keyframes flag09Pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes playChipPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.1); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .reveal,
-      .reveal .pillar-card, .reveal .team-card, .reveal .school-tile, .reveal .outreach-kpi-pill,
-      .reveal .news-card, .reveal .session-fact-card, .reveal .cp-step {
+      .reveal .pillar-card, .reveal .team-card,
+      .reveal .news-card, .reveal .session-fact-card,
+      .flag-card, .flag-pole-group {
         opacity: 1 !important; transform: none !important; transition: none !important; transition-delay: 0s !important;
       }
-      .outreach-reel-wrap { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-      .outreach-reel-clone { display: none !important; }
+      .flag-video { filter: saturate(1) !important; }
+      .flag09-svg { animation: none !important; opacity: 1 !important; }
+      .flag-route-draw { clip-path: none !important; }
       * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
 
@@ -1538,435 +1544,551 @@
     }
 
     /* ========================================================
-       07B // COMMUNITY OUTREACH: ARGUS x NRL 2026 (#outreach)
+       07B // AWARDS & COMMUNITY CIRCUIT (#outreach — LIGHT V2)
        ======================================================== */
     .sec-outreach {
-      background-color: #06040b;
-      background-image:
-        radial-gradient(ellipse 68% 42% at 84% 12%, rgba(125, 57, 235, 0.24), transparent 62%),
-        radial-gradient(rgba(181, 146, 247, 0.13) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px;
-      color: var(--white);
-      border-color: var(--black);
+      background: #F7F6F0;
+      color: #0E0E0C;
+      border-color: #0E0E0C;
+      padding: clamp(32px, 3.6vw, 46px) var(--pad-x) 0;
+      overflow-x: clip;
     }
-
-    .outreach-top-tags {
+    .outreach-top-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
     }
-
-    .outreach-stat-badge {
-      background: var(--lime);
-      color: var(--black);
-      border: 1.5px solid var(--black);
-      padding: 5px 11px;
+    .outreach-tag-lime {
+      background: #C6FF33;
+      color: #0E0E0C;
+      border: 2px solid #0E0E0C;
+      box-shadow: 3px 3px 0 #0E0E0C;
+      padding: 5px 12px;
       font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 900;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      border-radius: 0;
     }
-
-    .outreach-schools-line {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px 0 24px;
-    }
-
-    .outreach-school-pill {
-      background: #120c21;
-      border: 1px solid #3c2b63;
-      color: #e6dff7;
-      padding: 6px 11px;
+    .outreach-tag-paper {
+      background: #FFFFFF;
+      color: #0E0E0C;
+      border: 2px solid #0E0E0C;
+      box-shadow: 3px 3px 0 #0E0E0C;
+      padding: 5px 12px;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
-    }
-
-    .outreach-header-flex {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px 20px;
-      margin-bottom: 16px;
-    }
-    .outreach-kpi-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .outreach-kpi-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      border: 1.5px solid #35285a;
-      background: #0b0814;
-    }
-    .outreach-kpi-num {
-      font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 900;
-      line-height: 1;
-      color: var(--lime);
-    }
-    .outreach-kpi-lbl {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      color: #d6d0e8;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      line-height: 1.2;
-      max-width: 112px;
+      border-radius: 0;
     }
-
-    /* Compact Interactive Checkpoint Progression Track (Schools -> Winter Bootcamp, PDF p. 14) */
-    .outreach-checkpoint-track {
-      margin: 0 0 16px;
-      padding: 12px 14px;
-      border: 1.5px solid #35285a;
-      background:
-        radial-gradient(ellipse 65% 80% at 92% 50%, rgba(198, 255, 51, 0.08), transparent 65%),
-        linear-gradient(135deg, #0b0716 0%, #110b22 100%);
-      position: relative;
-      overflow: hidden;
-    }
-    .cp-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .cp-rail-wrap {
-      position: relative;
-      height: 3px;
-      background: #231a3d;
-      margin: 0 4px 12px;
-      overflow: hidden;
-    }
-    .cp-rail-fill {
-      position: absolute;
-      inset-y: 0;
-      left: 0;
-      width: 0%;
-      background: linear-gradient(90deg, var(--violet) 0%, #a56eff 58%, var(--lime) 100%);
-      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .outreach-checkpoint-track.is-active .cp-rail-fill { width: 100%; }
-    .cp-rail-pulse {
-      position: absolute;
-      top: 0;
-      height: 100%;
-      width: 14%;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.92) 50%, transparent 100%);
-      animation: cpBeamTravel 3.2s linear infinite;
-    }
-    .cp-steps-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .cp-step {
-      padding: 8px 9px;
-      border: 1.5px solid #2b2149;
-      background: rgba(8, 5, 16, 0.92);
-      color: var(--white);
-      text-align: left;
-      font: inherit;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      text-decoration: none;
-      position: relative;
-      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
-    }
-    .cp-step:hover, .cp-step:focus-visible {
-      border-color: var(--lime);
-      transform: translateY(-2px);
-      box-shadow: 3px 3px 0px var(--violet);
-    }
-    .cp-step-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      font-family: var(--font-mono);
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--grey-label);
-    }
-    .cp-node {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--violet-light);
-      box-shadow: 0 0 8px rgba(181, 146, 247, 0.7);
-      flex-shrink: 0;
-    }
-    .cp-step-title {
-      font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .cp-step-sub {
-      font-family: var(--font-mono);
-      font-size: 9px;
-      color: #bdb4d8;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .cp-step.is-bootcamp {
-      border-color: var(--lime);
-      background: linear-gradient(155deg, rgba(198, 255, 51, 0.16) 0%, #0b0816 70%);
-    }
-    .cp-step.is-bootcamp .cp-node {
-      background: var(--lime);
-      animation: recPulse 1.9s ease-out infinite;
-    }
-    .cp-step.is-bootcamp .cp-step-title { color: var(--lime); }
-
-    /* Compact School-by-School Overlay Video Tiles (8 Stops, High-Density) */
-    .school-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 9px;
-      margin: 0 0 16px;
-    }
-    .school-tile {
-      position: relative;
-      height: 108px;
-      border: 1.5px solid #2e234c;
-      background:
-        radial-gradient(circle at 80% 25%, rgba(125, 57, 235, 0.34), transparent 62%),
-        linear-gradient(135deg, #160f2b 0%, #090612 100%);
-      color: var(--white);
-      overflow: hidden;
-      cursor: pointer;
-      padding: 0;
-      font: inherit;
-      text-align: left;
-      width: 100%;
-      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
-    }
-    .school-tile:hover, .school-tile:focus-visible {
-      border-color: var(--lime);
-      transform: translateY(-2px);
-      box-shadow: 3px 3px 0px var(--violet);
-    }
-    .school-tile-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.72;
-      transition: transform 0.4s ease, opacity 0.2s ease;
-    }
-    .school-tile:hover .school-tile-bg { transform: scale(1.06); opacity: 0.92; }
-    .school-tile-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(6, 4, 11, 0.18) 0%, rgba(6, 4, 11, 0.92) 92%);
-      pointer-events: none;
-    }
-    .school-tile-tag {
-      position: absolute;
-      inset-inline: 0;
-      top: 14px;
-      text-align: center;
+    .outreach-v2-title {
       font-family: var(--font-display);
-      font-size: 25px;
+      font-size: clamp(48px, 7.5vw, 94px);
       font-weight: 900;
-      color: rgba(198, 255, 51, 0.26);
-      letter-spacing: 0.05em;
-      pointer-events: none;
-    }
-    .school-tile-hud {
-      position: relative;
-      z-index: 2;
-      height: 100%;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .school-tile-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .school-pill-meta {
-      background: rgba(0, 0, 0, 0.78);
-      border: 1px solid #493878;
-      color: #dfd8f7;
-      padding: 2px 6px;
-      font-family: var(--font-mono);
-      font-size: 8.5px;
-      font-weight: 700;
-    }
-    .school-pill-play {
-      background: var(--lime);
-      color: var(--black);
-      padding: 2px 7px;
-      font-family: var(--font-mono);
-      font-size: 9px;
-      font-weight: 900;
-      transition: background-color 0.14s ease;
-    }
-    .school-tile:hover .school-pill-play { background: var(--white); }
-    .school-name {
-      font-family: var(--font-body);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.25;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
-    }
-
-    /* Animated Continuous 16-Photo Filmstrip Reel (Single Sleek Horizontal Row!) */
-    .outreach-reel-shell {
-      border: 1.5px solid #2f254b;
-      background: #080510;
-      padding: 10px 12px 12px;
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #0E0E0C;
       margin-bottom: 14px;
-      overflow: hidden;
     }
-    .outreach-reel-hdr {
+    .outreach-v2-title .vio { color: #7D39EB; display: block; }
+    .outreach-sub-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
-    .reel-toggle-btn {
-      background: #17102b;
-      color: var(--lime);
-      border: 1px solid #4c3a7d;
-      padding: 4px 9px;
+    .outreach-subline {
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 1.1vw, 13px);
+      font-weight: 700;
+      color: #0E0E0C;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.65;
+    }
+    .outreach-subline .hl-lime {
+      background: #C6FF33;
+      color: #0E0E0C;
+      padding: 3px 7px;
+      margin-inline: 2px;
+      display: inline-block;
+    }
+    .outreach-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .outreach-view-switch {
+      display: inline-flex;
+      border: 2.5px solid #0E0E0C;
+      background: #FFFFFF;
+      box-shadow: 4px 4px 0 #0E0E0C;
+    }
+    .view-tab-btn {
+      border: none;
+      background: transparent;
+      color: #0E0E0C;
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 0;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .view-tab-btn + .view-tab-btn { border-left: 2.5px solid #0E0E0C; }
+    .view-tab-btn.is-active { background: #7D39EB; color: #FFFFFF; }
+    .route-scroll-btn {
+      background: #FFFFFF;
+      color: #0E0E0C;
+      border: 2.5px solid #0E0E0C;
+      box-shadow: 4px 4px 0 #0E0E0C;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 0;
+      transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .route-scroll-btn:hover { background: #C6FF33; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #0E0E0C; }
+
+    /* V2A: HORIZONTAL FLAG CIRCUIT */
+    .flag-circuit-bleed {
+      position: relative;
+      margin-inline: calc(var(--pad-x) * -1);
+      padding-top: 2px;
+      --route-p: 0;
+    }
+    .flag-route-base,
+    .flag-route-draw {
+      position: absolute;
+      top: 19px;
+      left: 0;
+      right: 0;
+      height: 0;
+      border-top: 4px dashed rgba(14, 14, 12, 0.18);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .flag-route-draw {
+      border-top-color: #0E0E0C;
+      clip-path: inset(0 calc((1 - var(--route-p, 0)) * 100%) 0 0);
+      will-change: clip-path;
+      z-index: 2;
+    }
+    .flag-strip {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: var(--pad-x);
+      padding: 4px var(--pad-x) 22px;
+      scrollbar-width: thin;
+      scrollbar-color: #0E0E0C #E9E7DE;
+      cursor: grab;
+      -webkit-overflow-scrolling: touch;
+    }
+    .flag-strip.is-dragging { cursor: grabbing; user-select: none; scroll-snap-type: none; }
+    .flag-strip::-webkit-scrollbar { height: 7px; }
+    .flag-strip::-webkit-scrollbar-track { background: #E9E7DE; border-top: 1.5px solid #0E0E0C; }
+    .flag-strip::-webkit-scrollbar-thumb { background: #0E0E0C; }
+
+    .flag-card {
+      width: 272px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      position: relative;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--stagger, 0) * 80ms);
+    }
+    .flag-card.is-planted {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .flag-pole-row {
+      position: relative;
+      height: 52px;
+      display: flex;
+      align-items: flex-end;
+      padding-left: 16px;
+    }
+    .flag-pole-group {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(-40px);
+    }
+    .flag-card.is-planted .flag-pole-group {
+      animation: flagPlant 500ms cubic-bezier(0.2, 1.4, 0.4, 1) calc(var(--stagger, 0) * 80ms) forwards;
+    }
+    .flag-svg {
+      display: block;
+      width: 44px;
+      height: 54px;
+      transform-origin: 4px 52px;
+      transition: transform 0.2s cubic-bezier(0.2, 1.4, 0.4, 1);
+      overflow: visible;
+    }
+    .flag-card:hover .flag-svg { transform: rotate(-7deg); }
+    .flag-lbl {
       font-family: var(--font-mono);
       font-size: 9.5px;
       font-weight: 700;
-      cursor: pointer;
-      text-transform: uppercase;
+      color: #6E6D66;
+      letter-spacing: 0.08em;
+      padding-top: 3px;
+      white-space: nowrap;
     }
-    .reel-toggle-btn:hover { background: var(--lime); color: var(--black); border-color: var(--lime); }
-    .outreach-reel-wrap {
+    .flag-card-box {
+      background: #FFFFFF;
+      border: 2.5px solid #0E0E0C;
+      box-shadow: 7px 7px 0 #0E0E0C;
+      border-radius: 0;
       overflow: hidden;
-      width: 100%;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .flag-card:hover .flag-card-box,
+    .flag-card:focus-within .flag-card-box {
+      transform: translateY(-8px);
+      box-shadow: 12px 12px 0 #0E0E0C;
+    }
+    .flag-media {
       position: relative;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
-    }
-    .outreach-reel-track {
-      display: flex;
-      gap: 0;
-      width: max-content;
-      animation: outreachReelScroll 48s linear infinite;
-      will-change: transform;
-    }
-    .outreach-reel-shell:hover .outreach-reel-track,
-    .outreach-reel-shell:focus-within .outreach-reel-track,
-    .outreach-reel-shell.is-paused .outreach-reel-track {
-      animation-play-state: paused;
-    }
-    .outreach-reel-group {
-      display: flex;
-      gap: 10px;
-      padding-right: 10px;
-      flex-shrink: 0;
-    }
-    .outreach-photo-card {
-      width: 196px;
-      flex-shrink: 0;
-      padding: 0;
-      font: inherit;
-      text-align: left;
-      border: 1.5px solid #3c2f63;
-      background: #0d0818;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .outreach-photo-card:hover,
-    .outreach-photo-card:focus-visible {
-      transform: translateY(-2px);
-      border-color: var(--lime);
-      box-shadow: 3px 3px 0px var(--violet);
-      outline: 2px solid var(--white);
-      outline-offset: 2px;
-    }
-    .outreach-photo-media {
       width: 100%;
-      aspect-ratio: 16/9.5;
+      aspect-ratio: 16/9;
+      background: #0E0E0C;
+      border-bottom: 2.5px solid #0E0E0C;
       overflow: hidden;
-      background: #140f24;
+      cursor: pointer;
     }
-    .outreach-photo-card img {
+    .flag-video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s ease;
+      filter: saturate(0.25);
+      transition: filter 0.28s ease;
     }
-    .outreach-photo-card:hover img { transform: scale(1.06); }
-    .outreach-photo-cap {
-      padding: 6px 8px;
-      border-top: 1px solid #2c214a;
-      background: #080510;
+    .flag-card:hover .flag-video,
+    .flag-card.is-looping .flag-video,
+    .flag-card:focus-within .flag-video {
+      filter: saturate(1);
+    }
+    .flag-play-chip {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #C6FF33;
+      border: 2.5px solid #0E0E0C;
+      display: grid;
+      place-items: center;
+      color: #0E0E0C;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #0E0E0C;
+      transition: background-color 0.14s ease, transform 0.18s ease;
+      padding: 0;
+    }
+    .flag-play-chip svg { width: 14px; height: 14px; margin-left: 2px; fill: #0E0E0C; }
+    .flag-card:hover .flag-play-chip { animation: playChipPulse 1s ease-in-out infinite; background: #FFFFFF; }
+    .flag-dur {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: #0E0E0C;
+      color: #FFFFFF;
+      padding: 2px 6px;
       font-family: var(--font-mono);
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 700;
-      color: #eee;
+      letter-spacing: 0.06em;
+    }
+    .flag-card-body { padding: 14px 15px 15px; background: #FFFFFF; }
+    .flag-meta {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #6B6A63;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+    .flag-card.is-looping .flag-meta { color: #0E0E0C; }
+    .flag-school {
+      font-family: var(--font-display);
+      font-size: 29px;
+      font-weight: 900;
+      line-height: 0.94;
+      color: #0E0E0C;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+    .flag-watch-link {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7D39EB;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .flag-watch-link:hover { color: #0E0E0C; text-decoration: underline; }
+
+    /* V2B: ALTERNATE INDEXED PLAYER VIEW */
+    .v2b-grid {
+      display: none;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .sec-outreach[data-view="indexed"] .flag-circuit-bleed { display: none; }
+    .sec-outreach[data-view="indexed"] .route-scroll-btn { display: none; }
+    .sec-outreach[data-view="indexed"] .v2b-grid { display: grid; }
+
+    .v2b-player-col {
+      position: sticky;
+      top: 84px;
+      max-width: 780px;
       width: 100%;
     }
-    .outreach-photo-card:hover .outreach-photo-cap { border-top-color: var(--lime); color: var(--lime); }
-
-    .films-bar {
-      border: 1.5px solid #2f254b;
-      background: #0b0814;
-      padding: 11px 14px;
+    .v2b-player-box {
+      background: #FFFFFF;
+      border: 2.5px solid #0E0E0C;
+      box-shadow: 7px 7px 0 #0E0E0C;
+      border-radius: 0;
+      overflow: hidden;
+    }
+    .v2b-video-stage {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #0E0E0C;
+      border-bottom: 2.5px solid #0E0E0C;
+    }
+    .v2b-main-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .v2b-now-chip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #0E0E0C;
+      color: #C6FF33;
+      border: 2px solid #C6FF33;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .v2b-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 6px;
+      background: rgba(14, 14, 12, 0.65);
+    }
+    .v2b-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #C6FF33;
+      transition: width 0.1s linear;
+    }
+    .v2b-player-bar {
+      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      background: #FFFFFF;
     }
-    .films-btns { display: flex; flex-wrap: wrap; gap: 7px; }
-    .film-btn {
-      background: #17102b;
-      color: var(--white);
-      border: 1.5px solid #4c3a7d;
-      padding: 7px 11px;
+    .v2b-active-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: #0E0E0C;
+    }
+    .v2b-player-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .v2b-sound-btn {
+      background: #F7F6F0;
+      color: #0E0E0C;
+      border: 2px solid #0E0E0C;
+      padding: 8px 11px;
       font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
-      min-height: 36px;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      border-radius: 0;
     }
-    .film-btn:hover { background: var(--lime); color: var(--black); border-color: var(--lime); transform: translateY(-1px); }
+    .v2b-sound-btn:hover { background: #C6FF33; }
+    .v2b-full-btn {
+      background: #7D39EB;
+      color: #FFFFFF;
+      border: 2px solid #0E0E0C;
+      box-shadow: 3px 3px 0 #0E0E0C;
+      padding: 8px 13px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      border-radius: 0;
+      cursor: pointer;
+    }
+    .v2b-full-btn:hover { background: #0E0E0C; color: #C6FF33; }
+
+    .v2b-index-list { display: flex; flex-direction: column; gap: 9px; }
+    .v2b-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      background: #FFFFFF;
+      color: #0E0E0C;
+      border: 2.5px solid #0E0E0C;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 0;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    .v2b-row:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 #0E0E0C; }
+    .v2b-row.is-active {
+      background: #C6FF33;
+      box-shadow: 6px 6px 0 #0E0E0C;
+    }
+    .v2b-row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .v2b-row-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .v2b-row-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 0.95;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .v2b-row-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .v2b-row.is-target {
+      border-style: dashed;
+      background: #F7F6F0;
+      cursor: default;
+    }
+    .v2b-row.is-target:hover { transform: none; box-shadow: none; }
+
+    /* FLAG 09 DASHED BANNER */
+    .flag09-bar {
+      margin: 10px 0 20px;
+      padding: 14px 18px;
+      border: 2.5px dashed #0E0E0C;
+      background: #F7F6F0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-radius: 0;
+    }
+    .flag09-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .flag09-svg {
+      width: 34px;
+      height: 44px;
+      flex-shrink: 0;
+      animation: flag09Pulse 2.4s ease-in-out infinite;
+    }
+    .flag09-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 900;
+      line-height: 0.94;
+      color: #0E0E0C;
+      text-transform: uppercase;
+    }
+    .flag09-title .vio { color: #7D39EB; }
+    .flag09-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #5C5B55;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .flag09-target-chip {
+      background: #7D39EB;
+      color: #FFFFFF;
+      border: 2.5px solid #0E0E0C;
+      box-shadow: 4px 4px 0 #0E0E0C;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border-radius: 0;
+    }
+
+    /* BLACK STATS BAND */
+    .outreach-stats-band {
+      margin-inline: calc(var(--pad-x) * -1);
+      background: #0E0E0C;
+      color: #C6FF33;
+      padding: 14px var(--pad-x);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 26px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-top: 2.5px solid #0E0E0C;
+    }
+    .outreach-stat-item { display: inline-flex; align-items: center; gap: 6px; }
+    .outreach-stat-dot { color: #6E6D66; }
 
     /* Accessible Video Lightbox Modal */
     .video-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 18px; }
@@ -2278,8 +2400,8 @@
       .stat-cell { border-bottom: 1px solid #24242c; }
       .stat-cell:nth-child(2n) { border-right: none; }
       .press-strip { grid-template-columns: 1fr; }
-      .cp-steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .school-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .v2b-grid { grid-template-columns: 1fr; }
+      .v2b-player-col { position: static; max-width: none; }
       .bootcamp-layout { grid-template-columns: 1fr; }
     }
 
@@ -2339,38 +2461,35 @@
       .team-card { padding: 12px; gap: 6px; }
       .team-name { font-size: 19px; }
 
-      /* Stats & Compact Outreach Mobile Carousels */
+      /* Stats & Vertical Stack Outreach Flags on Mobile */
       .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stat-cell { min-height: 88px; padding: 12px; }
       .stat-cell:nth-child(2n) { border-right: none; }
-      .cp-steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-      .school-grid {
-        grid-template-columns: none;
-        grid-auto-flow: column;
-        grid-auto-columns: 76%;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: none;
-        padding-bottom: 6px;
+      .flag-circuit-bleed { margin-inline: 0; padding-top: 0; }
+      .flag-route-base, .flag-route-draw {
+        top: 20px; bottom: 260px; left: 20px; right: auto; width: 0; height: auto;
+        border-top: none; border-left: 4px dashed rgba(14, 14, 12, 0.22);
       }
-      .school-grid::-webkit-scrollbar { display: none; }
-      .school-tile { scroll-snap-align: start; height: 118px; }
+      .flag-route-draw { border-left-color: #0E0E0C; clip-path: inset(0 0 calc((1 - var(--route-p, 0)) * 100%) 0); }
+      .flag-strip {
+        flex-direction: column;
+        gap: 28px;
+        overflow-x: visible;
+        padding: 8px 0 18px;
+        cursor: default;
+      }
+      .flag-card { width: 100%; }
+      .route-scroll-btn { display: none; }
+      .outreach-stats-band {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 12px;
+        text-align: center;
+        font-size: 11.5px;
+      }
+      .outreach-stat-item { justify-content: center; }
+      .outreach-stat-dot { display: none; }
       .sessions-card-grid, .form-row-2 { grid-template-columns: 1fr; }
-
-      /* Mobile Horizontal Snap Carousel for 16 Outreach Photos */
-      .mobile-swipe-hint { display: flex; }
-      .outreach-reel-wrap {
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        -webkit-mask-image: none;
-        mask-image: none;
-      }
-      .outreach-reel-wrap::-webkit-scrollbar { display: none; }
-      .outreach-reel-track { animation: none; }
-      .outreach-reel-clone { display: none; }
-      .outreach-photo-card { scroll-snap-align: start; width: 210px; }
       .arc-stage { height: clamp(420px, 64svh, 510px); }
       .arc-cursor-dot { display: none; }
 
@@ -2857,243 +2976,263 @@
     </div>
   </section>
 
-  <!-- 06 // COMMUNITY AWARD PROOF: ARGUS IN SCHOOLS (COMPACT ANIMATED ARCHIVE) -->
-  <section class="sec sec-outreach reveal" id="outreach" aria-labelledby="outreachHeading">
-    <div class="outreach-header-flex">
-      <div>
-        <div class="outreach-top-tags">
-          <span class="sec-tag" style="color:var(--lime);border-color:var(--lime);">06 // Community Award Proof</span>
-          <span class="outreach-stat-badge">1540+ STUDENTS MENTORED</span>
-        </div>
-        <h2 id="outreachHeading" class="d h2" style="color:var(--white);margin-bottom:4px;">
-          ARGUS IN <span style="color:var(--lime);">SCHOOLS.</span>
-        </h2>
-        <p style="font-size:clamp(13.5px,1.25vw,15.5px);color:#ddd5f0;max-width:650px;line-height:1.45;">
-          Taking our robot from arenas into classrooms across Delhi — live demos, programming, AI &amp; careers (PDF p. 9/11/14 document 1000+ reach; team total now <b>1540+ students</b>).
-        </p>
+  <!-- 06 // AWARDS & COMMUNITY CIRCUIT: EVERY FLAG, EARNED ON CAMERA -->
+  <section class="sec sec-outreach reveal" id="outreach" data-view="circuit" aria-labelledby="outreachHeading">
+    <div class="outreach-top-bar">
+      <span class="outreach-tag-lime">04 // AWARDS &amp; COMMUNITY</span>
+      <span class="outreach-tag-paper">TEAM 012 · ID 298 · NRL 2026</span>
+    </div>
+
+    <h2 id="outreachHeading" class="outreach-v2-title">
+      EVERY FLAG,
+      <span class="vio">EARNED ON CAMERA.</span>
+    </h2>
+
+    <div class="outreach-sub-controls">
+      <div class="outreach-subline" id="outreachSubline">
+        EIGHT SCHOOL SESSIONS — EACH ONE FILMED. <span class="hl-lime" id="outreachSubPill">SCROLL THE ROUTE</span> · EVERY CHECKPOINT PLAYS ITS OWN FILM.
       </div>
-      <div class="outreach-kpi-strip" aria-label="Outreach proof summary metrics">
-        <div class="outreach-kpi-pill">
-          <div class="outreach-kpi-num" data-count-to="1540" data-count-suffix="+">1540+</div>
-          <div class="outreach-kpi-lbl">Students Mentored</div>
+      <div class="outreach-controls">
+        <div class="outreach-view-switch" role="tablist" aria-label="Outreach layout mode">
+          <button type="button" class="view-tab-btn is-active" data-outreach-mode="circuit" role="tab" aria-selected="true">CIRCUIT VIEW</button>
+          <button type="button" class="view-tab-btn" data-outreach-mode="indexed" role="tab" aria-selected="false">INDEXED PLAYER</button>
         </div>
-        <div class="outreach-kpi-pill">
-          <div class="outreach-kpi-num" data-count-to="8" data-count-pad="2">08</div>
-          <div class="outreach-kpi-lbl">40s School Videos</div>
-        </div>
-        <div class="outreach-kpi-pill">
-          <div class="outreach-kpi-num" data-count-to="16" data-count-pad="2">16</div>
-          <div class="outreach-kpi-lbl">Raw Field Photos</div>
-        </div>
+        <button type="button" class="route-scroll-btn" id="scrollRouteBtn">SCROLL THE ROUTE →</button>
       </div>
     </div>
 
-    <!-- Compact Animated Checkpoint Route (PDF p. 14: Schools -> Winter Bootcamp) -->
-    <div class="outreach-checkpoint-track" id="outreachCheckpoints" aria-label="School outreach progression to Winter Bootcamp">
-      <div class="cp-head">
-        <span class="m" style="color:var(--lime);font-weight:700;">OUTREACH CIRCUIT ROUTE · SCHOOLS ➔ WINTER BOOTCAMP</span>
-        <span class="m" style="color:var(--grey-label);">CLICK ANY STOP</span>
-      </div>
-      <div class="cp-rail-wrap" aria-hidden="true">
-        <div class="cp-rail-fill"></div>
-        <div class="cp-rail-pulse"></div>
-      </div>
-      <div class="cp-steps-grid">
-        <button type="button" class="cp-step" onclick="openVideoModal('1bHYMejEbAgfgLmQZsHGY4cENUZLRr1JT', 'CM SHRI School, Rohini Sector 17 — Outreach Video (40s)')">
-          <div class="cp-step-top"><span>STOP 01</span><span class="cp-node" aria-hidden="true"></span></div>
-          <div class="cp-step-title">CM SHRI Sec 17</div>
-          <div class="cp-step-sub">Auditorium Session ▶</div>
-        </button>
-        <button type="button" class="cp-step" onclick="openVideoModal('1X3uHOiV-EP7m5Wr3ngek6obThU2p2bLY', 'CM SHRI School, Rohini Sector 18 — Outreach Video (40s)')">
-          <div class="cp-step-top"><span>STOP 02</span><span class="cp-node" aria-hidden="true"></span></div>
-          <div class="cp-step-title">CM SHRI Sec 18</div>
-          <div class="cp-step-sub">Live Robot Demo ▶</div>
-        </button>
-        <button type="button" class="cp-step" onclick="openVideoModal('1AaBP-nOfU79w5MjeWtw5H2mjHFQcZv3Z', 'Sector 15 Co-Ed School — Outreach Video (40s)')">
-          <div class="cp-step-top"><span>STOP 03</span><span class="cp-node" aria-hidden="true"></span></div>
-          <div class="cp-step-title">Sec 15 Co-Ed</div>
-          <div class="cp-step-sub">Hardware &amp; AI ▶</div>
-        </button>
-        <a href="#outreachGrid" class="cp-step">
-          <div class="cp-step-top"><span>STOP 04</span><span class="cp-node" aria-hidden="true"></span></div>
-          <div class="cp-step-title">4 Rohini Stops</div>
-          <div class="cp-step-sub">PV · Kohat · Prahladpur · S8 ↓</div>
-        </a>
-        <button type="button" class="cp-step" onclick="openVideoModal('1j88Ns4wfcSZF9KZ-X6nQHARLqVTOO7ND', 'Titiksha School — Outreach Video (40s)')">
-          <div class="cp-step-top"><span>STOP 05</span><span class="cp-node" aria-hidden="true"></span></div>
-          <div class="cp-step-title">Titiksha School</div>
-          <div class="cp-step-sub">Portfolio Venue ▶</div>
-        </button>
-        <a href="#sessions" class="cp-step is-bootcamp">
-          <div class="cp-step-top"><span style="color:var(--lime);">NEXT STAGE</span><span class="cp-node" aria-hidden="true"></span></div>
-          <div class="cp-step-title">Winter Bootcamp</div>
-          <div class="cp-step-sub" style="color:#f0ffd0;">20–25 Dec · ₹0 Free ➔</div>
-        </a>
+    <!-- V2A: HORIZONTAL FLAG CIRCUIT -->
+    <div class="flag-circuit-bleed" id="flagCircuitBleed">
+      <div class="flag-route-base" aria-hidden="true"></div>
+      <div class="flag-route-draw" aria-hidden="true"></div>
+
+      <div class="flag-strip" id="flagStrip" aria-label="Scrollable 8-school outreach flag circuit">
+        <article class="flag-card" style="--stagger:0;" data-idx="0">
+          <div class="flag-pole-row">
+            <div class="flag-pole-group">
+              <svg class="flag-svg" viewBox="0 0 44 54" aria-hidden="true"><line x1="4" y1="2" x2="4" y2="54" stroke="#0E0E0C" stroke-width="2.5"/><polygon points="4,4 40,14 4,24" fill="#C6FF33" stroke="#0E0E0C" stroke-width="2"/></svg>
+              <span class="flag-lbl">FLAG 01</span>
+            </div>
+          </div>
+          <div class="flag-card-box">
+            <div class="flag-media" onclick="openVideoModal('1bHYMejEbAgfgLmQZsHGY4cENUZLRr1JT', 'FLAG 01 — SEC 17 (0:51)')">
+              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_01_sec17.webp" src="assets/outreach/loop_01_sec17.mp4"></video>
+              <button type="button" class="flag-play-chip" aria-label="Play SEC 17 outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
+              <span class="flag-dur">0:51</span>
+            </div>
+            <div class="flag-card-body">
+              <div class="flag-meta" data-base-meta="SESSION 01 · LOOPS IN VIEW">SESSION 01 · LOOPS IN VIEW</div>
+              <h3 class="flag-school">SEC 17</h3>
+              <a href="https://drive.google.com/file/d/1bHYMejEbAgfgLmQZsHGY4cENUZLRr1JT/view" target="_blank" rel="noopener noreferrer" class="flag-watch-link">WATCH FILM ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="flag-card" style="--stagger:1;" data-idx="1">
+          <div class="flag-pole-row">
+            <div class="flag-pole-group">
+              <svg class="flag-svg" viewBox="0 0 44 54" aria-hidden="true"><line x1="4" y1="2" x2="4" y2="54" stroke="#0E0E0C" stroke-width="2.5"/><polygon points="4,4 40,14 4,24" fill="#7D39EB" stroke="#0E0E0C" stroke-width="2"/></svg>
+              <span class="flag-lbl">FLAG 02</span>
+            </div>
+          </div>
+          <div class="flag-card-box">
+            <div class="flag-media" onclick="openVideoModal('1X3uHOiV-EP7m5Wr3ngek6obThU2p2bLY', 'FLAG 02 — SEC 18 (0:53)')">
+              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_02_sec18.webp" src="assets/outreach/loop_02_sec18.mp4"></video>
+              <button type="button" class="flag-play-chip" aria-label="Play SEC 18 outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
+              <span class="flag-dur">0:53</span>
+            </div>
+            <div class="flag-card-body">
+              <div class="flag-meta" data-base-meta="SESSION 02 · LOOPS IN VIEW">SESSION 02 · LOOPS IN VIEW</div>
+              <h3 class="flag-school">SEC 18</h3>
+              <a href="https://drive.google.com/file/d/1X3uHOiV-EP7m5Wr3ngek6obThU2p2bLY/view" target="_blank" rel="noopener noreferrer" class="flag-watch-link">WATCH FILM ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="flag-card" style="--stagger:2;" data-idx="2">
+          <div class="flag-pole-row">
+            <div class="flag-pole-group">
+              <svg class="flag-svg" viewBox="0 0 44 54" aria-hidden="true"><line x1="4" y1="2" x2="4" y2="54" stroke="#0E0E0C" stroke-width="2.5"/><polygon points="4,4 40,14 4,24" fill="#C6FF33" stroke="#0E0E0C" stroke-width="2"/></svg>
+              <span class="flag-lbl">FLAG 03</span>
+            </div>
+          </div>
+          <div class="flag-card-box">
+            <div class="flag-media" onclick="openVideoModal('1AaBP-nOfU79w5MjeWtw5H2mjHFQcZv3Z', 'FLAG 03 — SEC 15 (0:50)')">
+              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_03_sec15.webp" src="assets/outreach/loop_03_sec15.mp4"></video>
+              <button type="button" class="flag-play-chip" aria-label="Play SEC 15 outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
+              <span class="flag-dur">0:50</span>
+            </div>
+            <div class="flag-card-body">
+              <div class="flag-meta" data-base-meta="SESSION 03 · LOOPS IN VIEW">SESSION 03 · LOOPS IN VIEW</div>
+              <h3 class="flag-school">SEC 15</h3>
+              <a href="https://drive.google.com/file/d/1AaBP-nOfU79w5MjeWtw5H2mjHFQcZv3Z/view" target="_blank" rel="noopener noreferrer" class="flag-watch-link">WATCH FILM ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="flag-card" style="--stagger:3;" data-idx="3">
+          <div class="flag-pole-row">
+            <div class="flag-pole-group">
+              <svg class="flag-svg" viewBox="0 0 44 54" aria-hidden="true"><line x1="4" y1="2" x2="4" y2="54" stroke="#0E0E0C" stroke-width="2.5"/><polygon points="4,4 40,14 4,24" fill="#7D39EB" stroke="#0E0E0C" stroke-width="2"/></svg>
+              <span class="flag-lbl">FLAG 04</span>
+            </div>
+          </div>
+          <div class="flag-card-box">
+            <div class="flag-media" onclick="openVideoModal('10jpL_MEzIX1rgMrekarr1_JLiNZlsS_q', 'FLAG 04 — PRASHANT VIHAR (0:40)')">
+              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_04_prashant_vihar.webp" src="assets/outreach/loop_04_prashant_vihar.mp4"></video>
+              <button type="button" class="flag-play-chip" aria-label="Play PRASHANT VIHAR outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
+              <span class="flag-dur">0:40</span>
+            </div>
+            <div class="flag-card-body">
+              <div class="flag-meta" data-base-meta="SESSION 04 · LOOPS IN VIEW">SESSION 04 · LOOPS IN VIEW</div>
+              <h3 class="flag-school">PRASHANT VIHAR</h3>
+              <a href="https://drive.google.com/file/d/10jpL_MEzIX1rgMrekarr1_JLiNZlsS_q/view" target="_blank" rel="noopener noreferrer" class="flag-watch-link">WATCH FILM ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="flag-card" style="--stagger:4;" data-idx="4">
+          <div class="flag-pole-row">
+            <div class="flag-pole-group">
+              <svg class="flag-svg" viewBox="0 0 44 54" aria-hidden="true"><line x1="4" y1="2" x2="4" y2="54" stroke="#0E0E0C" stroke-width="2.5"/><polygon points="4,4 40,14 4,24" fill="#C6FF33" stroke="#0E0E0C" stroke-width="2"/></svg>
+              <span class="flag-lbl">FLAG 05</span>
+            </div>
+          </div>
+          <div class="flag-card-box">
+            <div class="flag-media" onclick="openVideoModal('1_h51VyI3semcj_EyGTfVEmSNQGvnFD-u', 'FLAG 05 — SEC 8 (0:40)')">
+              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_05_sec8.webp" src="assets/outreach/loop_05_sec8.mp4"></video>
+              <button type="button" class="flag-play-chip" aria-label="Play SEC 8 outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
+              <span class="flag-dur">0:40</span>
+            </div>
+            <div class="flag-card-body">
+              <div class="flag-meta" data-base-meta="SESSION 05 · LOOPS IN VIEW">SESSION 05 · LOOPS IN VIEW</div>
+              <h3 class="flag-school">SEC 8</h3>
+              <a href="https://drive.google.com/file/d/1_h51VyI3semcj_EyGTfVEmSNQGvnFD-u/view" target="_blank" rel="noopener noreferrer" class="flag-watch-link">WATCH FILM ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="flag-card" style="--stagger:5;" data-idx="5">
+          <div class="flag-pole-row">
+            <div class="flag-pole-group">
+              <svg class="flag-svg" viewBox="0 0 44 54" aria-hidden="true"><line x1="4" y1="2" x2="4" y2="54" stroke="#0E0E0C" stroke-width="2.5"/><polygon points="4,4 40,14 4,24" fill="#7D39EB" stroke="#0E0E0C" stroke-width="2"/></svg>
+              <span class="flag-lbl">FLAG 06</span>
+            </div>
+          </div>
+          <div class="flag-card-box">
+            <div class="flag-media" onclick="openVideoModal('1CSIyH5izjZs0yYnN-8LUQ6jHKJ7Vq418', 'FLAG 06 — KOHAT ENCLAVE (0:40)')">
+              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_06_kohat_enclave.webp" src="assets/outreach/loop_06_kohat_enclave.mp4"></video>
+              <button type="button" class="flag-play-chip" aria-label="Play KOHAT ENCLAVE outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
+              <span class="flag-dur">0:40</span>
+            </div>
+            <div class="flag-card-body">
+              <div class="flag-meta" data-base-meta="SESSION 06 · LOOPS IN VIEW">SESSION 06 · LOOPS IN VIEW</div>
+              <h3 class="flag-school">KOHAT ENCLAVE</h3>
+              <a href="https://drive.google.com/file/d/1CSIyH5izjZs0yYnN-8LUQ6jHKJ7Vq418/view" target="_blank" rel="noopener noreferrer" class="flag-watch-link">WATCH FILM ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="flag-card" style="--stagger:6;" data-idx="6">
+          <div class="flag-pole-row">
+            <div class="flag-pole-group">
+              <svg class="flag-svg" viewBox="0 0 44 54" aria-hidden="true"><line x1="4" y1="2" x2="4" y2="54" stroke="#0E0E0C" stroke-width="2.5"/><polygon points="4,4 40,14 4,24" fill="#C6FF33" stroke="#0E0E0C" stroke-width="2"/></svg>
+              <span class="flag-lbl">FLAG 07</span>
+            </div>
+          </div>
+          <div class="flag-card-box">
+            <div class="flag-media" onclick="openVideoModal('1GSBjSi67Ok03w97tSapRkWyuw-WZttrn', 'FLAG 07 — PRAHLADPUR (0:40)')">
+              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_07_prahladpur.webp" src="assets/outreach/loop_07_prahladpur.mp4"></video>
+              <button type="button" class="flag-play-chip" aria-label="Play PRAHLADPUR outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
+              <span class="flag-dur">0:40</span>
+            </div>
+            <div class="flag-card-body">
+              <div class="flag-meta" data-base-meta="SESSION 07 · LOOPS IN VIEW">SESSION 07 · LOOPS IN VIEW</div>
+              <h3 class="flag-school">PRAHLADPUR</h3>
+              <a href="https://drive.google.com/file/d/1GSBjSi67Ok03w97tSapRkWyuw-WZttrn/view" target="_blank" rel="noopener noreferrer" class="flag-watch-link">WATCH FILM ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="flag-card" style="--stagger:7;" data-idx="7">
+          <div class="flag-pole-row">
+            <div class="flag-pole-group">
+              <svg class="flag-svg" viewBox="0 0 44 54" aria-hidden="true"><line x1="4" y1="2" x2="4" y2="54" stroke="#0E0E0C" stroke-width="2.5"/><polygon points="4,4 40,14 4,24" fill="#7D39EB" stroke="#0E0E0C" stroke-width="2"/></svg>
+              <span class="flag-lbl">FLAG 08</span>
+            </div>
+          </div>
+          <div class="flag-card-box">
+            <div class="flag-media" onclick="openVideoModal('1j88Ns4wfcSZF9KZ-X6nQHARLqVTOO7ND', 'FLAG 08 — TITIKSHA (0:40)')">
+              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_08_titiksha.webp" src="assets/outreach/loop_08_titiksha.mp4"></video>
+              <button type="button" class="flag-play-chip" aria-label="Play TITIKSHA outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
+              <span class="flag-dur">0:40</span>
+            </div>
+            <div class="flag-card-body">
+              <div class="flag-meta" data-base-meta="SESSION 08 · LOOPS IN VIEW">SESSION 08 · LOOPS IN VIEW</div>
+              <h3 class="flag-school">TITIKSHA</h3>
+              <a href="https://drive.google.com/file/d/1j88Ns4wfcSZF9KZ-X6nQHARLqVTOO7ND/view" target="_blank" rel="noopener noreferrer" class="flag-watch-link">WATCH FILM ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
 
-    <!-- Compact 4x2 School Video Proof Tiles -->
-    <div class="mobile-swipe-hint"><span>8 SCHOOL SESSIONS</span><span>SWIPE CARDS ➔</span></div>
-    <div class="school-grid" id="outreachGrid" aria-label="School-by-school outreach video archive">
-      <button type="button" class="school-tile" onclick="openVideoModal('1bHYMejEbAgfgLmQZsHGY4cENUZLRr1JT', 'CM SHRI School, Rohini Sector 17 — Outreach Video (40s)')">
-        <img src="assets/outreach/s17_stage_robot.webp" class="school-tile-bg" alt="ARGUS presenters with competition robot at CM SHRI School, Rohini Sector 17" loading="lazy" decoding="async">
-        <div class="school-tile-scrim" aria-hidden="true"></div>
-        <div class="school-tile-hud">
-          <div class="school-tile-top"><span class="school-pill-meta">PDF P. 14 · 40S</span><span class="school-pill-play">▶ PLAY</span></div>
-          <div class="school-name">CM SHRI School, Rohini Sector 17</div>
-        </div>
-      </button>
-
-      <button type="button" class="school-tile" onclick="openVideoModal('1X3uHOiV-EP7m5Wr3ngek6obThU2p2bLY', 'CM SHRI School, Rohini Sector 18 — Outreach Video (40s)')">
-        <img src="assets/outreach/p18_live_robot.webp" class="school-tile-bg" alt="Competition robot floor demo at CM SHRI School, Rohini Sector 18" loading="lazy" decoding="async">
-        <div class="school-tile-scrim" aria-hidden="true"></div>
-        <div class="school-tile-hud">
-          <div class="school-tile-top"><span class="school-pill-meta">PDF P. 14 · 40S</span><span class="school-pill-play">▶ PLAY</span></div>
-          <div class="school-name">CM SHRI School, Rohini Sector 18</div>
-        </div>
-      </button>
-
-      <button type="button" class="school-tile" onclick="openVideoModal('1AaBP-nOfU79w5MjeWtw5H2mjHFQcZv3Z', 'Sector 15 Co-Ed School — Outreach Video (40s)')">
-        <img src="assets/outreach/s17_team_teachers.webp" class="school-tile-bg" alt="ARGUS mentors and school faculty group photograph" loading="lazy" decoding="async">
-        <div class="school-tile-scrim" aria-hidden="true"></div>
-        <div class="school-tile-hud">
-          <div class="school-tile-top"><span class="school-pill-meta">PDF P. 14 · 40S</span><span class="school-pill-play">▶ PLAY</span></div>
-          <div class="school-name">Sector 15 Co-Ed School</div>
-        </div>
-      </button>
-
-      <button type="button" class="school-tile" onclick="openVideoModal('1j88Ns4wfcSZF9KZ-X6nQHARLqVTOO7ND', 'Titiksha School — Outreach Video (40s)')">
-        <span class="school-tile-tag" aria-hidden="true">TITIKSHA</span>
-        <div class="school-tile-scrim" aria-hidden="true"></div>
-        <div class="school-tile-hud">
-          <div class="school-tile-top"><span class="school-pill-meta">PDF P. 14 · 40S</span><span class="school-pill-play">▶ PLAY</span></div>
-          <div class="school-name">Titiksha School</div>
-        </div>
-      </button>
-
-      <button type="button" class="school-tile" onclick="openVideoModal('10jpL_MEzIX1rgMrekarr1_JLiNZlsS_q', 'Prashant Vihar — Outreach Video v4 (40s)')">
-        <span class="school-tile-tag" aria-hidden="true">PRASHANT</span>
-        <div class="school-tile-scrim" aria-hidden="true"></div>
-        <div class="school-tile-hud">
-          <div class="school-tile-top"><span class="school-pill-meta">V4 · 40S 1080P</span><span class="school-pill-play">▶ PLAY</span></div>
-          <div class="school-name">Prashant Vihar</div>
-        </div>
-      </button>
-
-      <button type="button" class="school-tile" onclick="openVideoModal('1CSIyH5izjZs0yYnN-8LUQ6jHKJ7Vq418', 'Kohat Enclave — Outreach Video v1 (40s)')">
-        <span class="school-tile-tag" aria-hidden="true">KOHAT</span>
-        <div class="school-tile-scrim" aria-hidden="true"></div>
-        <div class="school-tile-hud">
-          <div class="school-tile-top"><span class="school-pill-meta">V1 · 40S 1080P</span><span class="school-pill-play">▶ PLAY</span></div>
-          <div class="school-name">Kohat Enclave</div>
-        </div>
-      </button>
-
-      <button type="button" class="school-tile" onclick="openVideoModal('1GSBjSi67Ok03w97tSapRkWyuw-WZttrn', 'Prahladpur — Outreach Video v1 (40s)')">
-        <span class="school-tile-tag" aria-hidden="true">PRAHLADPUR</span>
-        <div class="school-tile-scrim" aria-hidden="true"></div>
-        <div class="school-tile-hud">
-          <div class="school-tile-top"><span class="school-pill-meta">V1 · 40S 1080P</span><span class="school-pill-play">▶ PLAY</span></div>
-          <div class="school-name">Prahladpur</div>
-        </div>
-      </button>
-
-      <button type="button" class="school-tile" onclick="openVideoModal('1_h51VyI3semcj_EyGTfVEmSNQGvnFD-u', 'Sector 8 — Outreach Video v1 (40s)')">
-        <span class="school-tile-tag" aria-hidden="true">SECTOR 8</span>
-        <div class="school-tile-scrim" aria-hidden="true"></div>
-        <div class="school-tile-hud">
-          <div class="school-tile-top"><span class="school-pill-meta">V1 · 40S 1080P</span><span class="school-pill-play">▶ PLAY</span></div>
-          <div class="school-name">Sector 8</div>
-        </div>
-      </button>
-    </div>
-
-    <!-- Animated Auto-Gliding 16-Photo Field Filmstrip -->
-    <div class="outreach-reel-shell" id="outreachReelShell">
-      <div class="outreach-reel-hdr">
-        <span class="m" style="color:var(--lime);font-weight:700;">RAW DRIVE PHOTO REEL · ALL 16 VERIFIED FRAMES (HOVER OR CLICK TO ZOOM)</span>
-        <button type="button" class="reel-toggle-btn" id="reelToggleBtn" aria-pressed="false">❚❚ PAUSE REEL</button>
-      </div>
-      <div class="outreach-reel-wrap">
-        <div class="outreach-reel-track" id="outreachReelTrack">
-          <div class="outreach-reel-group">
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_stage_robot.webp', 'CM SHRI Sec 17 — Live Competition Robot #298 On Stage')">
-              <div class="outreach-photo-media"><img src="assets/outreach/s17_stage_robot.webp" alt="Three ARGUS presenters on school stage demonstrating competition robot #298" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">01 · Robot #298 On Stage</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/p18_live_robot.webp', 'CM SHRI Sec 18 — Live Robot #012 Pickup Demonstration')">
-              <div class="outreach-photo-media"><img src="assets/outreach/p18_live_robot.webp" alt="ARGUS competition robot #012 picking up game object at CM SHRI Sec 18" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">02 · Sec 18 Robot Demo</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_auditorium_wide.webp', 'CM SHRI Sec 17 — Packed School Auditorium')">
-              <div class="outreach-photo-media"><img src="assets/outreach/s17_auditorium_wide.webp" alt="Wide view of students filling the school auditorium during ARGUS robotics outreach" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">03 · Full Auditorium</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_presenters_stage.webp', 'Outreach Keynote — We Don’t Just Build Robots, We Build Solutions')">
-              <div class="outreach-photo-media"><img src="assets/outreach/s17_presenters_stage.webp" alt="Two ARGUS speakers presenting engineering solutions on stage" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">04 · We Build Solutions</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_modules_slide.webp', 'Outreach Curriculum — Basics, Electronics, Programming & CAD')">
-              <div class="outreach-photo-media"><img src="assets/outreach/s17_modules_slide.webp" alt="Presenter explaining Basics, Electronics, Programming, and CAD modules" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">05 · 4 Robotics Modules</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_numbers_auditorium.webp', 'Interactive Session — By The Numbers Presentation')">
-              <div class="outreach-photo-media"><img src="assets/outreach/s17_numbers_auditorium.webp" alt="Students watching By The Numbers robotics briefing" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">06 · By The Numbers</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_team_slide.webp', 'Engineering Walkthrough — Competition Strategy & Team Structure')">
-              <div class="outreach-photo-media"><img src="assets/outreach/s17_team_slide.webp" alt="ARGUS speaker presenting match alliance strategy on screen" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">07 · Strategy Briefing</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_achievements_slide.webp', 'Achievements Showcase — 1st Regional Championship & 106 Score')">
-              <div class="outreach-photo-media"><img src="assets/outreach/s17_achievements_slide.webp" alt="Speakers pointing to Our Achievements 1st place and 106 high score slide" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">08 · Awards Deck</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_students_seated.webp', 'Engaged Students — Interactive Session Audience')">
-              <div class="outreach-photo-media"><img src="assets/outreach/s17_students_seated.webp" alt="Rows of uniformed school students listening intently during outreach" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">09 · Student Audience</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_teacher_auditorium.webp', 'School Faculty Coordination & Q&A Dialogue')">
-              <div class="outreach-photo-media"><img src="assets/outreach/s17_teacher_auditorium.webp" alt="Host school teacher addressing students with microphone during Q&A" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">10 · Faculty &amp; Q&amp;A</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/s17_team_teachers.webp', 'ARGUS Mentors & Host School Faculty Group Photo')">
-              <div class="outreach-photo-media"><img src="assets/outreach/s17_team_teachers.webp" alt="ARGUS outreach team with host school teachers and students" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">11 · Team &amp; Faculty</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/p17_podium.webp', 'CM SHRI Sec 17 — Podium Introduction')">
-              <div class="outreach-photo-media"><img src="assets/outreach/p17_podium.webp" alt="ARGUS presenter speaking from auditorium podium during Sector 17 session" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">12 · Sec 17 Podium</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/p17_student_quote.webp', 'CM SHRI Sec 17 Student Reflection — Interactive & Engaging')">
-              <div class="outreach-photo-media"><img src="assets/outreach/p17_student_quote.webp" alt="CM SHRI Sector 17 students interviewed after the session" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">13 · Sec 17 Student Quote</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/p18_student_quote.webp', 'CM SHRI Sec 18 Student Reflection — Inspiring Robotics Program')">
-              <div class="outreach-photo-media"><img src="assets/outreach/p18_student_quote.webp" alt="CM SHRI Sector 18 students sharing that the program was inspiring" loading="lazy" decoding="async"></div>
-              <div class="outreach-photo-cap">14 · Sec 18 Student Quote</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/cover_outreach_robot.webp', 'Official NRL Outreach Visual — Competition Hardware Poster')">
-              <div class="outreach-photo-media"><img src="assets/outreach/cover_outreach_robot.webp" alt="ARGUS NRL Outreach visual featuring acrylic chassis robot closeup" loading="lazy" decoding="async" style="object-position:center 68%;"></div>
-              <div class="outreach-photo-cap">15 · NRL Robot Visual</div>
-            </button>
-            <button type="button" class="outreach-photo-card" onclick="openLightbox('assets/outreach/cover_outreach_presenter.webp', 'Official NRL Outreach Visual — Student Speaker Frame')">
-              <div class="outreach-photo-media"><img src="assets/outreach/cover_outreach_presenter.webp" alt="ARGUS NRL Outreach visual highlighting student mentor at CM SHRI Sec 17" loading="lazy" decoding="async" style="object-position:center 65%;"></div>
-              <div class="outreach-photo-cap">16 · NRL Speaker Visual</div>
-            </button>
+    <!-- V2B: ALTERNATE INDEXED PLAYER VIEW -->
+    <div class="v2b-grid" id="outreachIndexedView" aria-label="Indexed checkpoint player">
+      <div class="v2b-player-col">
+        <div class="v2b-player-box">
+          <div class="v2b-video-stage">
+            <video id="v2bMainVideo" class="v2b-main-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_01_sec17.webp" src="assets/outreach/loop_01_sec17.mp4"></video>
+            <div class="v2b-now-chip" id="v2bNowChip">● NOW LOOPING · SEC 17</div>
+            <div class="v2b-progress-track" aria-hidden="true"><div class="v2b-progress-bar" id="v2bProgressBar"></div></div>
+          </div>
+          <div class="v2b-player-bar">
+            <div class="v2b-active-title" id="v2bActiveTitle">FLAG 01 — SEC 17</div>
+            <div class="v2b-player-actions">
+              <button type="button" class="v2b-sound-btn" id="v2bSoundBtn">SOUND: OFF</button>
+              <button type="button" class="v2b-full-btn" id="v2bModalBtn">WATCH FULL FILM ↗</button>
+            </div>
           </div>
         </div>
       </div>
+
+      <div class="v2b-index-list" id="v2bIndexList">
+        <button type="button" class="v2b-row is-active" data-idx="0"><span class="v2b-row-left"><span class="v2b-row-num">01</span><span class="v2b-row-name">SEC 17</span></span><span class="v2b-row-meta">0:51 ↗</span></button>
+        <button type="button" class="v2b-row" data-idx="1"><span class="v2b-row-left"><span class="v2b-row-num">02</span><span class="v2b-row-name">SEC 18</span></span><span class="v2b-row-meta">0:53 ↗</span></button>
+        <button type="button" class="v2b-row" data-idx="2"><span class="v2b-row-left"><span class="v2b-row-num">03</span><span class="v2b-row-name">SEC 15</span></span><span class="v2b-row-meta">0:50 ↗</span></button>
+        <button type="button" class="v2b-row" data-idx="3"><span class="v2b-row-left"><span class="v2b-row-num">04</span><span class="v2b-row-name">PRASHANT VIHAR</span></span><span class="v2b-row-meta">0:40 ↗</span></button>
+        <button type="button" class="v2b-row" data-idx="4"><span class="v2b-row-left"><span class="v2b-row-num">05</span><span class="v2b-row-name">SEC 8</span></span><span class="v2b-row-meta">0:40 ↗</span></button>
+        <button type="button" class="v2b-row" data-idx="5"><span class="v2b-row-left"><span class="v2b-row-num">06</span><span class="v2b-row-name">KOHAT ENCLAVE</span></span><span class="v2b-row-meta">0:40 ↗</span></button>
+        <button type="button" class="v2b-row" data-idx="6"><span class="v2b-row-left"><span class="v2b-row-num">07</span><span class="v2b-row-name">PRAHLADPUR</span></span><span class="v2b-row-meta">0:40 ↗</span></button>
+        <button type="button" class="v2b-row" data-idx="7"><span class="v2b-row-left"><span class="v2b-row-num">08</span><span class="v2b-row-name">TITIKSHA</span></span><span class="v2b-row-meta">0:40 ↗</span></button>
+        <div class="v2b-row is-target"><span class="v2b-row-left"><span class="v2b-row-num">09</span><span class="v2b-row-name" style="color:#7D39EB;">NRL COMMUNITY AWARD</span></span><span class="v2b-row-meta">TARGET</span></div>
+      </div>
     </div>
 
-    <!-- Competition & Brand Films (Compact Play-on-Click Bar) -->
-    <div class="films-bar" aria-label="ARGUS Documentary and Showcase Films">
-      <div class="m" style="color:var(--lime);font-weight:700;">DOCUMENTARY FILMS · ON DEMAND STREAMING</div>
-      <div class="films-btns">
-        <button type="button" class="film-btn" onclick="openVideoModal('11mRiXdfzMBaQa1VIR78KqggchiN7nEni', 'Road to Glory — Full Film (4m32 · 720p)')">▶ Road to Glory (4m32)</button>
-        <button type="button" class="film-btn" onclick="openVideoModal('1pzb45ImmFGiP9SBhhrC7VQLmAvAds9Sl', 'Road to Glory — Festival Cut (4m29)')">▶ Road to Glory Cut (4m29)</button>
-        <button type="button" class="film-btn" onclick="openVideoModal('1fnJnN_txzUW0_NFkCCK5qbNAe2FsxtP_', 'Neon Blade — Reference Edit (49s)')">▶ Neon Blade Edit (49s)</button>
+    <!-- FLAG 09 DASHED TARGET BANNER -->
+    <div class="flag09-bar">
+      <div class="flag09-left">
+        <svg class="flag09-svg" viewBox="0 0 34 44" aria-hidden="true">
+          <line x1="4" y1="2" x2="4" y2="44" stroke="#0E0E0C" stroke-width="2.5"/>
+          <polygon points="4,4 32,12 4,20" fill="none" stroke="#0E0E0C" stroke-width="2" stroke-dasharray="3 3"/>
+        </svg>
+        <div>
+          <div class="flag09-title">FLAG 09 — <span class="vio">NRL COMMUNITY AWARD</span></div>
+          <div class="flag09-sub">NOT PLANTED YET. EVERY FILM ON THIS ROUTE IS THE CASE FOR IT.</div>
+        </div>
       </div>
+      <span class="flag09-target-chip">TARGET × IN PROGRESS</span>
+    </div>
+
+    <!-- BLACK STATS BAND -->
+    <div class="outreach-stats-band" aria-label="Outreach circuit totals">
+      <span class="outreach-stat-item"><span data-count-to="1540" data-count-comma="1" data-count-suffix="+">1,540+</span> STUDENTS</span>
+      <span class="outreach-stat-dot" aria-hidden="true">·</span>
+      <span class="outreach-stat-item"><span data-count-to="10">10</span> SCHOOLS</span>
+      <span class="outreach-stat-dot" aria-hidden="true">·</span>
+      <span class="outreach-stat-item"><span data-count-to="8">8</span> FILMS</span>
+      <span class="outreach-stat-dot" aria-hidden="true">·</span>
+      <span class="outreach-stat-item"><span data-count-to="1">1</span> FLAG TO GO</span>
     </div>
   </section>
 
@@ -3632,51 +3771,165 @@
     revealEls.forEach(el => revObs.observe(el));
   } else revealEls.forEach(el => el.classList.add('in-view'));
 
-  // 3B. Smooth Stat Count-Up & Outreach Checkpoint Beam Activation
-  (function initCountersAndCheckpoints() {
+  // 3B. Awards & Community Flag Circuit + Stat Count-Ups + Video View Observers
+  (function initOutreachCircuit() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cpTrack = document.getElementById('outreachCheckpoints');
-    if (cpTrack) {
+    const section = document.getElementById('outreach');
+    const bleed = document.getElementById('flagCircuitBleed');
+    const strip = document.getElementById('flagStrip');
+    const cards = Array.from(document.querySelectorAll('.flag-card'));
+    const scrollBtn = document.getElementById('scrollRouteBtn');
+    const modeBtns = document.querySelectorAll('[data-outreach-mode]');
+
+    const FILMS = [
+      { flag: 'FLAG 01', school: 'SEC 17', dur: '0:51', id: '1bHYMejEbAgfgLmQZsHGY4cENUZLRr1JT', src: 'assets/outreach/loop_01_sec17.mp4', poster: 'assets/outreach/poster_01_sec17.webp' },
+      { flag: 'FLAG 02', school: 'SEC 18', dur: '0:53', id: '1X3uHOiV-EP7m5Wr3ngek6obThU2p2bLY', src: 'assets/outreach/loop_02_sec18.mp4', poster: 'assets/outreach/poster_02_sec18.webp' },
+      { flag: 'FLAG 03', school: 'SEC 15', dur: '0:50', id: '1AaBP-nOfU79w5MjeWtw5H2mjHFQcZv3Z', src: 'assets/outreach/loop_03_sec15.mp4', poster: 'assets/outreach/poster_03_sec15.webp' },
+      { flag: 'FLAG 04', school: 'PRASHANT VIHAR', dur: '0:40', id: '10jpL_MEzIX1rgMrekarr1_JLiNZlsS_q', src: 'assets/outreach/loop_04_prashant_vihar.mp4', poster: 'assets/outreach/poster_04_prashant_vihar.webp' },
+      { flag: 'FLAG 05', school: 'SEC 8', dur: '0:40', id: '1_h51VyI3semcj_EyGTfVEmSNQGvnFD-u', src: 'assets/outreach/loop_05_sec8.mp4', poster: 'assets/outreach/poster_05_sec8.webp' },
+      { flag: 'FLAG 06', school: 'KOHAT ENCLAVE', dur: '0:40', id: '1CSIyH5izjZs0yYnN-8LUQ6jHKJ7Vq418', src: 'assets/outreach/loop_06_kohat_enclave.mp4', poster: 'assets/outreach/poster_06_kohat_enclave.webp' },
+      { flag: 'FLAG 07', school: 'PRAHLADPUR', dur: '0:40', id: '1GSBjSi67Ok03w97tSapRkWyuw-WZttrn', src: 'assets/outreach/loop_07_prahladpur.mp4', poster: 'assets/outreach/poster_07_prahladpur.webp' },
+      { flag: 'FLAG 08', school: 'TITIKSHA', dur: '0:40', id: '1j88Ns4wfcSZF9KZ-X6nQHARLqVTOO7ND', src: 'assets/outreach/loop_08_titiksha.mp4', poster: 'assets/outreach/poster_08_titiksha.webp' },
+    ];
+
+    // 1. Scroll-driven route line draw tied to vertical scroll through #outreach
+    function updateRouteDraw() {
+      if (!bleed || !section) return;
+      if (reduced) { bleed.style.setProperty('--route-p', '1'); return; }
+      const r = section.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const p = Math.min(1, Math.max(0.14, (vh * 0.85 - r.top) / (Math.max(380, r.height) * 0.72)));
+      bleed.style.setProperty('--route-p', p.toFixed(3));
+    }
+    if (section && bleed) {
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(() => { updateRouteDraw(); ticking = false; });
+          ticking = true;
+        }
+      }, { passive: true });
+      updateRouteDraw();
+    }
+
+    // 2. Flag planting + Card rise + Replay on re-entry + >=50% Video autoplay
+    if (cards.length) {
       if (reduced || !('IntersectionObserver' in window)) {
-        cpTrack.classList.add('is-active');
+        cards.forEach(c => c.classList.add('is-planted'));
       } else {
-        const cpObs = new IntersectionObserver((entries) => {
+        const plantObs = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
-            if (entry.isIntersecting) { cpTrack.classList.add('is-active'); cpObs.unobserve(cpTrack); }
+            entry.target.classList.toggle('is-planted', entry.isIntersecting);
           });
-        }, { threshold: 0.15 });
-        cpObs.observe(cpTrack);
+        }, { threshold: 0.12 });
+        cards.forEach(c => plantObs.observe(c));
+
+        const vidObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const card = entry.target;
+            const v = card.querySelector('.flag-video');
+            const meta = card.querySelector('.flag-meta');
+            if (!v) return;
+            if (entry.isIntersecting) {
+              v.play().then(() => {
+                card.classList.add('is-looping');
+                if (meta) meta.textContent = meta.dataset.baseMeta.replace('LOOPS IN VIEW', 'NOW PLAYING');
+              }).catch(() => {});
+            } else {
+              v.pause();
+              card.classList.remove('is-looping');
+              if (meta) meta.textContent = meta.dataset.baseMeta;
+            }
+          });
+        }, { threshold: 0.5 });
+        cards.forEach(c => vidObs.observe(c));
       }
     }
 
-    // Seamless horizontal reel clone & pause control
-    const reelTrack = document.getElementById('outreachReelTrack');
-    const reelShell = document.getElementById('outreachReelShell');
-    const reelToggle = document.getElementById('reelToggleBtn');
-    if (reelTrack && reelShell) {
-      const firstGroup = reelTrack.querySelector('.outreach-reel-group');
-      if (firstGroup) {
-        const clone = firstGroup.cloneNode(true);
-        clone.classList.add('outreach-reel-clone');
-        clone.setAttribute('aria-hidden', 'true');
-        clone.querySelectorAll('button').forEach(btn => btn.setAttribute('tabindex', '-1'));
-        reelTrack.appendChild(clone);
-      }
-      if (reelToggle) {
-        reelToggle.addEventListener('click', () => {
-          const paused = reelShell.classList.toggle('is-paused');
-          reelToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-          reelToggle.textContent = paused ? '▶ RESUME REEL' : '❚❚ PAUSE REEL';
+    // 3. Drag-to-scroll & "SCROLL THE ROUTE ->" button on desktop
+    if (strip) {
+      let down = false, startX = 0, scrollStart = 0;
+      strip.addEventListener('pointerdown', e => {
+        if (e.target.closest('a, button, video') || e.pointerType === 'touch') return;
+        down = true; startX = e.clientX; scrollStart = strip.scrollLeft;
+        strip.classList.add('is-dragging');
+      });
+      window.addEventListener('pointermove', e => {
+        if (!down) return;
+        strip.scrollLeft = scrollStart - (e.clientX - startX);
+      });
+      window.addEventListener('pointerup', () => { down = false; strip.classList.remove('is-dragging'); });
+      scrollBtn?.addEventListener('click', () => {
+        strip.scrollBy({ left: 320, behavior: reduced ? 'auto' : 'smooth' });
+      });
+    }
+
+    // 4. V2A / V2B View Switcher + Big Sticky Indexed Player
+    const v2bVideo = document.getElementById('v2bMainVideo');
+    const v2bNow = document.getElementById('v2bNowChip');
+    const v2bTitle = document.getElementById('v2bActiveTitle');
+    const v2bBar = document.getElementById('v2bProgressBar');
+    const v2bSound = document.getElementById('v2bSoundBtn');
+    const v2bModal = document.getElementById('v2bModalBtn');
+    const v2bRows = document.querySelectorAll('#v2bIndexList .v2b-row[data-idx]');
+    let activeIdx = 0;
+
+    function selectIndexedFilm(idx) {
+      const f = FILMS[idx];
+      if (!f || !v2bVideo) return;
+      activeIdx = idx;
+      v2bRows.forEach(r => r.classList.toggle('is-active', Number(r.dataset.idx) === idx));
+      v2bVideo.poster = f.poster;
+      v2bVideo.src = f.src;
+      v2bVideo.load();
+      if (!reduced) v2bVideo.play().catch(() => {});
+      if (v2bNow) v2bNow.textContent = `● NOW LOOPING · ${f.school}`;
+      if (v2bTitle) v2bTitle.textContent = `${f.flag} — ${f.school}`;
+      if (v2bBar) v2bBar.style.width = '0%';
+    }
+
+    v2bRows.forEach(r => {
+      r.addEventListener('click', () => selectIndexedFilm(Number(r.dataset.idx)));
+    });
+    v2bVideo?.addEventListener('timeupdate', () => {
+      if (!v2bBar || !v2bVideo.duration) return;
+      v2bBar.style.width = ((v2bVideo.currentTime / v2bVideo.duration) * 100).toFixed(1) + '%';
+    });
+    v2bSound?.addEventListener('click', () => {
+      if (!v2bVideo) return;
+      v2bVideo.muted = !v2bVideo.muted;
+      v2bSound.textContent = v2bVideo.muted ? 'SOUND: OFF' : 'SOUND: ON';
+    });
+    v2bModal?.addEventListener('click', () => {
+      const f = FILMS[activeIdx];
+      if (f) openVideoModal(f.id, `${f.flag} — ${f.school} (${f.dur})`);
+    });
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.outreachMode;
+        if (!section) return;
+        section.dataset.view = mode;
+        modeBtns.forEach(b => {
+          const active = b.dataset.outreachMode === mode;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
-      }
-    }
+        if (mode === 'indexed' && v2bVideo && !reduced) v2bVideo.play().catch(() => {});
+        else if (mode === 'circuit' && v2bVideo) v2bVideo.pause();
+        const subPill = document.getElementById('outreachSubPill');
+        if (subPill) subPill.textContent = mode === 'indexed' ? 'SELECT ANY CHECKPOINT' : 'SCROLL THE ROUTE';
+      });
+    });
 
+    // 5. Stat Count-Up Animation (1,540+ / 10 / 8 / 1 & Hero/Stats Strip)
     const counters = document.querySelectorAll('[data-count-to]');
     if (!counters.length || reduced || !('IntersectionObserver' in window)) return;
     function animateCounter(el) {
       const target = Number(el.dataset.countTo || 0);
       const suffix = el.dataset.countSuffix || '';
       const pad = Number(el.dataset.countPad || 0);
+      const comma = el.dataset.countComma === '1';
       if (!target) return;
       const start = performance.now();
       const duration = 900;
@@ -3684,7 +3937,8 @@
         const t = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 4);
         const val = Math.round(target * eased);
-        el.textContent = (pad ? String(val).padStart(pad, '0') : String(val)) + suffix;
+        const formatted = comma ? val.toLocaleString('en-US') : (pad ? String(val).padStart(pad, '0') : String(val));
+        el.textContent = formatted + suffix;
         if (t < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
