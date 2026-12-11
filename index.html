@@ -217,20 +217,24 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 0%;
+      width: 100%;
       height: 3.5px;
       background: linear-gradient(90deg, var(--violet) 0%, var(--lime) 100%);
       z-index: 250;
       pointer-events: none;
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
       box-shadow: 0 0 10px rgba(198, 255, 51, 0.65);
     }
 
-    /* 21st.dev TiltGlowCard Interactive Surface */
+    /* 21st.dev TiltGlowCard Interactive Surface (GPU layer promoted only during active pointer tilt) */
     .tilt-glow-card {
       position: relative;
       isolation: isolate;
-      transform-style: preserve-3d;
       transform: perspective(950px) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg)) scale3d(var(--s, 1), var(--s, 1), 1);
+    }
+    .tilt-glow-card.is-tilting {
       will-change: transform;
     }
 
@@ -606,9 +610,8 @@
     }
     .hero-topo-svg path {
       stroke-dasharray: 18 10;
-      animation: topoDrift 14s ease-in-out infinite;
+      opacity: 0.72;
     }
-    .hero-topo-svg path:nth-child(even) { animation-duration: 19s; animation-direction: reverse; }
 
     .hero-content > div:first-child > * {
       animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -663,9 +666,7 @@
       height: 100%;
       object-fit: cover;
       object-position: center 44%;
-      filter: contrast(1.08) saturate(1.12) brightness(0.86);
-      animation: heroKenBurns 18s ease-in-out infinite;
-      will-change: transform;
+      filter: contrast(1.06) brightness(0.88);
     }
     .hero-live-vignette {
       position: absolute;
@@ -2153,18 +2154,21 @@
     .arc-stage {
       position: relative;
       width: 100%;
-      height: clamp(500px, 80svh, 720px);
+      height: clamp(560px, 84svh, 760px);
       overflow: hidden;
       touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
+    }
+    @media (max-width: 639px) {
+      .arc-stage { height: clamp(540px, 76svh, 660px); }
     }
     .arc-header {
       position: relative;
       z-index: 5;
       max-width: 1448px;
       margin: 0 auto;
-      padding: clamp(26px, 5svh, 52px) var(--pad-x) 0;
+      padding: clamp(20px, 3.6svh, 40px) var(--pad-x) 0;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
@@ -2722,7 +2726,7 @@
       <div>
         <div class="hero-showcase-card" data-grid-avoid>
           <div class="hero-live-feed" role="button" tabindex="0" aria-label="Play Road to Glory ARGUS documentary film" onclick="openVideoModal('11mRiXdfzMBaQa1VIR78KqggchiN7nEni', 'Road to Glory — ARGUS Official Film (4m32 · 720p)')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVideoModal('11mRiXdfzMBaQa1VIR78KqggchiN7nEni', 'Road to Glory — ARGUS Official Film (4m32 · 720p)');}">
-            <img src="assets/images/regional-win/win_photo_05.jpeg" alt="Live NRL Delhi Regional Semi-Final Match 3 stadium view with four active robots competing and 263 to 170 on the arena screen" class="hero-live-img" decoding="async" fetchpriority="high">
+            <img src="assets/images/regional-win/thumb_05.webp" alt="Live NRL Delhi Regional Semi-Final Match 3 stadium view with four active robots competing and 263 to 170 on the arena screen" class="hero-live-img" decoding="async" fetchpriority="high">
             <div class="hero-live-vignette" aria-hidden="true"></div>
             <div class="hero-live-scan" aria-hidden="true"></div>
             <div class="hero-live-hud">
@@ -3112,7 +3116,7 @@
           </div>
           <div class="flag-card-box">
             <div class="flag-media" onclick="openVideoModal('1bHYMejEbAgfgLmQZsHGY4cENUZLRr1JT', 'FLAG 01 — SEC 17 (0:51)')">
-              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_01_sec17.webp" src="assets/outreach/loop_01_sec17.mp4"></video>
+              <video class="flag-video" muted loop playsinline preload="none" poster="assets/outreach/poster_01_sec17.webp" data-src="assets/outreach/loop_01_sec17.mp4"></video>
               <button type="button" class="flag-play-chip" aria-label="Play SEC 17 outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
               <span class="flag-dur">0:51</span>
             </div>
@@ -3133,7 +3137,7 @@
           </div>
           <div class="flag-card-box">
             <div class="flag-media" onclick="openVideoModal('1X3uHOiV-EP7m5Wr3ngek6obThU2p2bLY', 'FLAG 02 — SEC 18 (0:53)')">
-              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_02_sec18.webp" src="assets/outreach/loop_02_sec18.mp4"></video>
+              <video class="flag-video" muted loop playsinline preload="none" poster="assets/outreach/poster_02_sec18.webp" data-src="assets/outreach/loop_02_sec18.mp4"></video>
               <button type="button" class="flag-play-chip" aria-label="Play SEC 18 outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
               <span class="flag-dur">0:53</span>
             </div>
@@ -3154,7 +3158,7 @@
           </div>
           <div class="flag-card-box">
             <div class="flag-media" onclick="openVideoModal('1AaBP-nOfU79w5MjeWtw5H2mjHFQcZv3Z', 'FLAG 03 — SEC 15 (0:50)')">
-              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_03_sec15.webp" src="assets/outreach/loop_03_sec15.mp4"></video>
+              <video class="flag-video" muted loop playsinline preload="none" poster="assets/outreach/poster_03_sec15.webp" data-src="assets/outreach/loop_03_sec15.mp4"></video>
               <button type="button" class="flag-play-chip" aria-label="Play SEC 15 outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
               <span class="flag-dur">0:50</span>
             </div>
@@ -3175,7 +3179,7 @@
           </div>
           <div class="flag-card-box">
             <div class="flag-media" onclick="openVideoModal('10jpL_MEzIX1rgMrekarr1_JLiNZlsS_q', 'FLAG 04 — PRASHANT VIHAR (0:40)')">
-              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_04_prashant_vihar.webp" src="assets/outreach/loop_04_prashant_vihar.mp4"></video>
+              <video class="flag-video" muted loop playsinline preload="none" poster="assets/outreach/poster_04_prashant_vihar.webp" data-src="assets/outreach/loop_04_prashant_vihar.mp4"></video>
               <button type="button" class="flag-play-chip" aria-label="Play PRASHANT VIHAR outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
               <span class="flag-dur">0:40</span>
             </div>
@@ -3196,7 +3200,7 @@
           </div>
           <div class="flag-card-box">
             <div class="flag-media" onclick="openVideoModal('1_h51VyI3semcj_EyGTfVEmSNQGvnFD-u', 'FLAG 05 — SEC 8 (0:40)')">
-              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_05_sec8.webp" src="assets/outreach/loop_05_sec8.mp4"></video>
+              <video class="flag-video" muted loop playsinline preload="none" poster="assets/outreach/poster_05_sec8.webp" data-src="assets/outreach/loop_05_sec8.mp4"></video>
               <button type="button" class="flag-play-chip" aria-label="Play SEC 8 outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
               <span class="flag-dur">0:40</span>
             </div>
@@ -3217,7 +3221,7 @@
           </div>
           <div class="flag-card-box">
             <div class="flag-media" onclick="openVideoModal('1CSIyH5izjZs0yYnN-8LUQ6jHKJ7Vq418', 'FLAG 06 — KOHAT ENCLAVE (0:40)')">
-              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_06_kohat_enclave.webp" src="assets/outreach/loop_06_kohat_enclave.mp4"></video>
+              <video class="flag-video" muted loop playsinline preload="none" poster="assets/outreach/poster_06_kohat_enclave.webp" data-src="assets/outreach/loop_06_kohat_enclave.mp4"></video>
               <button type="button" class="flag-play-chip" aria-label="Play KOHAT ENCLAVE outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
               <span class="flag-dur">0:40</span>
             </div>
@@ -3238,7 +3242,7 @@
           </div>
           <div class="flag-card-box">
             <div class="flag-media" onclick="openVideoModal('1GSBjSi67Ok03w97tSapRkWyuw-WZttrn', 'FLAG 07 — PRAHLADPUR (0:40)')">
-              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_07_prahladpur.webp" src="assets/outreach/loop_07_prahladpur.mp4"></video>
+              <video class="flag-video" muted loop playsinline preload="none" poster="assets/outreach/poster_07_prahladpur.webp" data-src="assets/outreach/loop_07_prahladpur.mp4"></video>
               <button type="button" class="flag-play-chip" aria-label="Play PRAHLADPUR outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
               <span class="flag-dur">0:40</span>
             </div>
@@ -3259,7 +3263,7 @@
           </div>
           <div class="flag-card-box">
             <div class="flag-media" onclick="openVideoModal('1j88Ns4wfcSZF9KZ-X6nQHARLqVTOO7ND', 'FLAG 08 — TITIKSHA (0:40)')">
-              <video class="flag-video" muted loop playsinline preload="metadata" poster="assets/outreach/poster_08_titiksha.webp" src="assets/outreach/loop_08_titiksha.mp4"></video>
+              <video class="flag-video" muted loop playsinline preload="none" poster="assets/outreach/poster_08_titiksha.webp" data-src="assets/outreach/loop_08_titiksha.mp4"></video>
               <button type="button" class="flag-play-chip" aria-label="Play TITIKSHA outreach film with sound"><svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg></button>
               <span class="flag-dur">0:40</span>
             </div>
@@ -3618,12 +3622,17 @@
 <script>
   // 0. Scroll Progress Bar
   const scrollProgEl = document.getElementById('scrollProgress');
+  let scrollProgRaf = 0;
   function updateScrollProg() {
+    scrollProgRaf = 0;
     if (!scrollProgEl) return;
     const h = document.documentElement.scrollHeight - window.innerHeight;
-    scrollProgEl.style.width = h > 0 ? `${Math.min(100, (window.scrollY / h) * 100)}%` : '0%';
+    const ratio = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+    scrollProgEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
-  window.addEventListener('scroll', updateScrollProg, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!scrollProgRaf) scrollProgRaf = requestAnimationFrame(updateScrollProg);
+  }, { passive: true });
   updateScrollProg();
 
   // 1. Hero Canvas — 21st.dev GridPulse Interactive Spectrum Grid
@@ -3830,9 +3839,17 @@
         card.style.setProperty('--mx', m.mx.toFixed(1));
         card.style.setProperty('--my', m.my.toFixed(1));
         const done = !m.hover && Math.abs(m.rx) < 0.02 && Math.abs(m.ry) < 0.02 && Math.abs(m.s - 1) < 0.001;
-        m.raf = done ? 0 : requestAnimationFrame(tick);
+        if (done) {
+          card.classList.remove('is-tilting');
+          m.raf = 0;
+        } else {
+          m.raf = requestAnimationFrame(tick);
+        }
       }
-      function start() { if (!m.raf) m.raf = requestAnimationFrame(tick); }
+      function start() {
+        card.classList.add('is-tilting');
+        if (!m.raf) m.raf = requestAnimationFrame(tick);
+      }
 
       card.addEventListener('pointerenter', e => {
         if (e.pointerType === 'touch') return;
@@ -3938,6 +3955,7 @@
         }, { threshold: 0.12 });
         cards.forEach(c => plantObs.observe(c));
 
+        const activeVids = [];
         const vidObs = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             const card = entry.target;
@@ -3945,12 +3963,28 @@
             const meta = card.querySelector('.flag-meta');
             if (!v) return;
             if (entry.isIntersecting) {
+              if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src;
+              if (!activeVids.includes(v)) activeVids.push(v);
+              while (activeVids.length > 2) {
+                const oldV = activeVids.shift();
+                if (oldV && oldV !== v) {
+                  oldV.pause();
+                  const oldCard = oldV.closest('.flag-card');
+                  if (oldCard) {
+                    oldCard.classList.remove('is-looping');
+                    const oldMeta = oldCard.querySelector('.flag-meta');
+                    if (oldMeta) oldMeta.textContent = oldMeta.dataset.baseMeta;
+                  }
+                }
+              }
               v.play().then(() => {
                 card.classList.add('is-looping');
                 if (meta) meta.textContent = meta.dataset.baseMeta.replace('LOOPS IN VIEW', 'NOW PLAYING');
               }).catch(() => {});
             } else {
               v.pause();
+              const idx = activeVids.indexOf(v);
+              if (idx !== -1) activeVids.splice(idx, 1);
               card.classList.remove('is-looping');
               if (meta) meta.textContent = meta.dataset.baseMeta;
             }
@@ -4217,14 +4251,14 @@
     if (!pane || !el) return;
 
     const ITEMS = [
-      { image: 'assets/images/regional-win/win_photo_05.jpeg', title: 'SEMI-FINAL MATCH 3', short: 'SEMI-FINAL MATCH 3 · 263 VS 170', caption: 'Live arena broadcast 263 vs 170 on Thyagaraj Stadium floor.', fullCaption: 'Semi-Final Match 3 — Live arena broadcast 263 vs 170 on Thyagaraj Stadium floor.' },
-      { image: 'assets/images/regional-win/win_photo_09.jpeg', title: 'ROBOT #298 SCORING', short: 'ROBOT #298 · CORE STACK', caption: 'Placing red CORE onto scoring pole mid-match against #263.', fullCaption: 'Robot #298 Scoring — Placing red CORE onto scoring pole mid-match against #263.' },
-      { image: 'assets/images/regional-win/win_photo_10.jpeg', title: 'ALLIANCE FIELD DUEL', short: 'ALLIANCE DUEL · RAMP APPROACH', caption: 'Four robots contesting COREs around the red alliance ramp.', fullCaption: 'Alliance Field Duel — Four robots contesting COREs around the red alliance ramp.' },
-      { image: 'assets/images/regional-win/win_photo_11.jpeg', title: 'PRE-MATCH GRID', short: 'PRE-MATCH GRID · ALLIANCE LINEUP', caption: 'Drivers locked in with controllers behind red alliance bots.', fullCaption: 'Pre-Match Grid Lineup — Drivers locked in with controllers behind red alliance bots.' },
-      { image: 'assets/images/regional-win/win_photo_06.jpeg', title: 'DRIVE TEAM COMMS', short: 'DRIVE TEAM · LIVE TELEOP', caption: 'Real-time match communication between drivers and alliance.', fullCaption: 'Drive Team Callouts — Real-time match communication between drivers and alliance.' },
-      { image: 'assets/images/regional-win/win_photo_02.jpeg', title: 'MUMBAI QUALIFIED', short: 'MUMBAI NATIONALS · QUALIFIED', caption: 'Team 012 with Winner Regionals banner and Nationals screen.', fullCaption: 'Mumbai Qualified Stage — Team 012 with Winner Regionals banner and Nationals screen.' },
-      { image: 'assets/images/regional-win/win_photo_12.jpeg', title: 'CHAMPIONS CONFETTI', short: 'DELHI CHAMPIONS · 2-0 SWEEP', caption: 'Finals victory celebration with trophies on Thyagaraj floor.', fullCaption: 'Champions Confetti — Finals victory celebration with trophies on Thyagaraj floor.' },
-      { image: 'assets/images/regional-win/win_photo_13.jpeg', title: 'BRAND BUILDER AWARD', short: 'BRAND BUILDER · STAGE HONOUR', caption: 'On-stage award presentation for Team 012 ARGUS.', fullCaption: 'Brand Builder Award — On-stage award presentation for Team 012 ARGUS.' }
+      { image: 'assets/images/regional-win/win_photo_05.jpeg', thumb: 'assets/images/regional-win/thumb_05.webp', title: 'SEMI-FINAL MATCH 3', short: 'SEMI-FINAL MATCH 3 · 263 VS 170', caption: 'Live arena broadcast 263 vs 170 on Thyagaraj Stadium floor.', fullCaption: 'Semi-Final Match 3 — Live arena broadcast 263 vs 170 on Thyagaraj Stadium floor.' },
+      { image: 'assets/images/regional-win/win_photo_09.jpeg', thumb: 'assets/images/regional-win/thumb_09.webp', title: 'ROBOT #298 SCORING', short: 'ROBOT #298 · CORE STACK', caption: 'Placing red CORE onto scoring pole mid-match against #263.', fullCaption: 'Robot #298 Scoring — Placing red CORE onto scoring pole mid-match against #263.' },
+      { image: 'assets/images/regional-win/win_photo_10.jpeg', thumb: 'assets/images/regional-win/thumb_10.webp', title: 'ALLIANCE FIELD DUEL', short: 'ALLIANCE DUEL · RAMP APPROACH', caption: 'Four robots contesting COREs around the red alliance ramp.', fullCaption: 'Alliance Field Duel — Four robots contesting COREs around the red alliance ramp.' },
+      { image: 'assets/images/regional-win/win_photo_11.jpeg', thumb: 'assets/images/regional-win/thumb_11.webp', title: 'PRE-MATCH GRID', short: 'PRE-MATCH GRID · ALLIANCE LINEUP', caption: 'Drivers locked in with controllers behind red alliance bots.', fullCaption: 'Pre-Match Grid Lineup — Drivers locked in with controllers behind red alliance bots.' },
+      { image: 'assets/images/regional-win/win_photo_06.jpeg', thumb: 'assets/images/regional-win/thumb_06.webp', title: 'DRIVE TEAM COMMS', short: 'DRIVE TEAM · LIVE TELEOP', caption: 'Real-time match communication between drivers and alliance.', fullCaption: 'Drive Team Callouts — Real-time match communication between drivers and alliance.' },
+      { image: 'assets/images/regional-win/win_photo_02.jpeg', thumb: 'assets/images/regional-win/thumb_02.webp', title: 'MUMBAI QUALIFIED', short: 'MUMBAI NATIONALS · QUALIFIED', caption: 'Team 012 with Winner Regionals banner and Nationals screen.', fullCaption: 'Mumbai Qualified Stage — Team 012 with Winner Regionals banner and Nationals screen.' },
+      { image: 'assets/images/regional-win/win_photo_12.jpeg', thumb: 'assets/images/regional-win/thumb_12.webp', title: 'CHAMPIONS CONFETTI', short: 'DELHI CHAMPIONS · 2-0 SWEEP', caption: 'Finals victory celebration with trophies on Thyagaraj floor.', fullCaption: 'Champions Confetti — Finals victory celebration with trophies on Thyagaraj floor.' },
+      { image: 'assets/images/regional-win/win_photo_13.jpeg', thumb: 'assets/images/regional-win/thumb_13.webp', title: 'BRAND BUILDER AWARD', short: 'BRAND BUILDER · STAGE HONOUR', caption: 'On-stage award presentation for Team 012 ARGUS.', fullCaption: 'Brand Builder Award — On-stage award presentation for Team 012 ARGUS.' }
     ];
 
     let segBtns = [];
@@ -4255,7 +4289,7 @@
       fallbackEl.innerHTML = ITEMS.map((it) => `
         <button type="button" class="arc-fb-card" data-src="${it.image}" data-cap="${it.fullCaption.replace(/"/g, '&quot;')}">
           <div class="arc-fb-title">${it.title}</div>
-          <img src="${it.image}" alt="${it.title}" class="arc-fb-img" loading="lazy" decoding="async">
+          <img src="${it.thumb || it.image}" alt="${it.title}" class="arc-fb-img" loading="lazy" decoding="async">
           <div class="arc-fb-cap">${it.caption}</div>
         </button>
       `).join('');
@@ -4326,10 +4360,6 @@
       float edge = 1.0 - uReveal * 1.12;
       float shown = smoothstep(edge - 0.06, edge + 0.06, vUv.y);
       if (shown <= 0.0) discard;
-      vec2 split = vec2(uSplit, 0.0);
-      vec4 tc = texture(uText, vUv);
-      vec4 text = vec4(texture(uText, vUv + split).r, tc.g, texture(uText, vUv - split).b, tc.a);
-      text.a = max(text.a, max(text.r, text.b));
       vec2 px = vUv * uSize;
       vec2 hs = uImg.zw * 0.5;
       vec2 q = abs(px - (uImg.xy + hs)) - hs + uRadius;
@@ -4337,7 +4367,19 @@
       float inside = 1.0 - smoothstep(-0.75, 0.75, d);
       vec2 local = (px - uImg.xy) / max(uImg.zw, vec2(1.0));
       vec2 puv = photoUv(local);
-      vec3 photo = vec3(texture(uPhoto, puv + split * 1.4).r, texture(uPhoto, puv).g, texture(uPhoto, puv - split * 1.4).b);
+      bool hasSplit = abs(uSplit) > 0.0004;
+      vec4 text;
+      vec3 photo;
+      if (hasSplit) {
+        vec2 split = vec2(uSplit, 0.0);
+        vec4 tc = texture(uText, vUv);
+        text = vec4(texture(uText, vUv + split).r, tc.g, texture(uText, vUv - split).b, tc.a);
+        text.a = max(text.a, max(text.r, text.b));
+        photo = vec3(texture(uPhoto, puv + split * 1.4).r, texture(uPhoto, puv).g, texture(uPhoto, puv - split * 1.4).b);
+      } else {
+        text = texture(uText, vUv);
+        photo = texture(uPhoto, puv).rgb;
+      }
       vec4 col = vec4(photo, 1.0) * inside + text * (1.0 - inside);
       col.rgb *= 1.0 - vBack * 0.3;
       o = col * shown;
@@ -4362,8 +4404,8 @@
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { activateFallback(); return; }
 
-    const SX = 48;
-    const SY = 6;
+    const SX = 24;
+    const SY = 3;
     const verts = [];
     for (let j = 0; j <= SY; j++) {
       for (let i = 0; i <= SX; i++) verts.push(i / SX - 0.5, j / SY - 0.5);
@@ -4404,9 +4446,10 @@
     });
     const pictures = ITEMS.map((it) => {
       const img = new Image();
-      if (it.image.startsWith('http')) img.crossOrigin = 'anonymous';
+      const src = it.thumb || it.image;
+      if (src.startsWith('http')) img.crossOrigin = 'anonymous';
       img.decoding = 'async';
-      img.src = it.image;
+      img.src = src;
       return img;
     });
 
@@ -4427,7 +4470,7 @@
       }
     };
 
-    let W = 0, H = 0, dpr = 1;
+    let W = 0, H = 0, dpr = 1, panelCy = 0;
     let size = { w: 0, h: 0, img: 0, top: 0, name: 0, cap: 0, wrap: 0 };
     let gap = 0;
 
@@ -4475,25 +4518,33 @@
     };
     const paintAll = () => ITEMS.forEach((_, i) => paint(i));
 
+    const hdrEl = pane.querySelector('.arc-header');
     const layout = () => {
       W = pane.clientWidth;
       H = pane.clientHeight;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(1.5, window.devicePixelRatio || 1);
       el.width = Math.round(W * dpr);
       el.height = Math.round(H * dpr);
+      const paneRect = pane.getBoundingClientRect();
+      const hdrRect = hdrEl ? hdrEl.getBoundingClientRect() : null;
+      const hdrBottom = hdrRect ? Math.max(96, hdrRect.bottom - paneRect.top + 22) : 172;
+      const availH = Math.max(220, H - hdrBottom - 18);
       const phone = W < 640;
       const upright = !phone && W < 1024 && H > W;
+      const heightCoeff = 0.068 * 1.18 + 1 / ratio + 0.028 * 5.35;
+      const maxWByHeight = (availH * 0.86) / heightCoeff;
       const w = phone
-        ? Math.min(W * 0.8, 380)
+        ? Math.min(W * 0.8, 380, maxWByHeight)
         : upright
-          ? Math.min(W * 0.64, 560)
-          : Math.min(W * 0.36, 600, (H * 0.66) / (0.068 * 1.2 + 1 / ratio + 0.028 * 5.2));
-      const name = Math.max(w * 0.068, 22);
-      const cap = Math.max(w * 0.028, 11.5);
-      const wrap = phone ? w * 0.94 : w * 0.82;
+          ? Math.min(W * 0.64, 560, maxWByHeight)
+          : Math.min(W * 0.36, 600, maxWByHeight);
+      const name = Math.max(w * 0.068, 20);
+      const cap = Math.max(w * 0.028, 11);
+      const wrap = phone ? w * 0.94 : w * 0.84;
       const top = name * 1.18;
       const img = w / ratio;
       size = { w, h: top + img + cap * (1.15 + 1.4 * 3), img, top, name, cap, wrap };
+      panelCy = hdrBottom + availH * 0.5 - H * 0.5;
       gap = phone ? 14 : upright ? 18 : 22;
       paintAll();
     };
@@ -4560,7 +4611,7 @@
       gl.uniform4f(U.img, 0, size.top, size.w, size.img);
       gl.uniform1f(U.radius, 10);
 
-      const cy = H * (W < 640 ? 0.16 : 0.13);
+      const cy = panelCy;
       hovered = -1;
       hits.length = 0;
       let cursorMoving = false;
@@ -4725,7 +4776,7 @@
         const b = pane.getBoundingClientRect();
         const tx = e.clientX - b.left - b.width / 2;
         const ty = e.clientY - b.top - b.height / 2;
-        const top = H * (W < 640 ? 0.16 : 0.13) - size.h / 2 + size.top;
+        const top = panelCy - size.h / 2 + size.top;
         const hit = hits.find((h) => Math.abs(tx - h.x) < size.w / 2 && ty > top && ty < top + size.img);
         if (hit) at = hit.i;
       }
@@ -5166,7 +5217,7 @@
     if (!wrap) return;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(wrap.clientWidth, wrap.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.04;
@@ -5294,8 +5345,16 @@
 
     document.getElementById('cadResetBtn').addEventListener('click', () => selectStop(5));
 
+    let robotRaf = 0;
+    function wakeRobot() {
+      if (!robotRaf && isVisible) robotRaf = requestAnimationFrame(animate);
+    }
+
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => { isVisible = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(wrap);
+      new IntersectionObserver(entries => {
+        isVisible = entries[0].isIntersecting;
+        if (isVisible) wakeRobot();
+      }, { threshold: 0.05 }).observe(wrap);
     }
 
     function syncRobotViewportSize() {
@@ -5304,7 +5363,7 @@
       camera.fov = asp < 1.15 ? 44 : 32;
       camera.aspect = asp;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setSize(wrap.clientWidth, wrap.clientHeight);
     }
     if ('ResizeObserver' in window) new ResizeObserver(syncRobotViewportSize).observe(wrap);
@@ -5346,7 +5405,7 @@
     }
 
     function animate(now) {
-      requestAnimationFrame(animate);
+      robotRaf = 0;
       if (!isVisible) return;
       if (targetCamPos && targetLookAt) {
         camera.position.lerp(targetCamPos, 0.09);
@@ -5360,8 +5419,9 @@
       controls.update();
       updateCalloutOverlay(now);
       renderer.render(scene, camera);
+      if (isVisible) robotRaf = requestAnimationFrame(animate);
     }
-    requestAnimationFrame(animate);
+    wakeRobot();
   })();
 
   /* ============================================================
@@ -5391,7 +5451,7 @@
     }
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(wrap.clientWidth, wrap.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
@@ -6353,16 +6413,33 @@
     const resetBtnEl = document.getElementById('btnArenaReset');
     if (resetBtnEl) resetBtnEl.addEventListener('click', (e) => { e.currentTarget.blur(); resetArenaState(false); });
 
+    let arenaRaf = 0;
+    function wakeArena() {
+      if (!arenaRaf && (isVisible || shell.classList.contains('is-pseudo-fs'))) {
+        lastTime = performance.now();
+        arenaRaf = requestAnimationFrame(tick);
+      }
+    }
+
     function handleResize() {
       if (!wrap.clientWidth || !wrap.clientHeight) return;
       camera.aspect = wrap.clientWidth / wrap.clientHeight;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      wakeArena();
     }
 
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => { isVisible = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(wrap);
+      new IntersectionObserver(entries => {
+        isVisible = entries[0].isIntersecting;
+        if (isVisible) wakeArena();
+      }, { threshold: 0.05 }).observe(wrap);
+    }
+    if ('MutationObserver' in window) {
+      new MutationObserver(() => {
+        if (shell.classList.contains('is-pseudo-fs')) wakeArena();
+      }).observe(shell, { attributes: true, attributeFilter: ['class'] });
     }
     if ('ResizeObserver' in window) new ResizeObserver(handleResize).observe(wrap);
     window.addEventListener('resize', handleResize);
@@ -6374,7 +6451,7 @@
     const elevEl = document.getElementById('hudElevVal');
 
     function tick(now) {
-      requestAnimationFrame(tick);
+      arenaRaf = 0;
       if (!isVisible && !shell.classList.contains('is-pseudo-fs')) { lastTime = now; return; }
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
@@ -6536,8 +6613,11 @@
 
       orbit.update();
       renderer.render(scene, camera);
+      if (isVisible || shell.classList.contains('is-pseudo-fs')) {
+        arenaRaf = requestAnimationFrame(tick);
+      }
     }
-    requestAnimationFrame(tick);
+    wakeArena();
   }
   initArenaSimulator();
 </script>
