@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ARGUS Bootcamp Admin Console (/admin/bootcamp)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Big+Shoulders+Stencil+Display:wght@800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F6F0;
+      --ink: #0E0E0C;
+      --lime: #C6FF33;
+      --violet: #7D39EB;
+      --white: #FFFFFF;
+      --mono: 'JetBrains Mono', monospace;
+      --display: 'Big Shoulders Stencil Display', Impact, sans-serif;
+      --body: 'Archivo', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      padding: 20px clamp(14px, 3vw, 32px) 48px;
+    }
+    .wrap { max-width: 1380px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; border-bottom: 2.5px solid var(--ink); margin-bottom: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .tag {
+      background: var(--lime); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+      padding: 4px 10px; font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase;
+    }
+    .h1 {
+      font-family: var(--display); font-size: clamp(34px, 4.5vw, 52px);
+      font-weight: 900; line-height: 0.9; margin: 0; text-transform: uppercase;
+    }
+    .btn {
+      background: var(--white); color: var(--ink); border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink); padding: 8px 13px; font-family: var(--mono);
+      font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover:not(:disabled) { background: var(--lime); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-violet { background: var(--violet); color: #fff; }
+    .btn-violet:hover:not(:disabled) { background: var(--ink); color: var(--lime); }
+    .btn-lime { background: var(--lime); }
+    .login-box {
+      max-width: 440px; margin: 60px auto; background: var(--white);
+      border: 2.5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 26px;
+    }
+    .input {
+      width: 100%; padding: 10px 12px; border: 2px solid var(--ink);
+      font-family: var(--mono); font-size: 13px; background: var(--white);
+    }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .card {
+      background: var(--white); border: 2.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: 14px;
+    }
+    .kpi-num { font-family: var(--display); font-size: 40px; font-weight: 900; line-height: 0.9; }
+    .kpi-lbl { font-family: var(--mono); font-size: 10px; font-weight: 700; color: #555; text-transform: uppercase; margin-top: 6px; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .panel-title {
+      font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--violet); margin-bottom: 10px;
+    }
+    .table-wrap {
+      background: var(--white); border: 2.5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+      overflow-x: auto; margin-top: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11px; }
+    th, td { padding: 9px 10px; border-bottom: 1.5px solid #e2dfd5; text-align: left; vertical-align: top; }
+    th { background: var(--ink); color: var(--lime); font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+    tr:hover td { background: #FAF9F4; }
+    .status-pill {
+      display: inline-block; padding: 2px 7px; border: 1.5px solid var(--ink);
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+    }
+    .st-sent { background: var(--lime); color: var(--ink); }
+    .st-failed { background: #fee2e2; color: #991b1b; border-color: #991b1b; }
+    .st-queued { background: #fef3c7; color: #92400e; }
+    .st-bounced { background: var(--ink); color: #fff; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 18px;
+    }
+    .filter-tabs { display: inline-flex; border: 2px solid var(--ink); background: var(--white); }
+    .filter-tab {
+      border: 0; background: transparent; padding: 7px 12px; font-family: var(--mono);
+      font-size: 10.5px; font-weight: 700; cursor: pointer; text-transform: uppercase;
+    }
+    .filter-tab + .filter-tab { border-left: 2px solid var(--ink); }
+    .filter-tab.active { background: var(--ink); color: var(--lime); }
+    .test-box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    pre.resp-box {
+      margin: 10px 0 0; padding: 10px; background: #141412; color: var(--lime);
+      font-family: var(--mono); font-size: 11px; overflow-x: auto; max-height: 150px;
+    }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <span class="tag">/ADMIN/BOOTCAMP</span>
+      <h1 class="h1">ARGUS Bootcamp Control</h1>
+      <span id="storeModeBadge" class="tag" style="background:#fff;">LOCKED</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a href="/" class="btn">← Public Site</a>
+      <a id="sheetLinkBtn" href="https://docs.google.com/spreadsheets/d/1QoD3fPnfCb9pCTjHWLarINunFBGE_2wUAYzlyzzPJcE/edit" target="_blank" rel="noopener noreferrer" class="btn">Open Google Sheet ↗</a>
+      <button type="button" id="refreshBtn" class="btn" style="display:none;">↻ Refresh</button>
+      <button type="button" id="logoutBtn" class="btn" style="display:none;">Lock Console</button>
+    </div>
+  </div>
+
+  <!-- AUTH GATE -->
+  <div id="loginGate" class="login-box">
+    <div class="panel-title">ADMIN AUTHENTICATION</div>
+    <p style="font-size:13.5px;line-height:1.5;margin-top:0;">Enter the server <code>ADMIN_DASHBOARD_PASSWORD</code> to view live sheet rows, attribution funnel, email controls, and CSV export.</p>
+    <form id="loginForm">
+      <label for="adminPassInput" style="display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;margin-bottom:6px;">ADMIN PASSWORD</label>
+      <input type="password" id="adminPassInput" class="input" required placeholder="••••••••••••">
+      <div id="loginErr" style="color:#b91c1c;font-family:var(--mono);font-size:11px;font-weight:700;margin-top:8px;"></div>
+      <button type="submit" class="btn btn-lime" style="width:100%;justify-content:center;margin-top:12px;">Unlock Dashboard ➔</button>
+    </form>
+  </div>
+
+  <!-- DASHBOARD BODY -->
+  <div id="dashContent" style="display:none;">
+    <div class="kpi-grid" id="summaryKpis"></div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="panel-title">FUNNEL CONVERSION (7 DAYS VS 30 DAYS)</div>
+        <div class="table-wrap" style="margin-top:0;box-shadow:none;">
+          <table>
+            <thead>
+              <tr><th>Window</th><th>Visitors</th><th>Form Views</th><th>Starts</th><th>Submissions</th><th>Conv %</th></tr>
+            </thead>
+            <tbody id="windowFunnelBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-title">TEST EMAIL &amp; DIGEST DIAGNOSTICS</div>
+        <div class="test-box">
+          <input type="email" id="testEmailInput" class="input" style="flex:1;min-width:210px;" value="alokmishra.one@gmail.com" placeholder="recipient@domain.com">
+          <button type="button" id="sendTestBtn" class="btn btn-violet">Send Test Email</button>
+          <button type="button" id="sendDigestBtn" class="btn">Send Daily Digest Now</button>
+        </div>
+        <pre id="providerRespOut" class="resp-box">Provider response output will appear here...</pre>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <div class="panel-title">ATTRIBUTION BREAKDOWN BY UTM_SOURCE &amp; REFERRER (NO PII)</div>
+      <div class="table-wrap" style="margin-top:0;box-shadow:none;">
+        <table>
+          <thead>
+            <tr><th>UTM Source</th><th>Referrer</th><th>Visitors</th><th>Form Starts</th><th>Registrations</th><th>Emails Sent</th><th>WA Clicks</th></tr>
+          </thead>
+          <tbody id="attributionBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-tabs" role="tablist">
+        <button type="button" class="filter-tab active" data-filter="all">All Rows (<span id="cntAll">0</span>)</button>
+        <button type="button" class="filter-tab" data-filter="failed">Failed Only (<span id="cntFailed">0</span>)</button>
+        <button type="button" class="filter-tab" data-filter="queued">Queued (<span id="cntQueued">0</span>)</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" id="resendAllBtn" class="btn btn-violet">↻ Resend All Failed</button>
+        <button type="button" id="exportCsvBtn" class="btn btn-lime">⬇ Export Full CSV</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID / Created IST</th>
+            <th>Registrant</th>
+            <th>School / City / Class</th>
+            <th>UTM / Referrer / Path</th>
+            <th>Email Status</th>
+            <th>Sent Time / ID</th>
+            <th>WA Click</th>
+            <th>Attempts / Error</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="registrantsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PASS_KEY = 'argus_admin_pass';
+  let currentFilter = 'all';
+  let lastData = null;
+
+  function escHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[ch]);
+  }
+
+  function getPass() {
+    return sessionStorage.getItem(PASS_KEY) || '';
+  }
+
+  async function apiCall(method, query = '', body = null) {
+    const res = await fetch('/api/admin-bootcamp' + query, {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-password': getPass()
+      },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const text = await res.text();
+    let json = {};
+    try { json = JSON.parse(text); } catch (_) { json = { ok: false, raw: text }; }
+    return { status: res.status, ok: res.ok && json.ok !== false, data: json, rawText: text };
+  }
+
+  function renderDashboard(data) {
+    lastData = data;
+    document.getElementById('loginGate').style.display = 'none';
+    document.getElementById('dashContent').style.display = 'block';
+    document.getElementById('refreshBtn').style.display = 'inline-flex';
+    document.getElementById('logoutBtn').style.display = 'inline-flex';
+    document.getElementById('storeModeBadge').textContent = `SOURCE: ${String(data.storeMode || 'sheet').toUpperCase()}`;
+    if (data.sheetUrl) document.getElementById('sheetLinkBtn').href = data.sheetUrl;
+
+    const s = data.summary || {};
+    document.getElementById('summaryKpis').innerHTML = [
+      ['Total Registrations', s.total || 0, '#C6FF33'],
+      ['Emails Sent', s.sent || 0, '#fff'],
+      ['Emails Failed', s.failed || 0, s.failed ? '#fee2e2' : '#fff'],
+      ['Queued', s.queued || 0, '#fff'],
+      ['WhatsApp Clicks', s.whatsappClicks || 0, '#fff'],
+      ['Unsubscribed', s.unsubscribed || 0, '#fff'],
+    ].map(([lbl, val, bg]) => `
+      <div class="card" style="background:${bg};">
+        <div class="kpi-num">${escHtml(val)}</div>
+        <div class="kpi-lbl">${escHtml(lbl)}</div>
+      </div>
+    `).join('');
+
+    const w7 = data.windows?.last7d || {};
+    const w30 = data.windows?.last30d || {};
+    document.getElementById('windowFunnelBody').innerHTML = [
+      ['Last 7 Days', w7],
+      ['Last 30 Days', w30],
+    ].map(([label, w]) => `
+      <tr>
+        <td><b>${escHtml(label)}</b></td>
+        <td>${escHtml(w.visitors ?? 0)}</td>
+        <td>${escHtml(w.formViews ?? 0)}</td>
+        <td>${escHtml(w.formStarts ?? 0)}</td>
+        <td><b>${escHtml(w.submissions ?? 0)}</b></td>
+        <td>${escHtml(w.conversionRate ?? 0)}%</td>
+      </tr>
+    `).join('');
+
+    const br = data.breakdown || [];
+    document.getElementById('attributionBody').innerHTML = br.length
+      ? br.map(b => `
+          <tr>
+            <td><b>${escHtml(b.utm_source)}</b></td>
+            <td>${escHtml(b.referrer)}</td>
+            <td>${escHtml(b.visitors)}</td>
+            <td>${escHtml(b.form_starts)}</td>
+            <td><b>${escHtml(b.registrations)}</b></td>
+            <td>${escHtml(b.sent)}</td>
+            <td>${escHtml(b.whatsapp_clicks)}</td>
+          </tr>
+        `).join('')
+      : '<tr><td colspan="7">No attributed funnel traffic yet.</td></tr>';
+
+    const rows = data.rows || [];
+    document.getElementById('cntAll').textContent = rows.length;
+    document.getElementById('cntFailed').textContent = rows.filter(r => r.email_status === 'failed').length;
+    document.getElementById('cntQueued').textContent = rows.filter(r => r.email_status === 'queued').length;
+    renderTableRows(rows);
+  }
+
+  function renderTableRows(rows) {
+    const filtered = rows.filter(r => currentFilter === 'all' || r.email_status === currentFilter);
+    const bodyEl = document.getElementById('registrantsBody');
+    if (!filtered.length) {
+      bodyEl.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;">No registrants matching filter.</td></tr>';
+      return;
+    }
+    bodyEl.innerHTML = filtered.slice().reverse().map(r => {
+      const st = r.email_status || 'queued';
+      const unsub = String(r.unsubscribed || '').toLowerCase() === 'true';
+      return `
+        <tr>
+          <td><b>${escHtml(r.id)}</b><br><span style="color:#666;">${escHtml(r.created_at_ist)}</span></td>
+          <td><b>${escHtml(r.full_name)}</b><br>${escHtml(r.email)}<br>${escHtml(r.phone)}</td>
+          <td>${escHtml(r.school || '—')}<br>${escHtml(r.city || '—')} &middot; ${escHtml(r.class_year || '—')}</td>
+          <td>utm: <b>${escHtml(r.utm_source || '(direct)')}</b> / ${escHtml(r.utm_medium || '—')}<br>ref: ${escHtml(r.referrer || '—')}<br>path: ${escHtml(r.landing_path || '/')}</td>
+          <td><span class="status-pill st-${escHtml(st)}">${escHtml(st)}</span>${unsub ? '<br><span class="status-pill st-bounced" style="margin-top:4px;">UNSUB</span>' : ''}</td>
+          <td>${escHtml(r.email_sent_at || '—')}<br><span style="color:#666;font-size:10px;">${escHtml(r.email_provider_id || '')}</span></td>
+          <td>${escHtml(r.whatsapp_clicked_at || 'Not yet')}</td>
+          <td>Try #${escHtml(r.email_attempts || '0')}${r.email_error ? `<br><span style="color:#991b1b;">${escHtml(r.email_error)}</span>` : ''}</td>
+          <td><button type="button" class="btn" data-resend-id="${escHtml(r.id)}" ${unsub ? 'disabled title="Unsubscribed"' : ''}>↻ Resend</button></td>
+        </tr>
+      `;
+    }).join('');
+
+    bodyEl.querySelectorAll('[data-resend-id]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        const resp = await apiCall('POST', '', { action: 'resend', id: btn.dataset.resendId });
+        document.getElementById('providerRespOut').textContent = JSON.stringify(resp.data, null, 2);
+        await loadDashboard();
+      });
+    });
+  }
+
+  async function loadDashboard() {
+    const res = await apiCall('GET');
+    if (res.status === 401 || res.status === 503) {
+      sessionStorage.removeItem(PASS_KEY);
+      document.getElementById('loginGate').style.display = 'block';
+      document.getElementById('dashContent').style.display = 'none';
+      document.getElementById('loginErr').textContent = res.data?.error || 'Unauthorized';
+      return false;
+    }
+    if (res.ok) {
+      renderDashboard(res.data);
+      return true;
+    }
+    return false;
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const pass = document.getElementById('adminPassInput').value.trim();
+    sessionStorage.setItem(PASS_KEY, pass);
+    document.getElementById('loginErr').textContent = '';
+    await loadDashboard();
+  });
+
+  document.getElementById('refreshBtn').addEventListener('click', loadDashboard);
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    sessionStorage.removeItem(PASS_KEY);
+    location.reload();
+  });
+
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      currentFilter = tab.dataset.filter;
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.toggle('active', t === tab));
+      if (lastData) renderTableRows(lastData.rows || []);
+    });
+  });
+
+  document.getElementById('resendAllBtn').addEventListener('click', async () => {
+    const out = document.getElementById('providerRespOut');
+    out.textContent = 'Resending all failed rows sequentially...';
+    const resp = await apiCall('POST', '', { action: 'resend_all_failed' });
+    out.textContent = JSON.stringify(resp.data, null, 2);
+    await loadDashboard();
+  });
+
+  document.getElementById('sendTestBtn').addEventListener('click', async () => {
+    const out = document.getElementById('providerRespOut');
+    const to = document.getElementById('testEmailInput').value.trim();
+    out.textContent = 'Sending test email...';
+    const resp = await apiCall('POST', '', { action: 'test_email', to });
+    out.textContent = JSON.stringify(resp.data, null, 2);
+  });
+
+  document.getElementById('sendDigestBtn').addEventListener('click', async () => {
+    const out = document.getElementById('providerRespOut');
+    out.textContent = 'Sending daily digest to alokmishra.one@gmail.com...';
+    const resp = await apiCall('POST', '', { action: 'send_digest' });
+    out.textContent = JSON.stringify(resp.data, null, 2);
+  });
+
+  document.getElementById('exportCsvBtn').addEventListener('click', async () => {
+    const res = await fetch('/api/admin-bootcamp?format=csv', {
+      headers: { 'x-admin-password': getPass() }
+    });
+    if (!res.ok) return;
+    const blob = await res.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'argus-bootcamp-registrations.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  if (getPass()) loadDashboard();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ARGUS × NRL 2026 — Engineering ideas into intelligent machines</title>
-  <meta name="description" content="ARGUS — NRL 2026 Regional Champions mentoring 1540+ students across Delhi school robotics outreach and hosting a free 5-day online robotics bootcamp from 20–25 December 2026.">
+  <meta name="description" content="ARGUS Robotics Bootcamp — 20 to 25 December 2026, free and online robotics sessions covering basics, programming, hardware, CAD, and integration.">
   <meta name="theme-color" content="#000000">
 
   <!-- Open Graph / Meta -->
@@ -51,8 +51,28 @@
   }
   </script>
 
-  <!-- Google Analytics 4 Ready: set GA_MEASUREMENT_ID in scripts/generate_site.py (e.g. "G-XXXXXXXXXX")
-       or paste the standard gtag.js script tags right here before pushing. -->
+  <!-- Google Analytics 4 (gtag.js) + Vercel Insights + Firebase Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z77ZGJ6YNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z77ZGJ6YNR', { send_page_view: false, anonymize_ip: true });
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAnalytics, logEvent, isSupported } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+    try {
+      const fbCfg = {"apiKey": "AIzaSyA4nUpkRWpJcrdfcN0JDTCb-64ulKT094c", "authDomain": "irtiqa-4a015.firebaseapp.com", "projectId": "irtiqa-4a015", "storageBucket": "irtiqa-4a015.firebasestorage.app", "messagingSenderId": "330223755946", "appId": "1:330223755946:web:2343a8bc64f252b0d366d3", "measurementId": "G-Z77ZGJ6YNR"};
+      const app = getApps().length ? getApps()[0] : initializeApp(fbCfg);
+      window.__argusFirebaseApp = app;
+      if (await isSupported()) {
+        const fa = getAnalytics(app);
+        window.__argusFirebaseLog = (name, params) => { try { logEvent(fa, name, params || {}); } catch (_) {} };
+      }
+    } catch (_) {}
+  </script>
 
   <!-- Favicon -->
   <link rel="icon" href="assets/images/argus_favicon.png" type="image/png">
@@ -2099,164 +2119,268 @@
     .video-bar { padding: 11px 14px; background: #100e19; border-top: 1px solid #2e2a3d; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--white); }
 
     /* ========================================================
-       08 // GALLERY — ARGUS MATCH ARC GALLERY (ARGUS FONT & STYLE)
+       08 // THYAGARAJ MATCH ARCHIVE — OPTION A SPOTLIGHT (MOCK A)
        ======================================================== */
     .sec-arc {
       position: relative;
       border-top: 2px solid var(--black);
-      background-color: #07060b;
+      background-color: #07050c;
       background-image:
-        radial-gradient(ellipse 68% 58% at 50% 42%, rgba(125, 57, 235, 0.22), transparent 68%),
-        radial-gradient(ellipse 46% 40% at 84% 84%, rgba(198, 255, 51, 0.1), transparent 58%),
-        radial-gradient(rgba(181, 146, 247, 0.14) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 24px 24px;
+        radial-gradient(ellipse 64% 58% at 50% 54%, rgba(125, 57, 235, 0.24), transparent 68%),
+        linear-gradient(to right, rgba(181, 146, 247, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(181, 146, 247, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
       color: var(--white);
       overflow: hidden;
+      padding: clamp(32px, 4.5vw, 54px) 0 clamp(26px, 3.5vw, 38px);
     }
-    .arc-stage {
-      position: relative;
-      width: 100%;
-      height: clamp(500px, 82svh, 740px);
-      overflow: hidden;
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .arc-header {
-      position: relative;
-      z-index: 5;
-      max-width: 1448px;
-      margin: 0 auto;
-      padding: clamp(28px, 6svh, 64px) var(--pad-x) 0;
+    .thy-watermark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -44%);
+      font-family: var(--font-display);
+      font-size: clamp(220px, 34vw, 460px);
+      font-weight: 900;
+      line-height: 0.8;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(125, 57, 235, 0.28);
       pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+    .thy-hdr {
+      position: relative;
+      z-index: 4;
+      padding: 0 var(--pad-x);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: clamp(18px, 3vw, 30px);
     }
     .arc-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border: 1.5px solid var(--lime);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--lime);
-      margin-bottom: 12px;
-      background: rgba(7, 6, 11, 0.72);
+      margin-bottom: 10px;
+      background: rgba(7, 5, 12, 0.84);
     }
     .arc-title {
       font-family: var(--font-display);
-      font-size: clamp(36px, 5.4vw, 76px);
-      line-height: 0.9;
+      font-size: clamp(40px, 5.2vw, 72px);
+      line-height: 0.88;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.01em;
       color: var(--white);
       margin: 0;
     }
-    .arc-title-sub {
-      color: var(--lime);
-      text-shadow: 3px 3px 0px rgba(125, 57, 235, 0.75);
+    .arc-title .lime { color: var(--lime); display: block; }
+    .thy-right-meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.65;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--grey-label);
+      padding-top: 6px;
     }
-    .arc-hint-coarse { display: none; }
-    @media (pointer: coarse) {
-      .arc-hint-fine { display: none; }
-      .arc-hint-coarse { display: inline; }
+    .thy-right-meta b { display: block; color: var(--lime); }
+
+    .thy-viewport {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      overflow: hidden;
+      padding: 18px 0 24px;
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
     }
-    .arc-canvas {
-      position: absolute;
-      inset: 0;
+    .thy-viewport.is-dragging { cursor: grabbing; }
+    .thy-track {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 24px);
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      perspective: 1100px;
+    }
+    .thy-card {
+      position: relative;
+      flex: 0 0 min(560px, 76vw);
+      aspect-ratio: 16 / 10.2;
+      background: #0d0a16;
+      border: 1.5px solid rgba(181, 146, 247, 0.25);
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.42;
+      transform: scale(0.84);
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, border-color 0.25s ease, box-shadow 0.4s ease;
+    }
+    .thy-card.is-left { transform: scale(0.84) rotateY(7deg); }
+    .thy-card.is-right { transform: scale(0.84) rotateY(-7deg); }
+    .thy-card.is-active {
+      opacity: 1;
+      transform: scale(1) rotateY(0deg);
+      border: 2px solid var(--lime);
+      box-shadow: 0 18px 54px rgba(125, 57, 235, 0.38), 0 0 0 1px rgba(198, 255, 51, 0.4);
+      z-index: 5;
+    }
+    .thy-card img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
       display: block;
     }
-    .arc-cursor-dot {
+    .thy-card-scrim {
       position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 10;
-      width: 68px;
-      height: 68px;
-      border-radius: 9999px;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 5, 12, 0.36) 0%, rgba(7, 5, 12, 0.05) 42%, rgba(7, 5, 12, 0.92) 96%);
+      pointer-events: none;
+    }
+    .thy-card-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+    }
+    .thy-idx-badge {
+      background: rgba(7, 5, 12, 0.85);
+      border: 1.5px solid var(--lime);
+      color: var(--lime);
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .thy-live-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(7, 5, 12, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      padding: 3px 9px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .thy-card.is-active .thy-live-badge { display: inline-flex; }
+    .thy-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+    .thy-card-btm {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .thy-card.is-active .thy-card-btm { opacity: 1; transform: none; }
+    .thy-card-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 900;
+      line-height: 0.92;
+      color: var(--lime);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .thy-card-cap {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #e8e2f8;
+      line-height: 1.35;
+    }
+    .thy-view-pill {
+      position: absolute;
+      top: 26%;
+      right: 14%;
+      z-index: 4;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
       background: var(--lime);
       color: var(--black);
       border: 2px solid var(--black);
       font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      display: flex;
+      font-size: 10px;
+      font-weight: 900;
+      display: none;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
       pointer-events: none;
-      will-change: transform;
-      box-shadow: 0 12px 30px -8px rgba(125, 57, 235, 0.65);
-      transform: scale(0);
+      transition: transform 0.16s ease;
     }
-    .arc-sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-    /* Clean 2D horizontal fallback only if WebGL2 cannot render textures */
-    .arc-fallback {
-      display: none;
+    .thy-card.is-active:hover .thy-view-pill,
+    .thy-card.is-active .thy-view-pill { display: flex; }
+    .thy-card.is-active:hover .thy-view-pill { transform: scale(1.08); }
+
+    .thy-footer-rail {
       position: relative;
       z-index: 4;
-      padding: 28px var(--pad-x) 42px;
-      gap: 20px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
+      padding: 6px var(--pad-x) 0;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 18px;
     }
-    .arc-fallback::-webkit-scrollbar { display: none; }
-    .arc-stage.is-fallback .arc-canvas,
-    .arc-stage.is-fallback .arc-cursor-dot { display: none; }
-    .arc-stage.is-fallback { height: auto; }
-    .arc-stage.is-fallback .arc-fallback { display: flex; }
-    .arc-fb-card {
-      flex: 0 0 min(340px, 78vw);
-      scroll-snap-align: center;
-      background: transparent;
-      border: none;
-      padding: 0;
-      text-align: left;
-      color: inherit;
-      cursor: pointer;
-    }
-    .arc-fb-title {
-      font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 900;
+    .thy-foot-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--grey-label);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--lime);
-      line-height: 0.95;
-      margin-bottom: 8px;
+      white-space: nowrap;
     }
-    .arc-fb-img {
-      width: 100%;
-      aspect-ratio: 1.48 / 1;
-      object-fit: cover;
-      object-position: center 22%;
-      border-radius: 10px;
-      border: 1.5px solid rgba(198, 255, 51, 0.45);
-      display: block;
+    .thy-segments {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 6px;
     }
-    .arc-fb-cap {
+    .thy-seg {
+      height: 3px;
+      background: #2b253e;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .thy-seg:hover { background: #7D39EB; transform: scaleY(1.8); }
+    .thy-seg.is-active { background: var(--lime); box-shadow: 0 0 10px rgba(198, 255, 51, 0.55); }
+    .thy-foot-count {
       font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 500;
-      color: rgba(235, 230, 250, 0.82);
-      line-height: 1.4;
-      margin-top: 10px;
+      font-weight: 700;
+      color: var(--lime);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      .thy-right-meta { text-align: left; }
+      .thy-footer-rail { grid-template-columns: 1fr; gap: 10px; }
+      .thy-card { flex: 0 0 84vw; }
+      .thy-view-pill { width: 46px; height: 46px; font-size: 9px; top: 18%; right: 10%; }
     }
 
     /* Lightbox */
@@ -3279,33 +3403,41 @@
           <span class="badge-champion">₹0 / FREE</span>
         </div>
 
-        <form id="bootcampForm" onsubmit="handleBootcampSubmit(event)">
+        <form id="bootcampForm" novalidate onsubmit="handleBootcampSubmit(event)">
+          <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+            <label for="bcWebsite">Company Website</label>
+            <input type="text" id="bcWebsite" name="company_website" tabindex="-1" autocomplete="off">
+          </div>
+
           <div class="form-row-2">
             <div class="form-group">
               <label for="bcName">Full Name *</label>
-              <input type="text" id="bcName" required placeholder="e.g. Aarav Verma">
+              <input type="text" id="bcName" required placeholder="e.g. Aarav Verma" autocomplete="name">
+              <div class="field-err" id="bcErrName" style="color:#b91c1c;font-family:var(--font-mono);font-size:10.5px;font-weight:700;margin-top:4px;min-height:14px;"></div>
             </div>
             <div class="form-group">
-              <label for="bcPhone">WhatsApp / Phone *</label>
-              <input type="tel" id="bcPhone" required placeholder="+91 98XXXXXXXX">
+              <label for="bcPhone">Phone / WhatsApp *</label>
+              <input type="tel" id="bcPhone" required placeholder="+91 98XXXXXXXX or 10-digit" autocomplete="tel">
+              <div class="field-err" id="bcErrPhone" style="color:#b91c1c;font-family:var(--font-mono);font-size:10.5px;font-weight:700;margin-top:4px;min-height:14px;"></div>
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
               <label for="bcEmail">Email Address *</label>
-              <input type="email" id="bcEmail" required placeholder="student@domain.com">
+              <input type="email" id="bcEmail" required placeholder="student@domain.com" autocomplete="email">
+              <div class="field-err" id="bcErrEmail" style="color:#b91c1c;font-family:var(--font-mono);font-size:10.5px;font-weight:700;margin-top:4px;min-height:14px;"></div>
             </div>
             <div class="form-group">
-              <label for="bcSchool">School / Institution *</label>
-              <input type="text" id="bcSchool" required placeholder="e.g. DBRA CM SHRI Sector 17">
+              <label for="bcSchool">School / College</label>
+              <input type="text" id="bcSchool" placeholder="e.g. Your School or College Name">
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
-              <label for="bcGrade">Class / Grade *</label>
-              <select id="bcGrade" required>
+              <label for="bcGrade">Class / Year</label>
+              <select id="bcGrade">
                 <option value="Class 6">Class 6</option>
                 <option value="Class 7">Class 7</option>
                 <option value="Class 8">Class 8</option>
@@ -3313,74 +3445,73 @@
                 <option value="Class 10" selected>Class 10</option>
                 <option value="Class 11">Class 11</option>
                 <option value="Class 12">Class 12</option>
-                <option value="College / Other">College / Other</option>
+                <option value="College Year 1-2">College Year 1–2</option>
+                <option value="College Year 3-4 / Other">College Year 3–4 / Other</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="bcCity">City / Region *</label>
-              <input type="text" id="bcCity" required placeholder="e.g. Delhi">
+              <label for="bcCity">City</label>
+              <input type="text" id="bcCity" placeholder="e.g. New Delhi" autocomplete="address-level2">
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
-              <label for="bcLevel">Experience Level *</label>
-              <select id="bcLevel" required>
-                <option value="Beginner">Beginner (New to robotics)</option>
+              <label for="bcLevel">Experience Level</label>
+              <select id="bcLevel">
+                <option value="Beginner">Beginner (No prior experience required)</option>
                 <option value="Intermediate">Intermediate (Some coding/circuits)</option>
-                <option value="Advanced">Advanced (Built competition bots)</option>
+                <option value="Advanced">Advanced (Built robots before)</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="bcInterest">Primary Interest *</label>
-              <select id="bcInterest" required>
-                <option value="All-round Robotics">All-round (Intro, Code, CAD &amp; Integration)</option>
-                <option value="CAD & Hardware">CAD &amp; Mechanical Hardware</option>
-                <option value="Programming & Control">Programming &amp; Control</option>
+              <label for="bcInterest">Primary Interest</label>
+              <select id="bcInterest">
+                <option value="All-round Robotics">All-round (Basics, Code, Hardware, CAD &amp; Integration)</option>
+                <option value="CAD & Hardware">CAD &amp; Hardware</option>
+                <option value="Programming">Programming</option>
                 <option value="Integration">Full System Integration</option>
               </select>
             </div>
-          </div>
-
-          <div class="form-group">
-            <label for="bcGoal">What do you want to learn? (Optional)</label>
-            <textarea id="bcGoal" rows="2" placeholder="Tell us your goals for the bootcamp..."></textarea>
           </div>
 
           <button type="submit" id="bcSubmitBtn" class="btn btn-lime" style="width:100%;">
             Register for Free Bootcamp (20–25 Dec) ➔
           </button>
 
-          <div class="form-status-msg" id="bootcampStatusMsg"></div>
+          <div class="form-status-msg" id="bootcampStatusMsg" role="status" aria-live="polite"></div>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- 08 // GALLERY — ARGUS MATCH ARCHIVE ARC GALLERY -->
-  <section class="sec-arc reveal" id="gallery">
-    <div class="arc-stage" id="arcGalleryPane">
-      <div class="arc-header">
+  <!-- 08 // GALLERY — THYAGARAJ MATCH ARCHIVE (OPTION A SPOTLIGHT) -->
+  <section class="sec-arc reveal" id="gallery" aria-labelledby="thyHeading">
+    <div class="thy-watermark" aria-hidden="true">106</div>
+
+    <div class="thy-hdr">
+      <div>
         <span class="arc-kicker">08 // Thyagaraj Match Archive</span>
-        <h2 class="arc-title">
-          MATCH DAY.
-          <span class="arc-title-sub arc-hint-fine">SCROLL OR DRAG.</span>
-          <span class="arc-title-sub arc-hint-coarse">SWIPE TO BROWSE.</span>
+        <h2 id="thyHeading" class="arc-title">
+          THE NIGHT AT
+          <span class="lime">THYAGARAJ.</span>
         </h2>
       </div>
-      <canvas class="arc-canvas" id="arcGalleryCanvas" aria-hidden="true"></canvas>
-      <div class="arc-cursor-dot" data-cursor aria-hidden="true">VIEW ↗</div>
-      <div class="arc-fallback" id="arcGalleryFallback"></div>
-      <ul class="arc-sr-only" aria-label="Thyagaraj match archive gallery">
-        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_05.jpeg', 'Semi-Final Match 3 — Live arena broadcast 263 vs 170 on Thyagaraj Stadium floor.')">Semi-Final Match 3. Live arena broadcast 263 vs 170 on Thyagaraj Stadium floor.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_09.jpeg', 'Robot #298 Scoring — Placing red CORE onto scoring pole mid-match against #263.')">Robot #298 Scoring. Placing red CORE onto scoring pole mid-match against #263.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_10.jpeg', 'Alliance Field Duel — Four robots contesting COREs around the red alliance ramp.')">Alliance Field Duel. Four robots contesting COREs around the red alliance ramp.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_11.jpeg', 'Pre-Match Grid Lineup — Drivers locked in with controllers behind red alliance bots.')">Pre-Match Grid Lineup. Drivers locked in with controllers behind red alliance bots.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_06.jpeg', 'Drive Team Callouts — Real-time match communication between drivers and alliance.')">Drive Team Callouts. Real-time match communication between drivers and alliance.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_02.jpeg', 'Mumbai Qualified Stage — Team 012 with Winner Regionals banner and Nationals screen.')">Mumbai Qualified Stage. Team 012 with Winner Regionals banner and Nationals screen.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_12.jpeg', 'Champions Confetti — Finals victory celebration with trophies on Thyagaraj floor.')">Champions Confetti. Finals victory celebration with trophies on Thyagaraj floor.</button></li>
-        <li><button type="button" onclick="openLightbox('assets/images/regional-win/win_photo_13.jpeg', 'Brand Builder Award — On-stage award presentation for Team 012 ARGUS.')">Brand Builder Award. On-stage award presentation for Team 012 ARGUS.</button></li>
-      </ul>
+      <div class="thy-right-meta">
+        <span>NRL DELHI REGIONAL FINALS</span>
+        <b>17 NOV 2026 · THYAGARAJ STADIUM</b>
+        <span>SCROLL / DRAG TO REPLAY</span>
+      </div>
+    </div>
+
+    <div class="thy-viewport" id="thyViewport" aria-label="Thyagaraj Stadium Regional Finals gallery">
+      <div class="thy-track" id="thyTrack"></div>
+    </div>
+
+    <div class="thy-footer-rail">
+      <div class="thy-foot-label" id="thyFootLabel">SEMI-FINAL MATCH 3 · 263 VS 170</div>
+      <div class="thy-segments" id="thySegments" role="tablist" aria-label="Match archive slide selector"></div>
+      <div class="thy-foot-count" id="thyFootCount">03 / 08</div>
     </div>
   </section>
 
@@ -3954,14 +4085,96 @@
     counters.forEach(el => cObs.observe(el));
   })();
 
-  // 4. Analytics Safe Wrapper, Gallery & Lightbox
-  window.trackArgusEvent = function(eventName, params) {
+  // 4. Zero-PII Attribution & Analytics Engine + Thyagaraj Spotlight + Modals
+  const DISPOSABLE_DOMAINS_CLIENT = new Set([
+    'mailinator.com', 'tempmail.com', 'temp-mail.org', 'guerrillamail.com',
+    'guerrillamailblock.com', '10minutemail.com', 'yopmail.com', 'trashmail.com',
+    'sharklasers.com', 'discard.email', 'throwawaymail.com', 'getnada.com',
+    'maildrop.cc', 'fakeinbox.com', 'mintemail.com', 'moakt.com', 'emailondeck.com'
+  ]);
+
+  function getArgusAttribution() {
     try {
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', eventName, params || {});
+      const saved = JSON.parse(sessionStorage.getItem('argus_attribution') || 'null');
+      if (saved && saved.visitor_session) return saved;
+    } catch (_) {}
+    const params = new URLSearchParams(window.location.search || '');
+    const attr = {
+      utm_source: (params.get('utm_source') || '').trim().slice(0, 100),
+      utm_medium: (params.get('utm_medium') || '').trim().slice(0, 100),
+      utm_campaign: (params.get('utm_campaign') || '').trim().slice(0, 120),
+      landing_path: (window.location.pathname + window.location.search).slice(0, 240) || '/',
+      referrer: (document.referrer || '').slice(0, 240),
+      visitor_session: 'vs_' + Math.random().toString(36).slice(2, 10)
+    };
+    try { sessionStorage.setItem('argus_attribution', JSON.stringify(attr)); } catch (_) {}
+    return attr;
+  }
+
+  const _argusAttr = getArgusAttribution();
+
+  function sendFunnelBeacon(eventName) {
+    const payload = JSON.stringify({
+      kind: 'funnel_event',
+      event_name: eventName,
+      utm_source: _argusAttr.utm_source,
+      utm_medium: _argusAttr.utm_medium,
+      utm_campaign: _argusAttr.utm_campaign,
+      landing_path: _argusAttr.landing_path,
+      referrer: _argusAttr.referrer,
+      visitor_session: _argusAttr.visitor_session
+    });
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/bootcamp-register', new Blob([payload], { type: 'application/json' }));
+      } else {
+        fetch('/api/bootcamp-register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
       }
     } catch (_) {}
+  }
+
+  window.trackArgusEvent = function(eventName, params, sendFunnel = false) {
+    const safeParams = { ...(params || {}) };
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', eventName, safeParams);
+      if (typeof window.__argusFirebaseLog === 'function') window.__argusFirebaseLog(eventName, safeParams);
+    } catch (_) {}
+    if (sendFunnel) sendFunnelBeacon(eventName);
   };
+
+  // Track initial page_view + form_view + registration_started (zero PII)
+  (function initFunnelTracking() {
+    window.trackArgusEvent('page_view', {
+      page_path: _argusAttr.landing_path,
+      utm_source: _argusAttr.utm_source || undefined,
+      utm_medium: _argusAttr.utm_medium || undefined,
+      utm_campaign: _argusAttr.utm_campaign || undefined
+    }, true);
+
+    const formEl = document.getElementById('bootcampForm');
+    if (!formEl) return;
+    let formViewed = false;
+    let formStarted = false;
+    if ('IntersectionObserver' in window) {
+      const fObs = new IntersectionObserver((entries) => {
+        if (!formViewed && entries.some(e => e.isIntersecting)) {
+          formViewed = true;
+          window.trackArgusEvent('registration_form_view', { page_path: _argusAttr.landing_path }, true);
+          fObs.disconnect();
+        }
+      }, { threshold: 0.25 });
+      fObs.observe(formEl);
+    }
+    formEl.addEventListener('focusin', () => {
+      if (!formStarted) {
+        formStarted = true;
+        window.trackArgusEvent('registration_started', {
+          utm_source: _argusAttr.utm_source || '(direct)',
+          utm_medium: _argusAttr.utm_medium || '(none)'
+        }, true);
+      }
+    });
+  })();
 
   function openLightbox(src, cap) {
     const m = document.getElementById('lightboxModal');
@@ -4011,505 +4224,128 @@
     if (e.key === 'Escape') { closeLightbox(); closeVideoModal(); }
   });
 
-  (function initArcGallery() {
-    const pane = document.getElementById('arcGalleryPane');
-    const el = document.getElementById('arcGalleryCanvas');
-    const fallbackEl = document.getElementById('arcGalleryFallback');
-    if (!pane || !el) return;
+  (function initThyagarajSpotlight() {
+    const viewport = document.getElementById('thyViewport');
+    const track = document.getElementById('thyTrack');
+    const segs = document.getElementById('thySegments');
+    const footLabel = document.getElementById('thyFootLabel');
+    const footCount = document.getElementById('thyFootCount');
+    if (!viewport || !track || !segs) return;
 
     const ITEMS = [
-      { image: 'assets/images/regional-win/win_photo_05.jpeg', title: 'SEMI-FINAL MATCH 3', caption: 'Live arena broadcast 263 vs 170 on Thyagaraj Stadium floor.', fullCaption: 'Semi-Final Match 3 — Live arena broadcast 263 vs 170 on Thyagaraj Stadium floor.' },
-      { image: 'assets/images/regional-win/win_photo_09.jpeg', title: 'ROBOT #298 SCORING', caption: 'Placing red CORE onto scoring pole mid-match against #263.', fullCaption: 'Robot #298 Scoring — Placing red CORE onto scoring pole mid-match against #263.' },
-      { image: 'assets/images/regional-win/win_photo_10.jpeg', title: 'ALLIANCE FIELD DUEL', caption: 'Four robots contesting COREs around the red alliance ramp.', fullCaption: 'Alliance Field Duel — Four robots contesting COREs around the red alliance ramp.' },
-      { image: 'assets/images/regional-win/win_photo_11.jpeg', title: 'PRE-MATCH GRID', caption: 'Drivers locked in with controllers behind red alliance bots.', fullCaption: 'Pre-Match Grid Lineup — Drivers locked in with controllers behind red alliance bots.' },
-      { image: 'assets/images/regional-win/win_photo_06.jpeg', title: 'DRIVE TEAM COMMS', caption: 'Real-time match communication between drivers and alliance.', fullCaption: 'Drive Team Callouts — Real-time match communication between drivers and alliance.' },
-      { image: 'assets/images/regional-win/win_photo_02.jpeg', title: 'MUMBAI QUALIFIED', caption: 'Team 012 with Winner Regionals banner and Nationals screen.', fullCaption: 'Mumbai Qualified Stage — Team 012 with Winner Regionals banner and Nationals screen.' },
-      { image: 'assets/images/regional-win/win_photo_12.jpeg', title: 'CHAMPIONS CONFETTI', caption: 'Finals victory celebration with trophies on Thyagaraj floor.', fullCaption: 'Champions Confetti — Finals victory celebration with trophies on Thyagaraj floor.' },
-      { image: 'assets/images/regional-win/win_photo_13.jpeg', title: 'BRAND BUILDER AWARD', caption: 'On-stage award presentation for Team 012 ARGUS.', fullCaption: 'Brand Builder Award — On-stage award presentation for Team 012 ARGUS.' }
+      { image: 'assets/images/regional-win/win_photo_11.jpeg', title: 'PRE-MATCH GRID', short: 'PRE-MATCH GRID · ALLIANCE LINEUP', caption: 'Drivers locked in with controllers behind red alliance bots.', tag: 'GRID CHECK · ID 298' },
+      { image: 'assets/images/regional-win/win_photo_09.jpeg', title: 'ROBOT #298 SCORING', short: 'ROBOT #298 · CORE STACK', caption: 'Placing red CORE onto scoring pole mid-match against #263.', tag: 'SCORING POLE · +30 PTS' },
+      { image: 'assets/images/regional-win/win_photo_05.jpeg', title: 'SEMI-FINAL MATCH 3', short: 'SEMI-FINAL MATCH 3 · 263 VS 170', caption: 'Live arena broadcast — 263 vs 170 on the Thyagaraj floor.', tag: 'ARENA FEED · ID 298' },
+      { image: 'assets/images/regional-win/win_photo_06.jpeg', title: 'DRIVE TEAM COMMS', short: 'DRIVE TEAM · LIVE TELEOP', caption: 'Real-time match communication between drivers and alliance.', tag: 'TELEOP COMMS · 2:30' },
+      { image: 'assets/images/regional-win/win_photo_10.jpeg', title: 'ALLIANCE FIELD DUEL', short: 'ALLIANCE DUEL · RAMP APPROACH', caption: 'Four robots contesting COREs around the red alliance ramp.', tag: 'FIELD PLAY · HYPERDRIVE' },
+      { image: 'assets/images/regional-win/win_photo_02.jpeg', title: 'MUMBAI QUALIFIED', short: 'MUMBAI NATIONALS · QUALIFIED', caption: 'Team 012 with Winner Regionals banner and Nationals screen.', tag: 'VJTI BOUND · 2026' },
+      { image: 'assets/images/regional-win/win_photo_12.jpeg', title: 'CHAMPIONS CONFETTI', short: 'DELHI CHAMPIONS · 2-0 SWEEP', caption: 'Finals victory celebration with trophies on Thyagaraj floor.', tag: 'RECORD SCORE · 106 PTS' },
+      { image: 'assets/images/regional-win/win_photo_13.jpeg', title: 'BRAND BUILDER AWARD', short: 'BRAND BUILDER · STAGE HONOUR', caption: 'On-stage award presentation for Team 012 ARGUS.', tag: 'AWARD WINNER · NRL' }
     ];
 
-    if (fallbackEl) {
-      fallbackEl.innerHTML = ITEMS.map((it) => `
-        <button type="button" class="arc-fb-card" data-src="${it.image}" data-cap="${it.fullCaption.replace(/"/g, '&quot;')}">
-          <div class="arc-fb-title">${it.title}</div>
-          <img src="${it.image}" alt="${it.title}" class="arc-fb-img" loading="lazy" decoding="async">
-          <div class="arc-fb-cap">${it.caption}</div>
-        </button>
-      `).join('');
-      fallbackEl.querySelectorAll('.arc-fb-card').forEach((card) => {
-        card.addEventListener('click', () => openLightbox(card.dataset.src, card.dataset.cap));
+    let active = 2;
+
+    track.innerHTML = ITEMS.map((it, i) => `
+      <div class="thy-card" role="button" tabindex="0" data-idx="${i}" aria-label="${it.title} — ${it.caption}">
+        <img src="${it.image}" alt="${it.title}: ${it.caption}" loading="lazy" decoding="async">
+        <div class="thy-card-scrim" aria-hidden="true"></div>
+        <div class="thy-card-top">
+          <span class="thy-idx-badge">${String(i + 1).padStart(2, '0')}</span>
+          <span class="thy-live-badge"><span class="thy-live-dot" aria-hidden="true"></span> ${it.tag}</span>
+        </div>
+        <span class="thy-view-pill" aria-hidden="true">VIEW ↗</span>
+        <div class="thy-card-btm">
+          <div class="thy-card-title">${it.title}</div>
+          <div class="thy-card-cap">${it.caption}</div>
+        </div>
+      </div>
+    `).join('');
+
+    segs.innerHTML = ITEMS.map((it, i) => `
+      <button type="button" class="thy-seg" data-idx="${i}" role="tab" aria-label="Jump to ${it.title}"></button>
+    `).join('');
+
+    const cards = Array.from(track.querySelectorAll('.thy-card'));
+    const segBtns = Array.from(segs.querySelectorAll('.thy-seg'));
+
+    function render(nextIdx) {
+      active = ((nextIdx % ITEMS.length) + ITEMS.length) % ITEMS.length;
+      cards.forEach((c, i) => {
+        c.classList.toggle('is-active', i === active);
+        c.classList.toggle('is-left', i < active);
+        c.classList.toggle('is-right', i > active);
       });
+      segBtns.forEach((b, i) => {
+        const isAct = i === active;
+        b.classList.toggle('is-active', isAct);
+        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      const actCard = cards[active];
+      const vpW = viewport.clientWidth;
+      const cardW = actCard.offsetWidth || 520;
+      const offsetLeft = actCard.offsetLeft;
+      const shiftX = (vpW - cardW) / 2 - offsetLeft;
+      track.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0)`;
+
+      const it = ITEMS[active];
+      if (footLabel) footLabel.textContent = it.short;
+      if (footCount) footCount.textContent = `${String(active + 1).padStart(2, '0')} / ${String(ITEMS.length).padStart(2, '0')}`;
     }
 
-    function activateFallback() {
-      pane.classList.add('is-fallback');
-    }
-
-    const dot = pane.querySelector('[data-cursor]');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const gl = el.getContext('webgl2', { premultipliedAlpha: true, antialias: true });
-    if (!gl) { activateFallback(); return; }
-
-    const n = ITEMS.length;
-    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-    const ratio = 1.48;
-    const accent = '#C6FF33';
-    const ink = 'rgba(235,230,250,0.82)';
-    const titleWeight = 900;
-    const captionWeight = 500;
-
-    const VERT = `#version 300 es
-    in vec2 aPos;
-    uniform vec2 uView;
-    uniform vec2 uCenter;
-    uniform vec2 uSize;
-    uniform float uBend;
-    uniform float uDist;
-    uniform float uReveal;
-    out vec2 vUv;
-    out float vBack;
-    void main() {
-      vec2 p = uCenter + aPos * uSize + vec2(0.0, (1.0 - uReveal) * uSize.y * 0.22);
-      float nx = p.x / (uView.x * 0.5);
-      float g = exp(-pow(nx / 0.5, 2.0));
-      float z = uBend * uDist * (0.2 * g - 0.1);
-      float s = uDist / (uDist - z);
-      gl_Position = vec4(p.x * s / (uView.x * 0.5), -p.y * s / (uView.y * 0.5), 0.0, 1.0);
-      vUv = aPos + 0.5;
-      vBack = clamp(-z / (uDist * 0.2), 0.0, 1.0);
-    }`;
-
-    const FRAG = `#version 300 es
-    precision highp float;
-    uniform sampler2D uText;
-    uniform sampler2D uPhoto;
-    uniform vec2 uSize;
-    uniform vec4 uImg;
-    uniform float uRadius;
-    uniform float uPhotoAspect;
-    uniform float uPar;
-    uniform float uSplit;
-    uniform float uReveal;
-    in vec2 vUv;
-    in float vBack;
-    out vec4 o;
-    vec2 photoUv(vec2 local) {
-      float rect = uImg.z / max(uImg.w, 1.0);
-      vec2 fit = rect > uPhotoAspect ? vec2(1.0, uPhotoAspect / rect) : vec2(rect / max(uPhotoAspect, 0.01), 1.0);
-      fit /= 1.38;
-      return (local - 0.5) * fit + 0.5 + vec2(uPar * (1.0 - fit.x) * 0.5, 0.0);
-    }
-    void main() {
-      float edge = 1.0 - uReveal * 1.12;
-      float shown = smoothstep(edge - 0.06, edge + 0.06, vUv.y);
-      if (shown <= 0.0) discard;
-      vec2 split = vec2(uSplit, 0.0);
-      vec4 tc = texture(uText, vUv);
-      vec4 text = vec4(texture(uText, vUv + split).r, tc.g, texture(uText, vUv - split).b, tc.a);
-      text.a = max(text.a, max(text.r, text.b));
-      vec2 px = vUv * uSize;
-      vec2 hs = uImg.zw * 0.5;
-      vec2 q = abs(px - (uImg.xy + hs)) - hs + uRadius;
-      float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRadius;
-      float inside = 1.0 - smoothstep(-0.75, 0.75, d);
-      vec2 local = (px - uImg.xy) / max(uImg.zw, vec2(1.0));
-      vec2 puv = photoUv(local);
-      vec3 photo = vec3(texture(uPhoto, puv + split * 1.4).r, texture(uPhoto, puv).g, texture(uPhoto, puv - split * 1.4).b);
-      vec4 col = vec4(photo, 1.0) * inside + text * (1.0 - inside);
-      col.rgb *= 1.0 - vBack * 0.3;
-      o = col * shown;
-    }`;
-
-    const shader = (type, src) => {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-        gl.deleteShader(s);
-        return null;
-      }
-      return s;
-    };
-    const vs = shader(gl.VERTEX_SHADER, VERT);
-    const fs = shader(gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) { activateFallback(); return; }
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { activateFallback(); return; }
-
-    const SX = 48;
-    const SY = 6;
-    const verts = [];
-    for (let j = 0; j <= SY; j++) {
-      for (let i = 0; i <= SX; i++) verts.push(i / SX - 0.5, j / SY - 0.5);
-    }
-    const idx = [];
-    for (let j = 0; j < SY; j++) {
-      for (let i = 0; i < SX; i++) {
-        const a = j * (SX + 1) + i;
-        idx.push(a, a + 1, a + SX + 1, a + 1, a + SX + 2, a + SX + 1);
-      }
-    }
-    const vao = gl.createVertexArray();
-    gl.bindVertexArray(vao);
-    const vbo = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, 'aPos');
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const ibo = gl.createBuffer();
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
-
-    const u = (name) => gl.getUniformLocation(prog, name);
-    const U = {
-      view: u('uView'), center: u('uCenter'), size: u('uSize'),
-      bend: u('uBend'), dist: u('uDist'), split: u('uSplit'),
-      reveal: u('uReveal'), text: u('uText'), photo: u('uPhoto'),
-      img: u('uImg'), radius: u('uRadius'), aspect: u('uPhotoAspect'), par: u('uPar')
-    };
-
-    const textures = ITEMS.map(() => gl.createTexture());
-    const photos = ITEMS.map(() => {
-      const t = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([24, 24, 28, 255]));
-      return t;
-    });
-    const pictures = ITEMS.map((it) => {
-      const img = new Image();
-      if (it.image.startsWith('http')) img.crossOrigin = 'anonymous';
-      img.decoding = 'async';
-      img.src = it.image;
-      return img;
-    });
-
-    const upload = (i) => {
-      const img = pictures[i];
-      if (!img.complete || !img.naturalWidth) return;
-      try {
-        gl.bindTexture(gl.TEXTURE_2D, photos[i]);
-        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      } catch (_) {
-        activateFallback();
-      }
-    };
-
-    const family = getComputedStyle(pane).fontFamily || '"Archivo", sans-serif';
-    let W = 0, H = 0, dpr = 1;
-    let size = { w: 0, h: 0, img: 0, top: 0, name: 0, cap: 0, wrap: 0 };
-    let gap = 0;
-
-    const paint = (i) => {
-      const it = ITEMS[i];
-      const cw = Math.round(size.w * dpr);
-      const ch = Math.round(size.h * dpr);
-      if (!cw || !ch) return;
-      const c = document.createElement('canvas');
-      c.width = cw;
-      c.height = ch;
-      const g = c.getContext('2d');
-      const namePx = size.name * dpr;
-      g.font = `${titleWeight} ${namePx}px "Big Shoulders Stencil Display", "Impact", sans-serif`;
-      g.fillStyle = accent;
-      g.textBaseline = 'top';
-      g.fillText(it.title.toUpperCase(), 0, 0);
-      const top = size.top * dpr;
-      const ih = size.img * dpr;
-      if (it.caption) {
-        const fsz = size.cap * dpr;
-        g.font = `${captionWeight} ${fsz}px "JetBrains Mono", monospace`;
-        g.fillStyle = ink;
-        let line = '';
-        let y = top + ih + fsz * 1.15;
-        for (const word of it.caption.split(' ')) {
-          const test = line ? `${line} ${word}` : word;
-          if (g.measureText(test).width > size.wrap * dpr && line) {
-            g.fillText(line, 0, y);
-            line = word;
-            y += fsz * 1.4;
-          } else {
-            line = test;
-          }
+    cards.forEach((c, i) => {
+      c.addEventListener('click', () => {
+        if (dragMoved > 10) return;
+        if (i === active) {
+          openLightbox(ITEMS[i].image, `${ITEMS[i].title} — ${ITEMS[i].caption}`);
+        } else {
+          render(i);
         }
-        if (line) g.fillText(line, 0, y);
-      }
-      gl.bindTexture(gl.TEXTURE_2D, textures[i]);
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    };
-    const paintAll = () => ITEMS.forEach((_, i) => paint(i));
-
-    const layout = () => {
-      W = pane.clientWidth;
-      H = pane.clientHeight;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      el.width = Math.round(W * dpr);
-      el.height = Math.round(H * dpr);
-      const phone = W < 640;
-      const upright = !phone && W < 1024 && H > W;
-      const w = phone
-        ? Math.min(W * 0.8, 380)
-        : upright
-          ? Math.min(W * 0.64, 560)
-          : Math.min(W * 0.36, 600, (H * 0.66) / (0.068 * 1.2 + 1 / ratio + 0.028 * 5.2));
-      const name = Math.max(w * 0.068, 22);
-      const cap = Math.max(w * 0.028, 11.5);
-      const wrap = phone ? w * 0.94 : w * 0.82;
-      const top = name * 1.18;
-      const img = w / ratio;
-      size = { w, h: top + img + cap * (1.15 + 1.4 * 3), img, top, name, cap, wrap };
-      gap = phone ? 14 : upright ? 18 : 22;
-      paintAll();
-    };
-
-    let raf = 0;
-    let then = performance.now();
-    let started = false;
-    const pos = { x: 0, v: 0 };
-    const bend = { x: 0, v: 0 };
-    const drag = { off: 0, vel: 0, down: false, x: 0, y: 0, t: 0, v: 0, movedX: 0, movedY: 0, id: -1, captured: false };
-    let born = Infinity;
-    const ptr = { x: 0, y: 0, tx: 0, ty: 0, on: 0, inside: false };
-    let hovered = -1;
-    const hits = [];
-
-    let running = false;
-    let visible = true;
-    const wake = () => {
-      if (running || !visible) return;
-      running = true;
-      then = performance.now();
-      raf = requestAnimationFrame(frame);
-    };
-
-    const frame = (now) => {
-      const dt = Math.min(0.05, (now - then) / 1000);
-      then = now;
-      const stepPx = size.w + gap;
-      if (!drag.down) {
-        drag.off += drag.vel * dt;
-        drag.vel *= Math.exp(-dt * 2.2);
-      }
-      const goal = drag.off;
-      if (!started) {
-        pos.x = goal;
-        started = true;
-      }
-      const sub = Math.ceil(dt / 0.008);
-      for (let q = 0; q < sub; q++) {
-        const h = dt / sub;
-        pos.v += (34 * (goal - pos.x) - 2 * Math.sqrt(34) * 0.95 * pos.v) * h;
-        pos.x += pos.v * h;
-        const target = reduced ? 0 : Math.min(1.4, Math.abs(pos.v) * 0.55);
-        bend.v += (28 * (target - bend.x) - 2 * Math.sqrt(28) * 0.8 * bend.v) * h;
-        bend.x += bend.v * h;
-      }
-      const spl = reduced ? 0 : clamp(pos.v * 0.0022, -0.008, 0.008);
-
-      gl.viewport(0, 0, el.width, el.height);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.useProgram(prog);
-      gl.bindVertexArray(vao);
-      gl.uniform2f(U.view, W, H);
-      gl.uniform2f(U.size, size.w, size.h);
-      gl.uniform1f(U.bend, bend.x);
-      gl.uniform1f(U.dist, Math.max(900, W * 1.1));
-      gl.uniform1f(U.split, spl);
-      gl.uniform1i(U.text, 0);
-      gl.uniform1i(U.photo, 1);
-      gl.uniform4f(U.img, 0, size.top, size.w, size.img);
-      gl.uniform1f(U.radius, 10);
-
-      const cy = H * (W < 640 ? 0.14 : 0.11);
-      hovered = -1;
-      hits.length = 0;
-      let cursorMoving = false;
-      const since = reduced ? 99 : (performance.now() - born) / 1000;
-      const base = Math.floor(pos.x);
-      const reach = Math.ceil((W / 2 + size.w) / Math.max(1, stepPx)) + 1;
-
-      for (let k = base - reach; k <= base + reach; k++) {
-        const i = ((k % n) + n) % n;
-        const x = (k - pos.x) * stepPx;
-        if (Math.abs(x) > W / 2 + size.w) continue;
-        const t = clamp((since - 0.15 - ((x + W / 2) / Math.max(1, W)) * 0.45) / 1.1);
-        const rv = 1 - Math.pow(1 - t, 3);
-        if (rv <= 0) continue;
-        gl.uniform1f(U.reveal, rv);
-        gl.uniform1f(U.par, reduced ? 0 : clamp(x / (W * 0.5), -1.4, 1.4));
-        gl.uniform1f(U.aspect, pictures[i].naturalWidth ? pictures[i].naturalWidth / pictures[i].naturalHeight : ratio);
-        gl.activeTexture(gl.TEXTURE1);
-        gl.bindTexture(gl.TEXTURE_2D, photos[i]);
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, textures[i]);
-        gl.uniform2f(U.center, x, cy);
-        hits.push({ x, i });
-        gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
-
-        const top = cy - size.h / 2 + size.top;
-        if (ptr.inside && !drag.down && Math.abs(ptr.tx - x) < size.w / 2 && ptr.ty > top && ptr.ty < top + size.img) hovered = i;
-      }
-
-      if (dot) {
-        const k = 1 - Math.exp(-dt * 10);
-        ptr.x += (ptr.tx - ptr.x) * k;
-        ptr.y += (ptr.ty - ptr.y) * k;
-        const onGoal = hovered >= 0 && !reduced ? 1 : 0;
-        if (Math.abs(ptr.tx - ptr.x) + Math.abs(ptr.ty - ptr.y) > 0.3 || Math.abs(onGoal - ptr.on) > 1e-3) cursorMoving = true;
-        ptr.on += (onGoal - ptr.on) * (1 - Math.exp(-dt * 9));
-        dot.style.transform = `translate3d(${(W / 2 + ptr.x).toFixed(1)}px, ${(H / 2 + ptr.y).toFixed(1)}px, 0) translate(-50%, -50%) scale(${ptr.on.toFixed(3)})`;
-      }
-      el.style.cursor = hovered >= 0 ? 'pointer' : (drag.down ? 'grabbing' : 'grab');
-
-      const moving =
-        (Number.isFinite(since) && since < 2) ||
-        Math.abs(goal - pos.x) > 1e-4 ||
-        Math.abs(pos.v) > 1e-3 ||
-        bend.x > 1e-3 ||
-        Math.abs(bend.v) > 1e-3 ||
-        drag.down ||
-        Math.abs(drag.vel) > 1e-3 ||
-        cursorMoving;
-      if (visible && moving) raf = requestAnimationFrame(frame);
-      else running = false;
-    };
-
-    const io = new IntersectionObserver(([e]) => {
-      visible = Boolean(e && e.isIntersecting);
-      if (visible) wake();
-    }, { rootMargin: '100px' });
-    io.observe(pane);
-
-    layout();
-    pictures.forEach((img, i) => {
-      img.addEventListener('load', () => { upload(i); wake(); });
+      });
+      c.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); render(active + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); render(active - 1); }
+        else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (i === active) openLightbox(ITEMS[i].image, `${ITEMS[i].title} — ${ITEMS[i].caption}`);
+          else render(i);
+        }
+      });
     });
 
-    Promise.all([
-      document.fonts ? document.fonts.ready : Promise.resolve(),
-      ...pictures.map((img) => img.decode ? img.decode().catch(() => undefined) : Promise.resolve())
-    ]).then(() => {
-      paintAll();
-      ITEMS.forEach((_, i) => upload(i));
-      born = performance.now();
-      wake();
+    segBtns.forEach((b, i) => b.addEventListener('click', () => render(i)));
+
+    let down = false, startX = 0, dragMoved = 0;
+    viewport.addEventListener('pointerdown', e => {
+      if (e.button !== 0 && e.pointerType !== 'touch') return;
+      down = true; startX = e.clientX; dragMoved = 0;
+      viewport.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      dragMoved = Math.abs(e.clientX - startX);
+    });
+    window.addEventListener('pointerup', e => {
+      if (!down) return;
+      down = false;
+      viewport.classList.remove('is-dragging');
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 42) render(active + (dx < 0 ? 1 : -1));
     });
 
-    let timer = 0;
-    const ro = new ResizeObserver(() => {
-      clearTimeout(timer);
-      timer = window.setTimeout(() => { layout(); wake(); }, 80);
-    });
-    ro.observe(pane);
-    wake();
-
-    pane.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'touch') {
-        const b = pane.getBoundingClientRect();
-        ptr.tx = e.clientX - b.left - b.width / 2;
-        ptr.ty = e.clientY - b.top - b.height / 2;
-        if (!ptr.inside) { ptr.x = ptr.tx; ptr.y = ptr.ty; }
-        ptr.inside = true;
-        wake();
-      }
-      if (!drag.down || e.pointerId !== drag.id) return;
-      const now = performance.now();
-      const dx = e.clientX - drag.x;
-      const dy = e.clientY - drag.y;
-      drag.movedX += Math.abs(dx);
-      drag.movedY += Math.abs(dy);
-      if (e.pointerType === 'touch' && !drag.captured && drag.movedY > drag.movedX && drag.movedY > 8) {
-        drag.down = false;
-        return;
-      }
-      if (drag.movedX > 6 && !drag.captured) {
-        drag.captured = true;
-        if (pane.setPointerCapture) try { pane.setPointerCapture(e.pointerId); } catch (_) {}
-      }
-      if (drag.captured || e.pointerType !== 'touch') {
-        const step = Math.max(1, size.w + gap);
-        drag.off -= dx / step;
-        const v = -dx / step / Math.max(0.008, (now - drag.t) / 1000);
-        drag.v += (v - drag.v) * 0.35;
-      }
-      drag.x = e.clientX;
-      drag.y = e.clientY;
-      drag.t = now;
-    });
-
-    pane.addEventListener('pointerleave', () => {
-      ptr.inside = false;
-      wake();
-    });
-
-    pane.addEventListener('pointerdown', (e) => {
-      if (reduced || (e.pointerType !== 'touch' && e.button !== 0)) return;
-      drag.down = true;
-      drag.captured = false;
-      drag.id = e.pointerId;
-      drag.x = e.clientX;
-      drag.y = e.clientY;
-      drag.t = performance.now();
-      drag.v = 0;
-      drag.vel = 0;
-      drag.movedX = 0;
-      drag.movedY = 0;
-      wake();
-    });
-
-    const endDrag = (e) => {
-      if (!drag.down || e.pointerId !== drag.id) return;
-      drag.down = false;
-      drag.vel = drag.captured || e.pointerType !== 'touch' ? clamp(drag.v, -6, 6) : 0;
-      wake();
-    };
-    pane.addEventListener('pointerup', endDrag);
-    pane.addEventListener('pointercancel', endDrag);
-
-    el.addEventListener('click', (e) => {
-      if (drag.movedX > 6) return;
-      let at = hovered;
-      if (at < 0) {
-        const b = pane.getBoundingClientRect();
-        const tx = e.clientX - b.left - b.width / 2;
-        const ty = e.clientY - b.top - b.height / 2;
-        const top = H * (W < 640 ? 0.14 : 0.11) - size.h / 2 + size.top;
-        const hit = hits.find((h) => Math.abs(tx - h.x) < size.w / 2 && ty > top && ty < top + size.img);
-        if (hit) at = hit.i;
-      }
-      if (at >= 0) {
-        const item = ITEMS[at];
-        openLightbox(item.image, item.fullCaption);
-      }
-    });
-
-    pane.addEventListener('wheel', (e) => {
-      if (reduced) return;
-      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1;
-      const isHoriz = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
-      const d = (isHoriz ? (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) : e.deltaY) * unit;
-      if (isHoriz) e.preventDefault();
-      drag.vel = 0;
-      drag.off += (d / Math.max(1, size.w + gap)) * (isHoriz ? 0.9 : 0.38);
-      wake();
+    let wheelLock = 0;
+    viewport.addEventListener('wheel', e => {
+      const horiz = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
+      if (!horiz) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (now - wheelLock < 240) return;
+      wheelLock = now;
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      render(active + (d > 0 ? 1 : -1));
     }, { passive: false });
+
+    window.addEventListener('resize', () => render(active));
+    requestAnimationFrame(() => render(active));
   })();
 
   // 5. Mobile Drawer
@@ -4523,61 +4359,13 @@
   document.getElementById('closeDrawerBtn').addEventListener('click', () => setDrawer(false));
   document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', () => setDrawer(false)));
 
-  // 6. Toast & Forms (Firebase Firestore + EmailJS Confirmation + WhatsApp Group)
-  window.ARGUS_BOOTCAMP_CFG = {"firebase": {"apiKey": "", "authDomain": "", "projectId": "", "storageBucket": "", "messagingSenderId": "", "appId": ""}, "emailjs": {"publicKey": "", "serviceId": "", "templateId": ""}, "whatsappUrl": ""};
+  // 6. Unified Bootcamp Registration Pipeline (Capture -> Store -> Email -> WhatsApp -> Analytics)
+  window.ARGUS_BOOTCAMP_CFG = {"firebase": {"apiKey": "AIzaSyA4nUpkRWpJcrdfcN0JDTCb-64ulKT094c", "authDomain": "irtiqa-4a015.firebaseapp.com", "projectId": "irtiqa-4a015", "storageBucket": "irtiqa-4a015.firebasestorage.app", "messagingSenderId": "330223755946", "appId": "1:330223755946:web:2343a8bc64f252b0d366d3", "measurementId": "G-Z77ZGJ6YNR"}, "emailjs": {"publicKey": "", "serviceId": "", "templateId": ""}, "whatsappUrl": "https://chat.whatsapp.com/LjsXdU0p5OrKUmhC7Hm0Ti"};
 
   function escHtml(s) {
     return String(s || '').replace(/[&<>"']/g, ch => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[ch]);
-  }
-
-  let _fbDbPromise = null;
-  async function getFirestoreDb() {
-    const fb = window.ARGUS_BOOTCAMP_CFG?.firebase;
-    if (!fb || !fb.apiKey || !fb.projectId) return null;
-    if (!_fbDbPromise) {
-      _fbDbPromise = (async () => {
-        const [{ initializeApp, getApps }, { getFirestore, collection, addDoc, serverTimestamp }] = await Promise.all([
-          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
-          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
-        ]);
-        const app = getApps().length ? getApps()[0] : initializeApp(fb);
-        return { db: getFirestore(app), collection, addDoc, serverTimestamp };
-      })();
-    }
-    return _fbDbPromise;
-  }
-
-  async function sendBootcampEmail(payload) {
-    const ej = window.ARGUS_BOOTCAMP_CFG?.emailjs;
-    if (!ej || !ej.publicKey || !ej.serviceId || !ej.templateId) return false;
-    const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        service_id: ej.serviceId,
-        template_id: ej.templateId,
-        user_id: ej.publicKey,
-        template_params: {
-          to_name: payload.name,
-          to_email: payload.email,
-          reply_to: payload.email,
-          reg_id: payload.regId,
-          phone: payload.phone,
-          school: payload.school,
-          grade: payload.grade,
-          city: payload.city,
-          level: payload.level,
-          interest: payload.interest,
-          goal: payload.goal || 'Not specified',
-          bootcamp_dates: '20–25 December 2026',
-          bootcamp_time: '8:00–9:00 PM IST (up to 2 hours)',
-          whatsapp_link: window.ARGUS_BOOTCAMP_CFG?.whatsappUrl || 'Shared separately by Team ARGUS'
-        }
-      })
-    });
-    return res.ok;
   }
 
   function showToast(msg) {
@@ -4587,111 +4375,151 @@
     setTimeout(() => t.classList.remove('show'), 4500);
   }
 
+  function normalizePhoneClient(raw) {
+    let digits = String(raw || '').replace(/\D/g, '');
+    if (digits.startsWith('0') && digits.length === 11) digits = digits.slice(1);
+    if (digits.startsWith('91') && digits.length === 12) digits = digits.slice(2);
+    return /^[6-9]\d{9}$/.test(digits) ? `+91${digits}` : null;
+  }
+
+  function recordWhatsAppClick(regId, email) {
+    window.trackArgusEvent('whatsapp_link_clicked', {
+      utm_source: _argusAttr.utm_source || undefined,
+      utm_medium: _argusAttr.utm_medium || undefined,
+      utm_campaign: _argusAttr.utm_campaign || undefined
+    });
+    const body = JSON.stringify({ kind: 'whatsapp_click', id: regId, email });
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/bootcamp-register', new Blob([body], { type: 'application/json' }));
+      } else {
+        fetch('/api/bootcamp-register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
   async function handleBootcampSubmit(e) {
     e.preventDefault();
     const msgEl = document.getElementById('bootcampStatusMsg');
     const submitBtn = document.getElementById('bcSubmitBtn');
-    const name = document.getElementById('bcName').value.trim();
-    const phone = document.getElementById('bcPhone').value.trim();
-    const email = document.getElementById('bcEmail').value.trim();
+    const errName = document.getElementById('bcErrName');
+    const errPhone = document.getElementById('bcErrPhone');
+    const errEmail = document.getElementById('bcErrEmail');
+
+    [errName, errPhone, errEmail].forEach(el => { if (el) el.textContent = ''; });
+    msgEl.className = 'form-status-msg';
+    msgEl.textContent = '';
+
+    const fullName = document.getElementById('bcName').value.trim();
+    const rawPhone = document.getElementById('bcPhone').value.trim();
+    const email = document.getElementById('bcEmail').value.trim().toLowerCase();
     const school = document.getElementById('bcSchool').value.trim();
     const grade = document.getElementById('bcGrade').value;
     const city = document.getElementById('bcCity').value.trim();
     const level = document.getElementById('bcLevel').value;
     const interest = document.getElementById('bcInterest').value;
-    const goal = document.getElementById('bcGoal').value.trim();
+    const websiteHp = document.getElementById('bcWebsite')?.value || '';
 
-    if (phone.replace(/\D/g, '').length < 10) {
-      msgEl.className = 'form-status-msg error';
-      msgEl.textContent = 'Please enter a valid 10-digit WhatsApp / phone number.';
-      return;
+    let hasErr = false;
+    if (fullName.length < 2) {
+      if (errName) errName.textContent = 'Enter your full name.';
+      hasErr = true;
     }
+    const phone = normalizePhoneClient(rawPhone);
+    if (!phone) {
+      if (errPhone) errPhone.textContent = 'Enter a valid 10-digit Indian mobile number (+91 E.164).';
+      hasErr = true;
+    }
+    const domain = (email.split('@')[1] || '').toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      if (errEmail) errEmail.textContent = 'Enter a valid email address.';
+      hasErr = true;
+    } else if (DISPOSABLE_DOMAINS_CLIENT.has(domain)) {
+      if (errEmail) errEmail.textContent = 'Disposable email domains cannot be used.';
+      hasErr = true;
+    }
+    if (hasErr) return;
 
-    const regId = 'ARG-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-    const record = {
-      regId, name, phone, email, school, grade, city, level, interest, goal,
-      bootcamp: '20-25 Dec 2026 (Free Virtual)',
-      submittedAt: new Date().toISOString()
+    const payload = {
+      full_name: fullName,
+      email,
+      phone,
+      school,
+      city,
+      class_year: grade,
+      source: _argusAttr.utm_source || 'website',
+      utm_source: _argusAttr.utm_source,
+      utm_medium: _argusAttr.utm_medium,
+      utm_campaign: _argusAttr.utm_campaign,
+      landing_path: _argusAttr.landing_path,
+      referrer: _argusAttr.referrer,
+      notes: `${level} | ${interest}`,
+      company_website: websiteHp
     };
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Saving Registration...';
+      submitBtn.textContent = 'Registering & Saving...';
     }
 
-    let savedFirebase = false;
-    let emailSent = false;
-    let adminNotified = false;
-    let serverWaUrl = '';
-
+    let apiData = null;
     try {
       const apiRes = await fetch('/api/bootcamp-register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(record)
+        body: JSON.stringify(payload)
       });
-      if (apiRes.ok) {
-        const apiData = await apiRes.json();
-        if (apiData && apiData.ok) {
-          savedFirebase = Boolean(apiData.savedFirebase);
-          emailSent = Boolean(apiData.emailSent);
-          adminNotified = Boolean(apiData.adminNotified);
-          serverWaUrl = String(apiData.whatsappUrl || '').trim();
+      apiData = await apiRes.json();
+      if (!apiRes.ok || !apiData?.ok) {
+        msgEl.className = 'form-status-msg error';
+        msgEl.textContent = apiData?.error || 'Could not complete registration. Please try again.';
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Register for Free Bootcamp (20–25 Dec) ➔';
         }
+        return;
       }
-    } catch (_) {}
-
-    if (!savedFirebase) {
-      try {
-        const fb = await getFirestoreDb();
-        if (fb) {
-          await fb.addDoc(fb.collection(fb.db, 'bootcamp_registrations'), {
-            ...record,
-            createdAt: fb.serverTimestamp()
-          });
-          savedFirebase = true;
-        }
-      } catch (err) {
-        console.warn('Firebase save skipped/failed:', err);
+    } catch (err) {
+      msgEl.className = 'form-status-msg error';
+      msgEl.textContent = 'Network error while submitting registration. Please check your connection and retry.';
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Register for Free Bootcamp (20–25 Dec) ➔';
       }
+      return;
     }
 
-    if (!emailSent) {
-      try {
-        emailSent = await sendBootcampEmail(record);
-      } catch (err) {
-        console.warn('Email confirmation skipped/failed:', err);
-      }
-    }
-
-    try {
-      const prev = JSON.parse(localStorage.getItem('argus_bootcamp_regs') || '[]');
-      prev.push({ ...record, savedFirebase, emailSent });
-      localStorage.setItem('argus_bootcamp_regs', JSON.stringify(prev));
-    } catch (_) {}
-
-    const waUrl = serverWaUrl || (window.ARGUS_BOOTCAMP_CFG?.whatsappUrl || '').trim();
-    const emailLine = emailSent
-      ? `Confirmation email sent to <b>${escHtml(email)}</b>.`
-      : adminNotified
-        ? `Registration notified to Team ARGUS for <b>${escHtml(email)}</b>.`
-        : `Confirmation details recorded for <b>${escHtml(email)}</b>.`;
-    const dbNote = savedFirebase ? ' • Saved to Firebase database' : '';
-    const waBlock = waUrl
-      ? `<a href="${escHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="wa-join-btn">Join Official Bootcamp WhatsApp Group ➔</a>`
-      : `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,0.22);font-size:11px;">WhatsApp Community invite link will also be shared to <b>${escHtml(phone)}</b> &amp; <b>${escHtml(email)}</b>.</div>`;
+    const regId = apiData.id || 'ARG-REG';
+    const waUrl = apiData.whatsappUrl || window.ARGUS_BOOTCAMP_CFG?.whatsappUrl || 'https://chat.whatsapp.com/LjsXdU0p5OrKUmhC7Hm0Ti';
+    const emailStateMsg = apiData.duplicate
+      ? `Registration updated for <b>${escHtml(email)}</b> (already registered — no duplicate email sent).`
+      : apiData.email_status === 'sent'
+        ? `Confirmation email with WhatsApp link sent to <b>${escHtml(email)}</b>.`
+        : `Seat saved (${escHtml(regId)}). Join our WhatsApp community below for all class links.`;
 
     msgEl.className = 'form-status-msg success';
-    msgEl.innerHTML = `✅ Seat Confirmed for <b>${escHtml(name)}</b> (${escHtml(school)} • ${escHtml(grade)})!<br>` +
-      `Registration ID: <b>${escHtml(regId)}</b>${dbNote}<br>` +
-      `Free Bootcamp: 20–25 Dec 2026, 8:00–9:00 PM IST.<br>${emailLine}${waBlock}`;
+    msgEl.innerHTML =
+      `✅ Registered for <b>ARGUS Robotics Bootcamp</b> (20–25 Dec, online &amp; free)!<br>` +
+      `Registration ID: <b>${escHtml(regId)}</b><br>${emailStateMsg}` +
+      `<a href="${escHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="wa-join-btn" id="waSuccessBtn">Join WhatsApp Community ➔</a>`;
+
+    const waBtn = document.getElementById('waSuccessBtn');
+    waBtn?.addEventListener('click', () => recordWhatsAppClick(regId, email));
 
     if (submitBtn) {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Register for Free Bootcamp (20–25 Dec) ➔';
     }
-    showToast(`Seat confirmed (${regId}) for ${name}!`);
-    window.trackArgusEvent?.('bootcamp_register', { reg_id: regId, grade, level, interest, school, saved_firebase: savedFirebase, email_sent: emailSent });
+    showToast(`Registered (${regId})! Join the WhatsApp group.`);
+
+    // Strictly non-PII analytics event with UTM attribution only
+    window.trackArgusEvent('registration_submitted', {
+      utm_source: _argusAttr.utm_source || '(direct)',
+      utm_medium: _argusAttr.utm_medium || '(none)',
+      utm_campaign: _argusAttr.utm_campaign || '(none)',
+      landing_path: _argusAttr.landing_path,
+      duplicate: Boolean(apiData.duplicate)
+    });
     e.target.reset();
   }
   async function handleFormSubmit(e) {
