@@ -10,6 +10,7 @@ process.env.CRON_SECRET = "test-cron-secret";
 
 const core = require("../api/_lib/bootcamp-core");
 const registerHandler = require("../api/bootcamp-register");
+const dbHandler = require("../api/bootcamp-db");
 const adminHandler = require("../api/admin-bootcamp");
 const digestHandler = require("../api/cron-digest");
 const unsubscribeHandler = require("../api/unsubscribe");
@@ -52,7 +53,7 @@ async function runTests() {
     return { provider: "mock_resend", id: msgId, raw: { id: msgId } };
   };
 
-  console.log("1. Testing valid registration + store + confirmation email...");
+  console.log("1. Testing valid registration + store + zero confirmation email...");
   const res1 = mockRes();
   await registerHandler(
     {
@@ -77,15 +78,11 @@ async function runTests() {
   assert.strictEqual(res1.statusCode, 200);
   assert.strictEqual(res1.body.ok, true);
   assert.strictEqual(res1.body.duplicate, false);
-  assert.strictEqual(res1.body.email_status, "sent");
+  assert.strictEqual(res1.body.email_status, "queued");
   assert.strictEqual(res1.body.whatsappUrl, core.WHATSAPP_URL);
-  assert.strictEqual(sentEmails.length, 1);
-  assert.strictEqual(sentEmails[0].subject, "ARGUS Robotics Bootcamp — join the WhatsApp group");
-  assert(sentEmails[0].text.includes(core.WHATSAPP_URL));
-  assert(sentEmails[0].text.includes("Team ARGUS"));
-  assert.strictEqual(sentEmails[0].ownerEmail, "alokmishra.one@gmail.com");
+  assert.strictEqual(sentEmails.length, 0);
 
-  console.log("2. Testing duplicate email suppression (no 2nd row, no 2nd email)...");
+  console.log("2. Testing duplicate email suppression (no 2nd row, 0 emails)...");
   const resDup = mockRes();
   await registerHandler(
     {
@@ -105,7 +102,7 @@ async function runTests() {
   assert.strictEqual(resDup.statusCode, 200);
   assert.strictEqual(resDup.body.duplicate, true);
   assert.strictEqual(resDup.body.id, res1.body.id);
-  assert.strictEqual(sentEmails.length, 1);
+  assert.strictEqual(sentEmails.length, 0);
 
   console.log("3. Testing validation (disposable email, bad phone) & WhatsApp click & UTM funnel...");
   const resBadEmail = mockRes();
@@ -162,43 +159,65 @@ async function runTests() {
   assert.strictEqual(resWa.statusCode, 200);
   assert.strictEqual(resWa.body.updated, true);
 
-  console.log("4. Testing broken email API failure -> failed status -> resend recovery...");
-  failEmailNext = true;
-  const resFail = mockRes();
-  await registerHandler(
+  console.log("4. Testing Prisma Postgres bootcamp-db endpoint (unconfigured skip + mock upsert)...");
+  const dbSkip = mockRes();
+  await dbHandler(
     {
       method: "POST",
-      headers: { "x-forwarded-for": "10.0.0.5" },
+      headers: { "x-forwarded-for": "10.0.0.6" },
       body: {
-        full_name: "Ananya Verma",
-        email: "ananya@example.com",
-        phone: "919988776655",
-        school: "DPS",
-        city: "Noida",
-        class_year: "Class 12",
-        utm_source: "instagram",
+        full_name: "Prisma Skip",
+        email: "prismaskip@example.com",
+        phone: "9876543210",
       },
     },
-    resFail
+    dbSkip
   );
-  assert.strictEqual(resFail.statusCode, 200);
-  assert.strictEqual(resFail.body.email_status, "failed");
-  assert(resFail.body.email_error.includes("Simulated Resend 403"));
+  assert.strictEqual(dbSkip.statusCode, 200);
+  assert.strictEqual(dbSkip.body.skipped, true);
 
-  // Check admin failed rows & resend all failed after fixing transport
-  failEmailNext = false;
-  const adminResend = mockRes();
-  await adminHandler(
+  const pgRows = new Map();
+  global.__ARGUS_PRISMA_OVERRIDE = {
+    bootcampRegistration: {
+      async findUnique({ where }) {
+        return pgRows.get(where.email) || null;
+      },
+      async upsert({ where, update, create }) {
+        const prev = pgRows.get(where.email);
+        const rec = prev ? { ...prev, ...update } : { id: "pg_1", ...create };
+        pgRows.set(where.email, rec);
+        return rec;
+      },
+    },
+  };
+  const dbOk1 = mockRes();
+  await dbHandler(
     {
       method: "POST",
-      headers: { "x-admin-password": "test-admin-secret-2026" },
-      body: { action: "resend_all_failed" },
+      headers: { "x-forwarded-for": "10.0.0.7" },
+      body: { full_name: "Ananya Verma", email: "ananya@example.com", phone: "919988776655", school: "DPS", city: "Noida", class_year: "Class 12" },
     },
-    adminResend
+    dbOk1
   );
-  assert.strictEqual(adminResend.statusCode, 200);
-  assert.strictEqual(adminResend.body.processed, 1);
-  assert.strictEqual(adminResend.body.results[0].email_status, "sent");
+  assert.strictEqual(dbOk1.statusCode, 200);
+  assert.strictEqual(dbOk1.body.ok, true);
+  assert.strictEqual(dbOk1.body.duplicate, false);
+
+  const dbOk2 = mockRes();
+  await dbHandler(
+    {
+      method: "POST",
+      headers: { "x-forwarded-for": "10.0.0.8" },
+      body: { full_name: "Ananya Verma Updated", email: "ANANYA@example.com", phone: "919988776655", school: "DPS", city: "Noida", class_year: "Class 12" },
+    },
+    dbOk2
+  );
+  assert.strictEqual(dbOk2.statusCode, 200);
+  assert.strictEqual(dbOk2.body.ok, true);
+  assert.strictEqual(dbOk2.body.duplicate, true);
+  assert.strictEqual(pgRows.size, 1);
+  delete global.__ARGUS_PRISMA_OVERRIDE;
+  assert.strictEqual(sentEmails.length, 0);
 
   console.log("5. Testing dashboard stats + daily digest match + CSV export...");
   const adminGet = mockRes();
@@ -211,9 +230,9 @@ async function runTests() {
     adminGet
   );
   assert.strictEqual(adminGet.statusCode, 200);
-  assert.strictEqual(adminGet.body.summary.total, 2);
-  assert.strictEqual(adminGet.body.summary.sent, 2);
-  assert.strictEqual(adminGet.body.summary.failed, 0);
+  assert.strictEqual(adminGet.body.summary.total, 1);
+  assert.strictEqual(adminGet.body.summary.queued, 1);
+  assert.strictEqual(adminGet.body.summary.sent, 0);
   assert.strictEqual(adminGet.body.summary.whatsappClicks, 1);
   assert.strictEqual(adminGet.body.rows[0].utm_source, "test");
   assert.strictEqual(adminGet.body.rows[0].utm_medium, "qr");

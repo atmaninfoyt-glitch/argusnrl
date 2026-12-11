@@ -4810,7 +4810,7 @@
   document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', () => setDrawer(false)));
 
   // 6. Unified Bootcamp Registration Pipeline (Capture -> Store -> Email -> WhatsApp -> Analytics)
-  window.ARGUS_BOOTCAMP_CFG = {"firebase": {"apiKey": "AIzaSyA4nUpkRWpJcrdfcN0JDTCb-64ulKT094c", "authDomain": "irtiqa-4a015.firebaseapp.com", "projectId": "irtiqa-4a015", "storageBucket": "irtiqa-4a015.firebasestorage.app", "messagingSenderId": "330223755946", "appId": "1:330223755946:web:2343a8bc64f252b0d366d3", "measurementId": "G-Z77ZGJ6YNR"}, "emailjs": {"publicKey": "", "serviceId": "", "templateId": ""}, "whatsappUrl": "https://chat.whatsapp.com/LjsXdU0p5OrKUmhC7Hm0Ti"};
+  window.ARGUS_BOOTCAMP_CFG = {"firebase": {"apiKey": "AIzaSyA4nUpkRWpJcrdfcN0JDTCb-64ulKT094c", "authDomain": "irtiqa-4a015.firebaseapp.com", "projectId": "irtiqa-4a015", "storageBucket": "irtiqa-4a015.firebasestorage.app", "messagingSenderId": "330223755946", "appId": "1:330223755946:web:2343a8bc64f252b0d366d3", "measurementId": "G-Z77ZGJ6YNR"}, "appsScriptUrl": "https://script.google.com/macros/s/AKfycbyzNCf7CJOrG0oFJMMQYHixbrroZWKfHueqpbmPmGxrkTdnKJUWKwJfigJ3VhBrvjyv/exec", "whatsappUrl": "https://chat.whatsapp.com/LjsXdU0p5OrKUmhC7Hm0Ti"};
 
   function escHtml(s) {
     return String(s || '').replace(/[&<>"']/g, ch => ({
@@ -4832,20 +4832,26 @@
     return /^[6-9]\d{9}$/.test(digits) ? `+91${digits}` : null;
   }
 
-  function recordWhatsAppClick(regId, email) {
-    window.trackArgusEvent('whatsapp_link_clicked', {
-      utm_source: _argusAttr.utm_source || undefined,
-      utm_medium: _argusAttr.utm_medium || undefined,
-      utm_campaign: _argusAttr.utm_campaign || undefined
+  function renderBootcampSuccess(msgEl, isDuplicate) {
+    const waUrl = window.ARGUS_BOOTCAMP_CFG?.whatsappUrl || 'https://chat.whatsapp.com/LjsXdU0p5OrKUmhC7Hm0Ti';
+    const dupLine = isDuplicate
+      ? `<div style="margin-bottom:6px;"><b>You're already registered, we've updated your details.</b></div>`
+      : '';
+    msgEl.className = 'form-status-msg success';
+    msgEl.innerHTML =
+      dupLine +
+      `<div>You're registered. Check your email for the WhatsApp group link. <span style="opacity:.75;">(Arrives within 15 minutes.)</span></div>` +
+      `<a href="${escHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="wa-join-btn" id="waSuccessBtn">Join the WhatsApp group now</a>`;
+
+    const waBtn = document.getElementById('waSuccessBtn');
+    waBtn?.addEventListener('click', () => {
+      window.trackArgusEvent?.('whatsapp_link_clicked', {
+        page_path: _argusAttr.landing_path,
+        utm_source: _argusAttr.utm_source || undefined,
+        utm_medium: _argusAttr.utm_medium || undefined,
+        utm_campaign: _argusAttr.utm_campaign || undefined
+      });
     });
-    const body = JSON.stringify({ kind: 'whatsapp_click', id: regId, email });
-    try {
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon('/api/bootcamp-register', new Blob([body], { type: 'application/json' }));
-      } else {
-        fetch('/api/bootcamp-register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
-      }
-    } catch (_) {}
   }
 
   async function handleBootcampSubmit(e) {
@@ -4866,8 +4872,6 @@
     const school = document.getElementById('bcSchool').value.trim();
     const grade = document.getElementById('bcGrade').value;
     const city = document.getElementById('bcCity').value.trim();
-    const level = document.getElementById('bcLevel').value;
-    const interest = document.getElementById('bcInterest').value;
     const websiteHp = document.getElementById('bcWebsite')?.value || '';
 
     let hasErr = false;
@@ -4890,39 +4894,47 @@
     }
     if (hasErr) return;
 
-    const payload = {
-      full_name: fullName,
-      email,
-      phone,
-      school,
-      city,
-      class_year: grade,
-      source: _argusAttr.utm_source || 'website',
-      utm_source: _argusAttr.utm_source,
-      utm_medium: _argusAttr.utm_medium,
-      utm_campaign: _argusAttr.utm_campaign,
-      landing_path: _argusAttr.landing_path,
-      referrer: _argusAttr.referrer,
-      notes: `${level} | ${interest}`,
-      company_website: websiteHp
-    };
+    // Honeypot check: short-circuit silently for automated spam bots
+    if (websiteHp.trim()) {
+      renderBootcampSuccess(msgEl, false);
+      return;
+    }
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Registering & Saving...';
+      submitBtn.textContent = 'Registering...';
     }
 
-    let apiData = null;
+    const appsScriptUrl = window.ARGUS_BOOTCAMP_CFG?.appsScriptUrl || 'https://script.google.com/macros/s/AKfycbyzNCf7CJOrG0oFJMMQYHixbrroZWKfHueqpbmPmGxrkTdnKJUWKwJfigJ3VhBrvjyv/exec';
+    const regBody = {
+      full_name: fullName,
+      email: email,
+      phone: phone,
+      school: school,
+      city: city,
+      class_year: grade
+    };
+    const dbSyncPromise = fetch('/api/bootcamp-db', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(regBody),
+      keepalive: true
+    }).catch(() => null);
+
+    let data = null;
     try {
-      const apiRes = await fetch('/api/bootcamp-register', {
+      const res = await fetch(appsScriptUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(regBody)
       });
-      apiData = await apiRes.json();
-      if (!apiRes.ok || !apiData?.ok) {
+      data = await res.json();
+      await dbSyncPromise;
+      if (!res.ok || !data || data.ok !== true) {
         msgEl.className = 'form-status-msg error';
-        msgEl.textContent = apiData?.error || 'Could not complete registration. Please try again.';
+        msgEl.textContent = data?.error
+          ? `${data.error} Please try again.`
+          : 'Could not save your registration right now. Please try again.';
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = 'Register for Free Bootcamp (20–25 Dec) ➔';
@@ -4931,7 +4943,7 @@
       }
     } catch (err) {
       msgEl.className = 'form-status-msg error';
-      msgEl.textContent = 'Network error while submitting registration. Please check your connection and retry.';
+      msgEl.textContent = 'Network error while submitting registration. Your details were kept — please try again.';
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Register for Free Bootcamp (20–25 Dec) ➔';
@@ -4939,36 +4951,22 @@
       return;
     }
 
-    const regId = apiData.id || 'ARG-REG';
-    const waUrl = apiData.whatsappUrl || window.ARGUS_BOOTCAMP_CFG?.whatsappUrl || 'https://chat.whatsapp.com/LjsXdU0p5OrKUmhC7Hm0Ti';
-    const emailStateMsg = apiData.duplicate
-      ? `Registration updated for <b>${escHtml(email)}</b> (already registered — no duplicate email sent).`
-      : apiData.email_status === 'sent'
-        ? `Confirmation email with WhatsApp link sent to <b>${escHtml(email)}</b>.`
-        : `Seat saved (${escHtml(regId)}). Join our WhatsApp community below for all class links.`;
-
-    msgEl.className = 'form-status-msg success';
-    msgEl.innerHTML =
-      `✅ Registered for <b>ARGUS Robotics Bootcamp</b> (20–25 Dec, online &amp; free)!<br>` +
-      `Registration ID: <b>${escHtml(regId)}</b><br>${emailStateMsg}` +
-      `<a href="${escHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="wa-join-btn" id="waSuccessBtn">Join WhatsApp Community ➔</a>`;
-
-    const waBtn = document.getElementById('waSuccessBtn');
-    waBtn?.addEventListener('click', () => recordWhatsAppClick(regId, email));
+    const isDuplicate = data.duplicate === true;
+    renderBootcampSuccess(msgEl, isDuplicate);
 
     if (submitBtn) {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Register for Free Bootcamp (20–25 Dec) ➔';
     }
-    showToast(`Registered (${regId})! Join the WhatsApp group.`);
+    showToast(isDuplicate ? "You're already registered — details updated!" : "You're registered! Join the WhatsApp group.");
 
-    // Strictly non-PII analytics event with UTM attribution only
-    window.trackArgusEvent('registration_submitted', {
+    // Strictly page-level non-PII analytics only
+    window.trackArgusEvent?.('registration_submitted', {
+      page_path: _argusAttr.landing_path,
       utm_source: _argusAttr.utm_source || '(direct)',
       utm_medium: _argusAttr.utm_medium || '(none)',
       utm_campaign: _argusAttr.utm_campaign || '(none)',
-      landing_path: _argusAttr.landing_path,
-      duplicate: Boolean(apiData.duplicate)
+      duplicate: isDuplicate
     });
     e.target.reset();
   }

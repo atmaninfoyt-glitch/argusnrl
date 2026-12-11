@@ -2,8 +2,15 @@
   "name": "argus-nrl-site",
   "version": "1.0.0",
   "private": true,
-  "description": "ARGUS NRL 2026 static site and serverless registration confirmation handler",
+  "description": "ARGUS NRL 2026 static site and serverless registration handlers",
+  "scripts": {
+    "postinstall": "prisma generate",
+    "db:migrate": "prisma migrate dev --name init",
+    "db:push": "prisma db push"
+  },
   "dependencies": {
-    "nodemailer": "^6.9.16"
+    "@prisma/client": "^6.19.3",
+    "nodemailer": "^6.9.16",
+    "prisma": "^6.19.3"
   }
 }

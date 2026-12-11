@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model BootcampRegistration {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  fullName    String   @map("full_name")
+  email       String   @unique
+  phone       String
+  school      String   @default("")
+  city        String   @default("")
+  classYear   String   @default("") @map("class_year")
+  emailStatus String   @default("queued") @map("email_status")
+  notes       String   @default("site form")
+
+  @@map("bootcamp_registrations")
+}

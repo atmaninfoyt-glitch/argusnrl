@@ -8,9 +8,7 @@ const {
   validateRegistrationInput,
   getClientIp,
   checkRateLimit,
-  getSiteOrigin,
   rawSendEmail,
-  sendAndRecordForRow,
 } = require("./_lib/bootcamp-core");
 
 module.exports = async (req, res) => {
@@ -148,14 +146,9 @@ module.exports = async (req, res) => {
     });
   }
 
-  let finalRow = storeResult.row;
-  const siteOrigin = getSiteOrigin(req);
+  const finalRow = storeResult.row;
 
-  // STEP 3: Send confirmation email ONLY on brand-new registrations
-  if (!storeResult.duplicate) {
-    finalRow = await sendAndRecordForRow(store, finalRow, siteOrigin);
-  }
-
+  // Confirmation emails for bootcamp registrations are handled exclusively by the external 15-minute job.
   return res.status(200).json({
     ok: true,
     id: finalRow.id,
