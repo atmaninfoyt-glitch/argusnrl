@@ -4919,18 +4919,25 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(regBody),
       keepalive: true
-    }).catch(() => null);
+    }).then(r => r.json().catch(() => null)).catch(() => null);
 
     let data = null;
+    let dbData = null;
     try {
-      const res = await fetch(appsScriptUrl, {
+      const appsPromise = fetch(appsScriptUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(regBody)
-      });
-      data = await res.json();
-      await dbSyncPromise;
-      if (!res.ok || !data || data.ok !== true) {
+      }).then(async (res) => {
+        const json = await res.json().catch(() => null);
+        return { ok: Boolean(res.ok && json && json.ok === true), json };
+      }).catch(() => ({ ok: false, json: null }));
+
+      const [sheetOut, dbOut] = await Promise.all([appsPromise, dbSyncPromise]);
+      data = sheetOut.json;
+      dbData = dbOut;
+
+      if (!sheetOut.ok && !(dbData && dbData.ok === true)) {
         msgEl.className = 'form-status-msg error';
         msgEl.textContent = data?.error
           ? `${data.error} Please try again.`
@@ -4951,7 +4958,7 @@
       return;
     }
 
-    const isDuplicate = data.duplicate === true;
+    const isDuplicate = Boolean(data?.duplicate === true || dbData?.duplicate === true);
     renderBootcampSuccess(msgEl, isDuplicate);
 
     if (submitBtn) {

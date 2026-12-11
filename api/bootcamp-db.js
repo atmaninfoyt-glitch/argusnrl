@@ -8,13 +8,19 @@ const {
 let prismaSingleton = null;
 
 function resolveDatabaseUrl() {
-  return (
+  const direct =
     process.env.DATABASE_URL ||
     process.env.PRISMA_DATABASE_URL ||
     process.env.POSTGRES_PRISMA_URL ||
     process.env.POSTGRES_URL ||
-    ""
-  ).trim();
+    "";
+  if (direct.trim()) return direct.trim();
+  for (const [k, v] of Object.entries(process.env || {})) {
+    if (/(DATABASE_URL|PRISMA_DATABASE_URL|POSTGRES_URL)$/i.test(k) && typeof v === "string" && v.startsWith("postgres")) {
+      return v.trim();
+    }
+  }
+  return "";
 }
 
 function getPrismaClient() {
@@ -34,11 +40,25 @@ function getPrismaClient() {
 
 module.exports = async (req, res) => {
   if (req.method === "OPTIONS") {
-    res.setHeader("Allow", "POST, OPTIONS");
+    res.setHeader("Allow", "GET, POST, OPTIONS");
     return res.status(204).end();
   }
+
+  if (req.method === "GET") {
+    const prisma = getPrismaClient();
+    if (!prisma) {
+      return res.status(200).json({ ok: true, configured: false, reason: "DATABASE_URL not configured" });
+    }
+    try {
+      const count = await prisma.bootcampRegistration.count();
+      return res.status(200).json({ ok: true, configured: true, count });
+    } catch (err) {
+      return res.status(500).json({ ok: false, configured: true, error: cleanStr(err.message, 220) });
+    }
+  }
+
   if (req.method !== "POST") {
-    res.setHeader("Allow", "POST, OPTIONS");
+    res.setHeader("Allow", "GET, POST, OPTIONS");
     return res.status(405).json({ ok: false, error: "Method not allowed" });
   }
 
