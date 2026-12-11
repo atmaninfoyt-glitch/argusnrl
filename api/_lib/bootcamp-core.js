@@ -984,6 +984,12 @@ async function computeDashboardAndDigestData(store, now = new Date()) {
     },
     topTwoSources,
     breakdown,
+    recentFunnelEvents: funnel.slice(-25).reverse(),
+    analytics: {
+      measurementId: "G-Z77ZGJ6YNR",
+      firebaseProjectId: "irtiqa-4a015",
+      totalEventsLogged: funnel.length,
+    },
     rows,
   };
 }

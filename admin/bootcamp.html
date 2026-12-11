@@ -166,6 +166,24 @@
     </div>
 
     <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+        <div class="panel-title" style="margin-bottom:0;">SITE ANALYTICS &amp; LIVE EVENT STREAM (GA4 + FIREBASE + FUNNEL)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <span class="tag" id="gaBadge">GA4: G-Z77ZGJ6YNR · FIREBASE: IRTIQA-4A015</span>
+          <a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer" class="btn">Open GA4 Realtime ↗</a>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:0;box-shadow:none;max-height:220px;overflow-y:auto;">
+        <table>
+          <thead>
+            <tr><th>Timestamp (IST)</th><th>Event Name</th><th>UTM Source / Medium</th><th>Landing Path</th><th>Referrer</th></tr>
+          </thead>
+          <tbody id="funnelEventsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
       <div class="panel-title">ATTRIBUTION BREAKDOWN BY UTM_SOURCE &amp; REFERRER (NO PII)</div>
       <div class="table-wrap" style="margin-top:0;box-shadow:none;">
         <table>
@@ -294,6 +312,27 @@
           </tr>
         `).join('')
       : '<tr><td colspan="7">No attributed funnel traffic yet.</td></tr>';
+
+    const evs = data.recentFunnelEvents || [];
+    const gaInfo = data.analytics || { measurementId: 'G-Z77ZGJ6YNR', firebaseProjectId: 'irtiqa-4a015', totalEventsLogged: evs.length };
+    const gaBadge = document.getElementById('gaBadge');
+    if (gaBadge) {
+      gaBadge.textContent = `GA4: ${gaInfo.measurementId} · FIREBASE: ${gaInfo.firebaseProjectId.toUpperCase()} · EVENTS: ${gaInfo.totalEventsLogged}`;
+    }
+    const evBody = document.getElementById('funnelEventsBody');
+    if (evBody) {
+      evBody.innerHTML = evs.length
+        ? evs.map(ev => `
+            <tr>
+              <td>${escHtml(ev.timestamp_ist)}</td>
+              <td><b>${escHtml(ev.event_name)}</b></td>
+              <td>${escHtml(ev.utm_source || '(direct)')} / ${escHtml(ev.utm_medium || '—')}</td>
+              <td>${escHtml(ev.landing_path || '/')}</td>
+              <td>${escHtml(ev.referrer || '(direct)')}</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="5">No analytics events recorded yet.</td></tr>';
+    }
 
     const rows = data.rows || [];
     document.getElementById('cntAll').textContent = rows.length;
